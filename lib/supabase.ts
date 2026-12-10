@@ -11,6 +11,12 @@ const useAppwrite = Boolean(
 
 const databaseId = 'meu-vicio';
 const imageBucketId = 'meu-vicio-imagens';
+const adminEmails = new Set(
+  (process.env.NEXT_PUBLIC_ADMIN_EMAILS || '')
+    .split(',')
+    .map((email) => email.trim().toLocaleLowerCase())
+    .filter(Boolean),
+);
 
 const client = useAppwrite
   ? new Client().setEndpoint(appwriteEndpoint!).setProject(appwriteProjectId!)
@@ -245,7 +251,15 @@ function createAppwriteCompat() {
   return {
     from(table: string) { return new AppwriteQuery(table); },
     async rpc(name: string) {
-      if (name === 'is_admin') return { data: true, error: null };
+      if (name === 'is_admin') {
+        if (!account || !adminEmails.size) return { data: false, error: null };
+        try {
+          const user = await account.get();
+          return { data: adminEmails.has(String(user.email || '').toLocaleLowerCase()), error: null };
+        } catch {
+          return { data: false, error: null };
+        }
+      }
       return { data: null, error: new Error('RPC não migrada: ' + name) };
     },
     auth: {

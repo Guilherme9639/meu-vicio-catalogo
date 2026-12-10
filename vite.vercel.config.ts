@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) => {
       'process.env.NEXT_PUBLIC_BACKEND': JSON.stringify(env.NEXT_PUBLIC_BACKEND || ''),
       'process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT': JSON.stringify(env.NEXT_PUBLIC_APPWRITE_ENDPOINT || ''),
       'process.env.NEXT_PUBLIC_APPWRITE_PROJECT_ID': JSON.stringify(env.NEXT_PUBLIC_APPWRITE_PROJECT_ID || ''),
+      'process.env.NEXT_PUBLIC_ADMIN_EMAILS': JSON.stringify(env.NEXT_PUBLIC_ADMIN_EMAILS || ''),
     },
     plugins: [react()],
     build: { outDir: 'dist-vercel', emptyOutDir: true },
