@@ -74,9 +74,11 @@ function hydrate(table: string, row: Record<string, unknown>) {
 
 function serializeValue(value: unknown) {
   if (value === undefined || value === null) return value;
-  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
-    return value;
-  }
+  // The imported Appwrite tables store the legacy Supabase scalar columns
+  // as longtext. Keep strings as-is, but convert numbers and booleans before
+  // sending them so TablesDB does not reject product, stock, and status data.
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
   return JSON.stringify(value);
 }
 
