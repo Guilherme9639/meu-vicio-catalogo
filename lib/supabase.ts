@@ -11,8 +11,9 @@ const useAppwrite = Boolean(
 
 const databaseId = 'meu-vicio';
 const imageBucketId = 'meu-vicio-imagens';
+const authRequestTimeoutMs = 8000;
 const adminEmails = new Set(
-  (process.env.NEXT_PUBLIC_ADMIN_EMAILS || '')
+  (process.env.NEXT_PUBLIC_ADMIN_EMAILS || 'cardozoalmeidaguilherme@gmail.com,tileo123321@gmail.com')
     .split(',')
     .map((email) => email.trim().toLocaleLowerCase())
     .filter(Boolean),
@@ -95,6 +96,25 @@ function errorResult(error: unknown) {
     data: null,
     error: error instanceof Error ? error : new Error(String(error)),
   };
+}
+
+function withTimeout<T>(promise: Promise<T>, fallback: T, timeoutMs = authRequestTimeoutMs) {
+  return new Promise<T>((resolve) => {
+    let settled = false;
+    const finish = (value: T) => {
+      if (settled) return;
+      settled = true;
+      resolve(value);
+    };
+    const timer = window.setTimeout(() => finish(fallback), timeoutMs);
+    promise.then((value) => {
+      window.clearTimeout(timer);
+      finish(value);
+    }).catch(() => {
+      window.clearTimeout(timer);
+      finish(fallback);
+    });
+  });
 }
 
 async function listAll(table: string) {
@@ -255,38 +275,32 @@ function createAppwriteCompat() {
     async rpc(name: string) {
       if (name === 'is_admin') {
         if (!account || !adminEmails.size) return { data: false, error: null };
-        try {
-          const user = await account.get();
-          return { data: adminEmails.has(String(user.email || '').toLocaleLowerCase()), error: null };
-        } catch {
-          return { data: false, error: null };
-        }
+        const user = await withTimeout(account.get(), null);
+        return { data: adminEmails.has(String(user?.email || '').toLocaleLowerCase()), error: null };
       }
       return { data: null, error: new Error('RPC não migrada: ' + name) };
     },
     auth: {
       async getSession() {
         if (!account) return { data: { session: null }, error: null };
-        try {
-          const user = await account.get();
-          return { data: { session: { user: { ...user, user_metadata: user.prefs || {} } } }, error: null };
-        } catch {
-          return { data: { session: null }, error: null };
-        }
+        const user = await withTimeout(account.get(), null);
+        if (!user) return { data: { session: null }, error: null };
+        return { data: { session: { user: { ...user, user_metadata: user.prefs || {} } } }, error: null };
       },
       onAuthStateChange() {
         return { data: { subscription: { unsubscribe() {} } } };
       },
       async signInWithPassword(credentials: { email: string; password: string }) {
-        try {
-          await account?.createEmailPasswordSession(credentials);
-          return { data: { user: (await account?.get()) || null, session: null }, error: null };
-        } catch (error) {
-          return errorResult(error);
-        }
+        if (!account) return errorResult(new Error('Appwrite não está configurado.'));
+        const createdSession = await withTimeout(account.createEmailPasswordSession(credentials), null);
+        if (!createdSession) return errorResult(new Error('A autenticação demorou mais do que o esperado.'));
+        const user = await withTimeout(account.get(), null);
+        return { data: { user, session: null }, error: user ? null : new Error('Não foi possível confirmar a sessão.') };
       },
       async signOut() {
-        try { await account?.deleteSession('current'); return { error: null }; } catch (error) { return { error }; }
+        if (!account) return { error: null };
+        await withTimeout(account.deleteSession('current'), null);
+        return { error: null };
       },
       async resetPasswordForEmail(email: string, options?: { redirectTo?: string }) {
         try {
