@@ -14,6 +14,9 @@ export default defineConfig(({ mode }) => {
     define: {
       'process.env.NEXT_PUBLIC_SUPABASE_URL': JSON.stringify(env.NEXT_PUBLIC_SUPABASE_URL || env.VITE_SUPABASE_URL || ''),
       'process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY': JSON.stringify(env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY || ''),
+      'process.env.NEXT_PUBLIC_BACKEND': JSON.stringify(env.NEXT_PUBLIC_BACKEND || ''),
+      'process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT': JSON.stringify(env.NEXT_PUBLIC_APPWRITE_ENDPOINT || ''),
+      'process.env.NEXT_PUBLIC_APPWRITE_PROJECT_ID': JSON.stringify(env.NEXT_PUBLIC_APPWRITE_PROJECT_ID || ''),
     },
     plugins: [react()],
     build: { outDir: 'dist-vercel', emptyOutDir: true },
