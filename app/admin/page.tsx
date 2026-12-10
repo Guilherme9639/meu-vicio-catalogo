@@ -94,6 +94,13 @@ export default function AdminPage() {
   const [authForm, setAuthForm] = useState({ email: '', password: '' });
   const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
+  const [authView, setAuthView] = useState<'login' | 'request' | 'complete'>('login');
+  const [recoveryEmail, setRecoveryEmail] = useState('');
+  const [recoveryPassword, setRecoveryPassword] = useState('');
+  const [recoveryPasswordConfirm, setRecoveryPasswordConfirm] = useState('');
+  const [recoveryUserId, setRecoveryUserId] = useState('');
+  const [recoverySecret, setRecoverySecret] = useState('');
+  const [recoveryNotice, setRecoveryNotice] = useState('');
   const [search, setSearch] = useState('');
   const [showForm, setShowForm] = useState(false);
   const [importNotice, setImportNotice] = useState(false);
@@ -136,6 +143,16 @@ export default function AdminPage() {
   const [logsLoading, setLogsLoading] = useState(false);
   const [logSearch, setLogSearch] = useState('');
   const [form, setForm] = useState({ name: '', category: 'Adulto', color: '', tag: '', price: '', description: '', isActive: true, sizes: [] as string[], quantities: {} as Record<string, number>, image: '/products/havaianas-branco.png', imageAdjust: DEFAULT_IMAGE_ADJUST });
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const userId = params.get('userId');
+    const secret = params.get('secret');
+    if (userId && secret) {
+      setRecoveryUserId(userId);
+      setRecoverySecret(secret);
+      setAuthView('complete');
+    }
+  }, []);
   useEffect(() => {
     const client = supabase;
     if (!client) { setLoading(false); setAdminAuthorized(false); return; }
@@ -286,7 +303,30 @@ export default function AdminPage() {
       imageCount: items.filter((item) => item.image !== '/products/havaianas-branco.png').length,
     };
   }, [items, categories]);
-  async function signIn(event: SyntheticEvent<HTMLFormElement>) { event.preventDefault(); if (!supabase) return; setAuthLoading(true); setAuthError(''); const { error } = await supabase.auth.signInWithPassword(authForm); if (error) setAuthError('Não foi possível entrar. Confira seu e-mail e senha.'); setAuthLoading(false); }
+  async function signIn(event: SyntheticEvent<HTMLFormElement>) { event.preventDefault(); if (!supabase) return; setAuthLoading(true); setAuthError(''); setRecoveryNotice(''); const { error } = await supabase.auth.signInWithPassword(authForm); if (error) setAuthError('Não foi possível entrar. Confira seu e-mail e senha.'); setAuthLoading(false); }
+  async function requestPasswordReset(event: SyntheticEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase) return;
+    setAuthLoading(true);
+    setAuthError('');
+    setRecoveryNotice('');
+    const { error } = await supabase.auth.resetPasswordForEmail(recoveryEmail.trim(), { redirectTo: `${window.location.origin}/admin` });
+    if (error) setAuthError('Não foi possível enviar o link. Confira o e-mail informado.');
+    else { setRecoveryNotice('Enviamos um link de recuperação para esse e-mail. Verifique também a caixa de spam.'); setAuthView('login'); setAuthForm((current) => ({ ...current, email: recoveryEmail.trim() })); }
+    setAuthLoading(false);
+  }
+  async function completePasswordReset(event: SyntheticEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase) return;
+    if (recoveryPassword.length < 6) { setAuthError('A nova senha precisa ter pelo menos 6 caracteres.'); return; }
+    if (recoveryPassword !== recoveryPasswordConfirm) { setAuthError('As senhas não conferem.'); return; }
+    setAuthLoading(true);
+    setAuthError('');
+    const { error } = await supabase.auth.updateRecovery(recoveryUserId, recoverySecret, recoveryPassword);
+    if (error) setAuthError('O link expirou ou já foi utilizado. Solicite um novo link.');
+    else { setRecoveryNotice('Senha atualizada. Agora entre no painel com a nova senha.'); setAuthView('login'); setRecoveryPassword(''); setRecoveryPasswordConfirm(''); window.history.replaceState({}, '', '/admin'); }
+    setAuthLoading(false);
+  }
   async function signOut() { if (supabase) await supabase.auth.signOut(); }
   async function createActivityLog(action: string, entityType: string, description: string, entityId?: string | null, details?: Record<string, unknown>) {
     if (!supabase || !session) return;
@@ -900,7 +940,9 @@ export default function AdminPage() {
 
   if (supabase && loading) return <main className="admin-auth-shell"><div className="admin-auth-card"><span className="admin-brand-mark">mv</span><h1>Carregando painel</h1><p>Preparando a conexão segura com a loja.</p></div></main>;
   if (supabase && session && adminAuthorized !== true) return <main className="admin-auth-shell"><div className="admin-auth-card"><span className="admin-brand-mark">mv</span><h1>Verificando acesso</h1><p>Confirmando a permissão de administrador da sua conta.</p></div></main>;
-  if (supabase && !session) return <main className="admin-auth-shell"><form className="admin-auth-card" onSubmit={signIn}><span className="admin-brand-mark">mv</span><span className="admin-kicker">acesso restrito</span><h1>Painel da loja</h1><p>Entre com o usuário administrador para gerenciar produtos e estoque.</p><label>E-mail<input type="email" required value={authForm.email} onChange={(event) => setAuthForm({ ...authForm, email: event.target.value })} placeholder="seu@email.com" /></label><label>Senha<input type="password" required value={authForm.password} onChange={(event) => setAuthForm({ ...authForm, password: event.target.value })} placeholder="Sua senha" /></label>{authError && <small className="auth-error">{authError}</small>}<button type="submit" className="new-product-button" disabled={authLoading}>{authLoading ? 'Entrando...' : 'Entrar no painel'}</button><a href="/" className="auth-back-link">Voltar ao catálogo</a></form></main>;
+  if (supabase && !session) return <main className="admin-auth-shell">
+    {authView === 'complete' ? <form className="admin-auth-card" onSubmit={completePasswordReset}><span className="admin-brand-mark">mv</span><span className="admin-kicker">nova senha</span><h1>Redefinir acesso</h1><p>Crie uma nova senha para voltar ao painel administrativo.</p><label>Nova senha<input type="password" required minLength={6} value={recoveryPassword} onChange={(event) => setRecoveryPassword(event.target.value)} placeholder="Mínimo de 6 caracteres" /></label><label>Confirmar senha<input type="password" required minLength={6} value={recoveryPasswordConfirm} onChange={(event) => setRecoveryPasswordConfirm(event.target.value)} placeholder="Repita a nova senha" /></label>{authError && <small className="auth-error">{authError}</small>}<button type="submit" className="new-product-button" disabled={authLoading}>{authLoading ? 'Salvando...' : 'Salvar nova senha'}</button></form> : authView === 'request' ? <form className="admin-auth-card" onSubmit={requestPasswordReset}><span className="admin-brand-mark">mv</span><span className="admin-kicker">recuperação segura</span><h1>Esqueci minha senha</h1><p>Informe o e-mail do administrador para receber um link de recuperação.</p><label>E-mail<input type="email" required value={recoveryEmail} onChange={(event) => setRecoveryEmail(event.target.value)} placeholder="seu@email.com" /></label>{authError && <small className="auth-error">{authError}</small>}<button type="submit" className="new-product-button" disabled={authLoading}>{authLoading ? 'Enviando...' : 'Enviar link de recuperação'}</button><button type="button" className="auth-back-link" onClick={() => { setAuthView('login'); setAuthError(''); }}>Voltar para o login</button></form> : <form className="admin-auth-card" onSubmit={signIn}><span className="admin-brand-mark">mv</span><span className="admin-kicker">acesso restrito</span><h1>Painel da loja</h1><p>Entre com o usuário administrador para gerenciar produtos e estoque.</p><label>E-mail<input type="email" required value={authForm.email} onChange={(event) => setAuthForm({ ...authForm, email: event.target.value })} placeholder="seu@email.com" /></label><label>Senha<input type="password" required value={authForm.password} onChange={(event) => setAuthForm({ ...authForm, password: event.target.value })} placeholder="Sua senha" /></label>{authError && <small className="auth-error">{authError}</small>}{recoveryNotice && <small className="auth-success">{recoveryNotice}</small>}<button type="submit" className="new-product-button" disabled={authLoading}>{authLoading ? 'Entrando...' : 'Entrar no painel'}</button><button type="button" className="auth-back-link" onClick={() => { setRecoveryEmail(authForm.email); setAuthView('request'); setAuthError(''); setRecoveryNotice(''); }}>Esqueci minha senha</button><a href="/" className="auth-back-link">Voltar ao catálogo</a></form>}
+  </main>;
 
   return <main className="admin-shell">
 <aside className="admin-sidebar"><a href="/" className="admin-brand"><span className="admin-brand-mark">mv</span><span><strong>MEU VÍCIO</strong><small>painel da loja</small></span></a><div className="admin-menu-label">menu principal</div><nav className="admin-menu"><a className="active" href="#visao-geral"><LayoutDashboard size={17} /> Visão geral</a><a href="#indicadores"><BarChart3 size={17} /> Indicadores</a><a href="#produtos"><Package size={17} /> Produtos <span>{items.length}</span></a><a href="#categorias"><Tags size={17} /> Categorias</a><a href="#pedidos"><ShoppingBag size={17} /> Pedidos <span>{orders.length}</span></a><a href="#fidelidade"><Heart size={17} /> Fidelidade</a></nav><div className="admin-menu-label settings-label">configurações</div><nav className="admin-menu"><a href="#configuracoes"><Settings2 size={17} /> Preferências</a><a href="#perfil"><Settings2 size={17} /> Perfil</a><a href="#logs"><Activity size={17} /> Logs</a></nav><div className="admin-sidebar-bottom"><div className="admin-user-avatar">{displayName.slice(0, 2).toUpperCase()}</div><div><strong>{displayName}</strong><span>Administrador</span></div><button type="button" onClick={signOut} aria-label="Sair do painel" title="Sair do painel" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, marginLeft: 'auto', border: 0, background: 'transparent', color: '#7d9288', cursor: 'pointer', padding: '6px 3px', font: 'inherit' }}><LogOut size={16} /><span style={{ marginTop: 0, color: 'currentColor', fontSize: 10, fontWeight: 800 }}>Sair</span></button></div></aside>

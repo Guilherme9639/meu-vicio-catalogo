@@ -272,6 +272,18 @@ function createAppwriteCompat() {
       async signOut() {
         try { await account?.deleteSession('current'); return { error: null }; } catch (error) { return { error }; }
       },
+      async resetPasswordForEmail(email: string, options?: { redirectTo?: string }) {
+        try {
+          await account?.createRecovery(email, options?.redirectTo || window.location.origin + '/admin');
+          return { data: {}, error: null };
+        } catch (error) { return errorResult(error); }
+      },
+      async updateRecovery(userId: string, secret: string, password: string) {
+        try {
+          await account?.updateRecovery({ userId, secret, password });
+          return { data: {}, error: null };
+        } catch (error) { return errorResult(error); }
+      },
       async updateUser(attributes: { data?: Record<string, unknown>; password?: string }) {
         try {
           if (attributes.data?.full_name) await account?.updateName(String(attributes.data.full_name));
