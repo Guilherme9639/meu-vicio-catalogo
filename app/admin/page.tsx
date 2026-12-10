@@ -2,6 +2,7 @@
 
 import { ChangeEvent, SyntheticEvent, useEffect, useMemo, useState } from 'react';
 import { Activity, ArrowDown, ArrowLeft, ArrowUp, BarChart3, Bell, Check, ChevronDown, Eye, EyeOff, Heart, ImagePlus, LayoutDashboard, LogOut, MoreHorizontal, Package, Pencil, Plus, Search, Settings2, ShoppingBag, Tags, Trash2, Upload, X } from 'lucide-react';
+import { strToU8, zipSync } from 'fflate';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
 import { DEFAULT_IMAGE_ADJUST, parseImageUrl, serializeImageUrl, type ImageAdjust } from '@/lib/image-adjust';
@@ -124,6 +125,8 @@ export default function AdminPage() {
   const [indicatorFilter, setIndicatorFilter] = useState<'Todos' | 'Finalizados'>('Finalizados');
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState('');
+  const [backupExporting, setBackupExporting] = useState(false);
+  const [backupDownload, setBackupDownload] = useState<{ url: string; filename: string } | null>(null);
   const [settings, setSettings] = useState<AdminSettings>(defaultSettings);
   const [settingsSaving, setSettingsSaving] = useState(false);
   const [profile, setProfile] = useState<AdminProfile>({ fullName: '' });
@@ -485,7 +488,7 @@ export default function AdminPage() {
       }
       const insertResult = await supabase.from('category_sizes').insert(options.map((option, index) => ({ category_id: category.id, size_label: option.label, size_values: option.values, sort_order: index })));
       if (insertResult.error) {
-        setCategoryError('Não foi possível salvar os tamanhos. Confira a estrutura do Supabase.');
+        setCategoryError('Não foi possível salvar os tamanhos. Confira a conexão com o banco de dados.');
         setCategorySizeSaving(null);
         return;
       }
@@ -504,7 +507,7 @@ export default function AdminPage() {
     if (imageFile && supabase && session) {
       const path = `${crypto.randomUUID()}-${imageFile.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-')}`;
       const upload = await supabase.storage.from('product-images').upload(path, imageFile, { contentType: imageFile.type, upsert: false });
-      if (upload.error) { setActionMessage('Não foi possível enviar a imagem. Confira o bucket de imagens no Supabase.'); return; }
+      if (upload.error) { setActionMessage('Não foi possível enviar a imagem. Confira as permissões do armazenamento de imagens.'); return; }
       imageUrl = supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl;
     }
     const imageValue = imageUrl ? serializeImageUrl(imageUrl, form.imageAdjust) : form.image;
@@ -657,7 +660,7 @@ export default function AdminPage() {
     URL.revokeObjectURL(link.href);
     setActionMessage(`${visibleOrders.length} pedido(s) exportado(s) para Excel.`);
   }
-  function exportCatalogBackup() {
+  function exportLegacyCatalogBackup() {
     const backup = {
       exportedAt: new Date().toISOString(),
       store: settings,
@@ -689,6 +692,102 @@ export default function AdminPage() {
     link.click();
     URL.revokeObjectURL(url);
     setActionMessage('Backup do catálogo baixado com sucesso.');
+  }
+  async function exportCatalogBackup() {
+    if (!supabase || !session) { setActionMessage('Entre no painel para gerar o backup completo.'); return; }
+    if (backupDownload) URL.revokeObjectURL(backupDownload.url);
+    setBackupDownload(null);
+    setBackupExporting(true);
+    setActionMessage('Coletando dados e fotos do sistema...');
+    const db = supabase;
+    try {
+      const [categoriesResult, categorySizesResult, productsResult, ordersResult, loyaltyResult, settingsResult, stockResult, logsResult, profileResult] = await Promise.all([
+        db.from('categories').select('*').order('name', { ascending: true }),
+        db.from('category_sizes').select('*').order('sort_order', { ascending: true }),
+        db.from('products').select('*,product_sizes(*)').order('created_at', { ascending: false }),
+        db.from('orders').select('*,order_items(*)').order('created_at', { ascending: false }),
+        db.from('loyalty_cards').select('*,loyalty_purchases(*)').order('created_at', { ascending: false }),
+        db.from('store_settings').select('*'),
+        db.from('stock_movements').select('*').order('created_at', { ascending: false }),
+        db.from('activity_logs').select('*').order('created_at', { ascending: false }),
+        db.from('profiles').select('*').eq('id', session.user.id),
+      ]);
+      const queryErrors = [
+        ['categorias', categoriesResult.error], ['tamanhos por categoria', categorySizesResult.error], ['produtos', productsResult.error],
+        ['pedidos', ordersResult.error], ['fidelidade', loyaltyResult.error], ['configurações', settingsResult.error],
+        ['movimentações de estoque', stockResult.error], ['logs', logsResult.error], ['perfil', profileResult.error],
+      ] as const;
+      const failedQuery = queryErrors.find(([, error]) => error);
+      if (failedQuery) { setActionMessage(`Não foi possível montar o backup: erro em ${failedQuery[0]}.`); return; }
+      const exportedAt = new Date().toISOString();
+      const storage = db.storage.from('product-images');
+      const storageFiles: { path: string; size: number; contentType: string }[] = [];
+      const zipFiles: Record<string, Uint8Array> = {};
+      const pendingFolders = [''];
+      while (pendingFolders.length) {
+        const folder = pendingFolders.shift() || '';
+        let storageOffset = 0;
+        while (true) {
+          const { data: listed, error: listError } = await storage.list(folder, { limit: 100, offset: storageOffset, sortBy: { column: 'name', order: 'asc' } });
+          if (listError) throw listError;
+          const entries = listed || [];
+          for (const file of entries) {
+            const filePath = folder ? `${folder}/${file.name}` : file.name;
+            if (!file.id) {
+              pendingFolders.push(filePath);
+              continue;
+            }
+            const { data: blob, error: downloadError } = await storage.download(filePath);
+            if (downloadError || !blob) throw downloadError || new Error(`Não foi possível baixar ${filePath}`);
+            const bytes = new Uint8Array(await blob.arrayBuffer());
+            const safePath = filePath.replace(/\\/g, '/').replace(/^\/+/, '').replace(/\.\./g, '_');
+            zipFiles[`imagens/${safePath}`] = bytes;
+            storageFiles.push({ path: filePath, size: bytes.byteLength, contentType: file.metadata?.mimetype || blob.type || 'application/octet-stream' });
+            setActionMessage(`Baixando fotos do sistema... ${storageFiles.length} arquivo(s)`);
+          }
+          if (entries.length < 100) break;
+          storageOffset += entries.length;
+        }
+      }
+      const backup = {
+        format: 'meu-vicio-backup-completo',
+        version: 2,
+        exportedAt,
+        source: { project: 'Meu Vício', bucket: 'meu-vicio-imagens' },
+        store: settingsResult.data || settings,
+        categories: categoriesResult.data || [],
+        categorySizes: categorySizesResult.data || [],
+        products: productsResult.data || [],
+        orders: ordersResult.data || [],
+        loyaltyCards: loyaltyResult.data || [],
+        stockMovements: stockResult.data || [],
+        activityLogs: logsResult.data || [],
+        profiles: profileResult.data || [],
+        storageFiles,
+        imageReferences: (productsResult.data || []).map((product: { id: string; image_url?: string | null }) => ({ productId: product.id, imageUrl: product.image_url || null })),
+        auth: { currentUser: { id: session.user.id, email: session.user.email || null }, note: 'As senhas não podem ser exportadas. Usuários devem ser recriados ou redefinir a senha no novo sistema.' },
+      };
+      zipFiles['dados/catalogo.json'] = strToU8(JSON.stringify(backup, null, 2));
+      zipFiles['LEIA-ME.txt'] = strToU8([
+        'BACKUP COMPLETO - MEU VÍCIO',
+        `Gerado em: ${exportedAt}`,
+        '',
+        'dados/catalogo.json contém os registros do catálogo, estoque, pedidos, fidelidade, configurações, logs e referências das imagens.',
+        'imagens/ contém os arquivos reais armazenados no bucket meu-vicio-imagens.',
+        '',
+        'Importante: senhas de usuários não podem ser exportadas. Antes de desligar o projeto antigo, teste a restauração dos dados e recrie os acessos no novo sistema.',
+      ].join('\n'));
+      setActionMessage('Compactando dados e fotos...');
+      const archive = zipSync(zipFiles, { level: 6 });
+      const filename = `backup-meu-vicio-completo-${exportedAt.slice(0, 10)}.zip`;
+      const url = URL.createObjectURL(new Blob([archive], { type: 'application/zip' }));
+      setBackupDownload({ url, filename });
+      setActionMessage(`Backup completo preparado com ${storageFiles.length} foto(s) e ${productsResult.data?.length || 0} produto(s). Clique em “Baixar backup” para salvar.`);
+    } catch (error) {
+      setActionMessage(`Não foi possível concluir o backup: ${error instanceof Error ? error.message : 'erro no sistema'}.`);
+    } finally {
+      setBackupExporting(false);
+    }
   }
   async function toggleProductStatus(item: AdminProduct) {
     const nextStatus = item.status === 'Ativo' ? 'Rascunho' : 'Ativo';
@@ -801,7 +900,7 @@ export default function AdminPage() {
 
   if (supabase && loading) return <main className="admin-auth-shell"><div className="admin-auth-card"><span className="admin-brand-mark">mv</span><h1>Carregando painel</h1><p>Preparando a conexão segura com a loja.</p></div></main>;
   if (supabase && session && adminAuthorized !== true) return <main className="admin-auth-shell"><div className="admin-auth-card"><span className="admin-brand-mark">mv</span><h1>Verificando acesso</h1><p>Confirmando a permissão de administrador da sua conta.</p></div></main>;
-  if (supabase && !session) return <main className="admin-auth-shell"><form className="admin-auth-card" onSubmit={signIn}><span className="admin-brand-mark">mv</span><span className="admin-kicker">acesso restrito</span><h1>Painel da loja</h1><p>Entre com o usuário administrador do Supabase para gerenciar produtos e estoque.</p><label>E-mail<input type="email" required value={authForm.email} onChange={(event) => setAuthForm({ ...authForm, email: event.target.value })} placeholder="seu@email.com" /></label><label>Senha<input type="password" required value={authForm.password} onChange={(event) => setAuthForm({ ...authForm, password: event.target.value })} placeholder="Sua senha" /></label>{authError && <small className="auth-error">{authError}</small>}<button type="submit" className="new-product-button" disabled={authLoading}>{authLoading ? 'Entrando...' : 'Entrar no painel'}</button><a href="/" className="auth-back-link">Voltar ao catálogo</a></form></main>;
+  if (supabase && !session) return <main className="admin-auth-shell"><form className="admin-auth-card" onSubmit={signIn}><span className="admin-brand-mark">mv</span><span className="admin-kicker">acesso restrito</span><h1>Painel da loja</h1><p>Entre com o usuário administrador para gerenciar produtos e estoque.</p><label>E-mail<input type="email" required value={authForm.email} onChange={(event) => setAuthForm({ ...authForm, email: event.target.value })} placeholder="seu@email.com" /></label><label>Senha<input type="password" required value={authForm.password} onChange={(event) => setAuthForm({ ...authForm, password: event.target.value })} placeholder="Sua senha" /></label>{authError && <small className="auth-error">{authError}</small>}<button type="submit" className="new-product-button" disabled={authLoading}>{authLoading ? 'Entrando...' : 'Entrar no painel'}</button><a href="/" className="auth-back-link">Voltar ao catálogo</a></form></main>;
 
   return <main className="admin-shell">
 <aside className="admin-sidebar"><a href="/" className="admin-brand"><span className="admin-brand-mark">mv</span><span><strong>MEU VÍCIO</strong><small>painel da loja</small></span></a><div className="admin-menu-label">menu principal</div><nav className="admin-menu"><a className="active" href="#visao-geral"><LayoutDashboard size={17} /> Visão geral</a><a href="#indicadores"><BarChart3 size={17} /> Indicadores</a><a href="#produtos"><Package size={17} /> Produtos <span>{items.length}</span></a><a href="#categorias"><Tags size={17} /> Categorias</a><a href="#pedidos"><ShoppingBag size={17} /> Pedidos <span>{orders.length}</span></a><a href="#fidelidade"><Heart size={17} /> Fidelidade</a></nav><div className="admin-menu-label settings-label">configurações</div><nav className="admin-menu"><a href="#configuracoes"><Settings2 size={17} /> Preferências</a><a href="#perfil"><Settings2 size={17} /> Perfil</a><a href="#logs"><Activity size={17} /> Logs</a></nav><div className="admin-sidebar-bottom"><div className="admin-user-avatar">{displayName.slice(0, 2).toUpperCase()}</div><div><strong>{displayName}</strong><span>Administrador</span></div><button type="button" onClick={signOut} aria-label="Sair do painel" title="Sair do painel" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, marginLeft: 'auto', border: 0, background: 'transparent', color: '#7d9288', cursor: 'pointer', padding: '6px 3px', font: 'inherit' }}><LogOut size={16} /><span style={{ marginTop: 0, color: 'currentColor', fontSize: 10, fontWeight: 800 }}>Sair</span></button></div></aside>
@@ -836,7 +935,7 @@ export default function AdminPage() {
           <div className="products-table-wrap"><table className="products-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Itens escolhidos</th><th>WhatsApp</th><th>Total</th><th>Data</th><th>Status</th><th>Ações</th></tr></thead><tbody>{ordersLoading ? <tr><td colSpan={8}>Carregando pedidos...</td></tr> : visibleOrders.length ? visibleOrders.map((order) => <tr key={order.id}><td><strong>#{order.id.slice(0, 8).toUpperCase()}</strong></td><td><strong>{order.customerName || 'Não informado'}</strong>{order.notes && <small className="order-note">{order.notes}</small>}</td><td>{order.items.map((item) => `${item.productName}${item.color ? ` • cor ${item.color}` : ''} • ${item.size} • ${item.quantity}x`).join(' | ')}</td><td>{order.whatsappNumber ? <a className="order-whatsapp-link" href={`https://wa.me/${order.whatsappNumber}`} target="_blank" rel="noreferrer">{order.whatsappNumber}</a> : 'Não informado'}</td><td className="table-price">{order.total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td><td>{new Date(order.createdAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</td><td><select className="order-status-select" value={order.status} onChange={(event) => updateOrderStatus(order.id, event.target.value)} aria-label={`Status do pedido ${order.id.slice(0, 8)}`}><option>Novo</option><option>Em contato</option><option>Confirmado</option><option>Concluído</option><option>Cancelado</option></select></td><td><div className="row-actions"><button type="button" className="row-menu row-menu-danger" onClick={() => deleteOrder(order)} aria-label={`Excluir pedido ${order.id.slice(0, 8)}`} title="Excluir pedido"><Trash2 size={16} /></button></div></td></tr>) : <tr><td colSpan={8}>{orders.length ? 'Nenhum pedido corresponde à busca.' : 'Ainda não há pedidos registrados. Eles aparecerão aqui quando alguém enviar uma sacola pelo WhatsApp.'}</td></tr>}</tbody></table></div>
         </section>
         <section className="stock-history-section" id="historico-estoque">
-          <div className="admin-section-head"><div><span className="admin-kicker">controle</span><h2>Histórico do estoque</h2></div><div className="admin-head-actions"><button type="button" className="secondary-admin-button" onClick={exportCatalogBackup}><Upload size={15} /> Baixar backup</button><span className="admin-breadcrumb">últimas 30 alterações</span></div></div>
+          <div className="admin-section-head"><div><span className="admin-kicker">controle</span><h2>Histórico do estoque</h2></div><div className="admin-head-actions"><button type="button" className="secondary-admin-button" onClick={() => void exportCatalogBackup()} disabled={backupExporting}><Upload size={15} /> {backupExporting ? 'Preparando backup...' : 'Backup completo'}</button>{backupDownload && <a className="primary-admin-button" href={backupDownload.url} download={backupDownload.filename}><Upload size={15} /> Baixar backup</a>}<span className="admin-breadcrumb">dados + fotos</span></div></div>
           <p className="stock-history-intro">Veja quando um tamanho foi alterado, qual era a quantidade anterior e quem realizou o ajuste.</p>
           <div className="products-table-wrap"><table className="products-table"><thead><tr><th>Produto</th><th>Tamanho</th><th>Antes</th><th>Depois</th><th>Motivo</th><th>Data</th></tr></thead><tbody>{stockHistoryLoading ? <tr><td colSpan={6}>Carregando histórico...</td></tr> : stockMovements.length ? stockMovements.map((movement) => <tr key={movement.id}><td><strong>{movement.productName}</strong></td><td>{movement.size}</td><td>{movement.previousQuantity} pares</td><td><strong>{movement.newQuantity} pares</strong></td><td>{movement.reason}</td><td>{new Date(movement.createdAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</td></tr>) : <tr><td colSpan={6}>As alterações de estoque aparecerão aqui após novos cadastros, edições ou confirmações de pedidos.</td></tr>}</tbody></table></div>
         </section>
