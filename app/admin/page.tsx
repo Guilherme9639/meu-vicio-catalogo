@@ -303,7 +303,7 @@ export default function AdminPage() {
       imageCount: items.filter((item) => item.image !== '/products/havaianas-branco.png').length,
     };
   }, [items, categories]);
-  async function signIn(event: SyntheticEvent<HTMLFormElement>) { event.preventDefault(); if (!supabase) return; setAuthLoading(true); setAuthError(''); setRecoveryNotice(''); const { error } = await supabase.auth.signInWithPassword(authForm); if (error) setAuthError('Não foi possível entrar. Confira seu e-mail e senha.'); setAuthLoading(false); }
+  async function signIn(event: SyntheticEvent<HTMLFormElement>) { event.preventDefault(); if (!supabase) return; setAuthLoading(true); setAuthError(''); setRecoveryNotice(''); const { error } = await supabase.auth.signInWithPassword(authForm); if (error) setAuthError('Não foi possível entrar. Confira seu e-mail e senha.'); else { const { data } = await supabase.auth.getSession(); setSession(data.session); } setAuthLoading(false); }
   async function requestPasswordReset(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase) return;
@@ -327,7 +327,7 @@ export default function AdminPage() {
     else { setRecoveryNotice('Senha atualizada. Agora entre no painel com a nova senha.'); setAuthView('login'); setRecoveryPassword(''); setRecoveryPasswordConfirm(''); window.history.replaceState({}, '', '/admin'); }
     setAuthLoading(false);
   }
-  async function signOut() { if (supabase) await supabase.auth.signOut(); }
+  async function signOut() { if (supabase) { await supabase.auth.signOut(); setSession(null); setAdminAuthorized(false); } }
   async function createActivityLog(action: string, entityType: string, description: string, entityId?: string | null, details?: Record<string, unknown>) {
     if (!supabase || !session) return;
     const { data } = await supabase.from('activity_logs').insert({ action, entity_type: entityType, entity_id: entityId || null, description, details: details || {}, changed_by: session.user.id }).select('id,action,entity_type,entity_id,description,created_at').single();
