@@ -540,6 +540,14 @@ export default function AdminPage() {
     void createActivityLog('Edição', 'Categoria', `Numerações da categoria ${category.name} atualizadas.`, category.id, { sizes: options.map((option) => option.label) });
   }
   async function saveProduct() {
+    try {
+      await saveProductUnsafe();
+    } catch (error) {
+      console.error('[admin] Falha inesperada ao salvar produto', error);
+      setActionMessage('Não foi possível salvar o produto. Confira os dados e tente novamente.');
+    }
+  }
+  async function saveProductUnsafe() {
     if (!form.name.trim() || !form.price.trim()) { setActionMessage('Preencha o nome e o preço do produto.'); return; }
     const previousItem = editingProductId ? items.find((item) => item.id === editingProductId) : undefined;
     const numericPrice = parsePrice(form.price);
@@ -548,7 +556,9 @@ export default function AdminPage() {
       const path = `${crypto.randomUUID()}-${imageFile.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-')}`;
       const upload = await supabase.storage.from('product-images').upload(path, imageFile, { contentType: imageFile.type, upsert: false });
       if (upload.error) { setActionMessage('Não foi possível enviar a imagem. Confira as permissões do armazenamento de imagens.'); return; }
-      imageUrl = supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+      const uploadedFileId = upload.data?.$id || upload.data?.id || upload.data?.path || path;
+      if (!uploadedFileId) { setActionMessage('A imagem foi enviada, mas não foi possível gerar o link.'); return; }
+      imageUrl = supabase.storage.from('product-images').getPublicUrl(uploadedFileId).data.publicUrl;
     }
     const imageValue = imageUrl ? serializeImageUrl(imageUrl, form.imageAdjust) : form.image;
     const productSizeOptions = getOptionsForCategory(form.category);

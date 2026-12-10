@@ -328,7 +328,7 @@ function createAppwriteCompat() {
           async upload(filePath: string, file: File) {
             try {
               const result = await storage?.createFile({ bucketId: imageBucketId, fileId: ID.unique(), file });
-              return { data: result, error: null };
+              return { data: result ? { ...result, id: result.$id } : null, error: null };
             } catch (error) { return errorResult(error); }
           },
           getPublicUrl(fileId: string) {
