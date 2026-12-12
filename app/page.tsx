@@ -26,6 +26,7 @@ import {
 } from '@/lib/image-adjust';
 import { normalizeProductName, productCategoryLabel } from '@/lib/catalog-text';
 import { readBrowserCache, writeBrowserCache } from '@/lib/browser-cache';
+import { optimizedAppwriteImageUrl } from '@/lib/image-url';
 
 type Product = {
   id: string;
@@ -75,9 +76,9 @@ type BackupCatalogPayload = {
   }>;
 };
 
-const PUBLIC_CACHE_TTL_MS = 60_000;
-const CATALOG_CACHE_KEY = 'meu-vicio-public-catalog-v2';
-const SETTINGS_CACHE_KEY = 'meu-vicio-store-settings-v1';
+const PUBLIC_CACHE_TTL_MS = 5 * 60_000;
+const CATALOG_CACHE_KEY = 'meu-vicio-public-catalog-v3';
+const SETTINGS_CACHE_KEY = 'meu-vicio-store-settings-v2';
 
 const DEFAULT_STORE_SETTINGS: StoreSettings = {
   storeName: 'Meu Vício',
@@ -807,6 +808,19 @@ export default function Home() {
       if (!supabase) {
         await applyBackupCatalog();
         return;
+      }
+
+      try {
+        const cachedResponse = await fetch('/api/catalog', { cache: 'no-store' });
+        if (cachedResponse.ok) {
+          const payload = (await cachedResponse.json()) as CatalogCachePayload;
+          if (!mounted) return;
+          writeBrowserCache(CATALOG_CACHE_KEY, payload);
+          applyCatalog(payload);
+          return;
+        }
+      } catch {
+        // Mantém a consulta direta como fallback para não interromper o catálogo.
       }
 
       const [productsResult, categoriesResult, categorySizesResult] =
@@ -1577,7 +1591,7 @@ export default function Home() {
                       >
                         <img
                           style={imageAdjustStyle(product.imageAdjust)}
-                          src={product.image}
+                          src={optimizedAppwriteImageUrl(product.image)}
                           alt={`${product.name} - ${product.color}`}
                           loading="lazy"
                           decoding="async"
@@ -1882,7 +1896,7 @@ export default function Home() {
                       key={`${item.id}-${item.selectedSize}`}
                     >
                       <div className="drawer-thumb">
-                        <img src={item.image} alt="" />
+                        <img src={optimizedAppwriteImageUrl(item.image, 240, 240)} alt="" loading="lazy" decoding="async" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <h3>{item.name}</h3>

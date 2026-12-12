@@ -7,6 +7,7 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
 import { DEFAULT_IMAGE_ADJUST, parseImageUrl, serializeImageUrl, type ImageAdjust } from '@/lib/image-adjust';
 import { normalizeProductName } from '@/lib/catalog-text';
+import { optimizedAppwriteImageUrl } from '@/lib/image-url';
 
 type SizeOption = { label: string; values: number[] };
 type AdminProduct = { id: string; name: string; category: string; color?: string; tag?: string; price: string; stock: number; status: 'Ativo' | 'Rascunho'; sizes: string[]; sizeQuantities?: Record<string, number>; description?: string; image: string; imageAdjust?: ImageAdjust; createdAt?: string };
@@ -270,14 +271,28 @@ export default function AdminPage() {
       if (mounted && data) setActivityLogs(data.map((row) => ({ id: row.id, action: row.action, entityType: row.entity_type, entityId: row.entity_id, description: row.description, createdAt: row.created_at, userName: row.profiles?.[0]?.full_name || 'Administrador' })));
       if (mounted) setLogsLoading(false);
     }
+    const loadedSections = new Set<string>();
+    const loadOnce = (key: string, loader: () => Promise<void>) => {
+      if (loadedSections.has(key)) return;
+      loadedSections.add(key);
+      void loader();
+    };
+    const loadSectionData = (hash: string) => {
+      const section = hash.replace(/^#/, '');
+      if (section === 'historico-estoque') loadOnce('stock', loadStockMovements);
+      if (section === 'fidelidade') loadOnce('loyalty', loadLoyaltyCards);
+      if (section === 'logs') loadOnce('logs', loadActivityLogs);
+      if (section === 'configuracoes') loadOnce('settings', loadSettings);
+      if (section === 'perfil') loadOnce('profile', loadProfile);
+    };
     void loadCatalog();
     void loadOrders();
-    void loadStockMovements();
-    void loadLoyaltyCards();
-    void loadSettings();
-    void loadProfile();
-    void loadActivityLogs();
-    return () => { mounted = false; };
+    loadOnce('profile', loadProfile);
+    loadOnce('settings', loadSettings);
+    loadSectionData(window.location.hash);
+    const handleHashChange = () => loadSectionData(window.location.hash);
+    window.addEventListener('hashchange', handleHashChange);
+    return () => { mounted = false; window.removeEventListener('hashchange', handleHashChange); };
   }, [session, adminAuthorized]);
   const visibleItems = useMemo(() => {
     const categoryOrder = new Map(categories.map((category, index) => [category.name.toLocaleLowerCase(), index]));
@@ -966,7 +981,7 @@ export default function AdminPage() {
         <div className="admin-section-head" id="produtos"><div><span className="admin-kicker">catálogo</span><h2>Produtos cadastrados</h2></div><div className="admin-head-actions"><button type="button" className="import-button" onClick={() => setImportNotice(true)}><Upload size={16} /> Orientações da carga</button><button type="button" className="new-product-button" onClick={openNewProduct}><Plus size={17} /> Novo produto</button></div></div>
         <div className="admin-order-note"><ArrowUp size={15} /><span>Use as setas em cada produto para definir a ordem dentro da categoria. Essa sequência também vale quando o cliente filtrar por tamanho.</span></div>
         <div className="admin-toolbar"><div className="admin-search"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar por nome do produto" /></div><label className="status-filter"><span>Status</span><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as 'Todos' | 'Ativo' | 'Rascunho')}><option>Todos</option><option>Ativo</option><option>Rascunho</option></select><ChevronDown size={15} /></label></div>
-        <div className="products-table-wrap"><table className="products-table"><thead><tr><th>Produto</th><th>Categoria</th><th>Cor</th><th>Preço</th><th>Estoque total</th><th>Tamanhos com estoque</th><th>Status</th><th></th></tr></thead><tbody>{visibleItems.map((item) => <tr key={item.id}><td><div className="table-product"><button type="button" className="table-product-image-button" onClick={() => setPreviewImage({ src: item.image, name: item.name })} aria-label={`Visualizar foto de ${item.name}`}><img src={item.image} alt="" /></button><strong>{item.name}</strong></div></td><td>{item.category}</td><td>{item.color || 'Não informada'}</td><td className="table-price">{item.price}</td><td><strong>{item.stock}</strong> pares</td><td><div className="table-sizes">{item.sizes.slice(0, 5).map((size) => <span key={size}>{size}</span>)}{item.sizes.length > 5 && <span>+{item.sizes.length - 5}</span>}</div></td><td><span className={item.status === 'Ativo' ? 'status active' : 'status draft'}><i />{item.status}</span></td><td><div className="row-actions"><button className="row-menu" type="button" onClick={() => moveProduct(item, -1)} disabled={!canMoveProduct(item, -1)} aria-label={`Mover ${item.name} para cima`} title="Mover para cima"><ArrowUp size={16} /></button><button className="row-menu" type="button" onClick={() => moveProduct(item, 1)} disabled={!canMoveProduct(item, 1)} aria-label={`Mover ${item.name} para baixo`} title="Mover para baixo"><ArrowDown size={16} /></button><button className="row-menu" type="button" onClick={() => openEditProduct(item)} aria-label={`Editar ${item.name}`} title="Editar produto"><MoreHorizontal size={18} /></button><button className="row-menu" type="button" onClick={() => toggleProductStatus(item)} aria-label={`${item.status === 'Ativo' ? 'Colocar' : 'Ativar'} ${item.name} como ${item.status === 'Ativo' ? 'rascunho' : 'ativo'}`} title={item.status === 'Ativo' ? 'Colocar como rascunho' : 'Ativar produto'}>{item.status === 'Ativo' ? <EyeOff size={16} /> : <Eye size={16} />}</button><button className="row-menu row-menu-danger" type="button" onClick={() => deleteProduct(item)} aria-label={`Excluir ${item.name}`} title="Excluir produto"><Trash2 size={16} /></button></div></td></tr>)}</tbody></table></div>
+        <div className="products-table-wrap"><table className="products-table"><thead><tr><th>Produto</th><th>Categoria</th><th>Cor</th><th>Preço</th><th>Estoque total</th><th>Tamanhos com estoque</th><th>Status</th><th></th></tr></thead><tbody>{visibleItems.map((item) => <tr key={item.id}><td><div className="table-product"><button type="button" className="table-product-image-button" onClick={() => setPreviewImage({ src: item.image, name: item.name })} aria-label={`Visualizar foto de ${item.name}`}><img src={optimizedAppwriteImageUrl(item.image, 240, 240)} alt="" loading="lazy" decoding="async" /></button><strong>{item.name}</strong></div></td><td>{item.category}</td><td>{item.color || 'Não informada'}</td><td className="table-price">{item.price}</td><td><strong>{item.stock}</strong> pares</td><td><div className="table-sizes">{item.sizes.slice(0, 5).map((size) => <span key={size}>{size}</span>)}{item.sizes.length > 5 && <span>+{item.sizes.length - 5}</span>}</div></td><td><span className={item.status === 'Ativo' ? 'status active' : 'status draft'}><i />{item.status}</span></td><td><div className="row-actions"><button className="row-menu" type="button" onClick={() => moveProduct(item, -1)} disabled={!canMoveProduct(item, -1)} aria-label={`Mover ${item.name} para cima`} title="Mover para cima"><ArrowUp size={16} /></button><button className="row-menu" type="button" onClick={() => moveProduct(item, 1)} disabled={!canMoveProduct(item, 1)} aria-label={`Mover ${item.name} para baixo`} title="Mover para baixo"><ArrowDown size={16} /></button><button className="row-menu" type="button" onClick={() => openEditProduct(item)} aria-label={`Editar ${item.name}`} title="Editar produto"><MoreHorizontal size={18} /></button><button className="row-menu" type="button" onClick={() => toggleProductStatus(item)} aria-label={`${item.status === 'Ativo' ? 'Colocar' : 'Ativar'} ${item.name} como ${item.status === 'Ativo' ? 'rascunho' : 'ativo'}`} title={item.status === 'Ativo' ? 'Colocar como rascunho' : 'Ativar produto'}>{item.status === 'Ativo' ? <EyeOff size={16} /> : <Eye size={16} />}</button><button className="row-menu row-menu-danger" type="button" onClick={() => deleteProduct(item)} aria-label={`Excluir ${item.name}`} title="Excluir produto"><Trash2 size={16} /></button></div></td></tr>)}</tbody></table></div>
         <div className="admin-help-card"><div className="help-illustration"><ImagePlus size={27} /></div><div><span className="admin-kicker">próximo passo</span><h3>Cadastre os produtos da loja</h3><p>Use o botão de novo produto para adicionar fotos, categorias, preços e estoque separado por tamanho.</p></div><button type="button" className="secondary-admin-button" onClick={openNewProduct}>Cadastrar produto <Plus size={15} /></button></div>
         <section id="categorias" style={{ marginTop: 34, borderTop: '1px solid #e4ece8', paddingTop: 4 }}>
           <div className="admin-section-head"><div><span className="admin-kicker">organização</span><h2>Categorias</h2></div><span className="admin-breadcrumb">{categories.length} cadastradas</span></div>

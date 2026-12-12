@@ -12,6 +12,9 @@ const useAppwrite = Boolean(
 const databaseId = 'meu-vicio';
 const imageBucketId = 'meu-vicio-imagens';
 const authRequestTimeoutMs = 8000;
+const listCacheTtlMs = 30_000;
+const listCache = new Map<string, { expiresAt: number; rows: Record<string, any>[] }>();
+const listRequests = new Map<string, Promise<Record<string, any>[]>>();
 const adminEmails = new Set(
   (process.env.NEXT_PUBLIC_ADMIN_EMAILS || 'cardozoalmeidaguilherme@gmail.com,tileo123321@gmail.com')
     .split(',')
@@ -117,14 +120,34 @@ function withTimeout<T>(promise: Promise<T>, fallback: T, timeoutMs = authReques
   });
 }
 
-async function listAll(table: string) {
+function cacheKeyForList(table: string, queries: string[]) {
+  return `${table}:${queries.join('|')}`;
+}
+
+function invalidateListCache() {
+  listCache.clear();
+}
+
+async function listAll(table: string, queries = [Query.limit(5000)], useCache = true) {
   if (!tablesDB) return [];
-  const result = await tablesDB.listRows({
-    databaseId,
-    tableId: table,
-    queries: [Query.limit(5000)],
+  const key = cacheKeyForList(table, queries);
+  const cached = useCache ? listCache.get(key) : null;
+  if (cached && cached.expiresAt > Date.now()) return cached.rows;
+  if (useCache) {
+    const existing = listRequests.get(key);
+    if (existing) return existing;
+  }
+  const request = tablesDB.listRows({ databaseId, tableId: table, queries }).then((result) => {
+    const rows = (result.rows || []).map((row: Record<string, unknown>) => hydrate(table, row));
+    if (useCache) listCache.set(key, { expiresAt: Date.now() + listCacheTtlMs, rows });
+    return rows;
   });
-  return (result.rows || []).map((row: Record<string, unknown>) => hydrate(table, row));
+  if (useCache) listRequests.set(key, request);
+  try {
+    return await request;
+  } finally {
+    if (useCache) listRequests.delete(key);
+  }
 }
 
 function matchesFilter(row: Record<string, any>, filter: { type: string; key: string; value: unknown }) {
@@ -167,6 +190,28 @@ async function relatedRows(table: string, rows: Record<string, any>[], selection
     }
   }
   return output;
+}
+
+function queryValue(value: unknown) {
+  if (value === null || value === undefined) return '';
+  if (typeof value === 'boolean' || typeof value === 'number') return String(value);
+  return String(value);
+}
+
+function buildServerQueries(
+  filters: { type: string; key: string; value: unknown }[],
+  sort: { key: string; ascending: boolean } | null,
+  maxRows: number | null,
+) {
+  const queries: string[] = [];
+  filters.forEach((filter) => {
+    if (filter.type === 'eq') queries.push(Query.equal(filter.key, queryValue(filter.value)));
+    if (filter.type === 'in') queries.push(Query.equal(filter.key, (filter.value as unknown[]).map(queryValue)));
+    if (filter.type === 'not-in') (filter.value as unknown[]).forEach((value) => queries.push(Query.notEqual(filter.key, queryValue(value))));
+  });
+  if (sort) queries.push(sort.ascending ? Query.orderAsc(sort.key) : Query.orderDesc(sort.key));
+  queries.push(Query.limit(maxRows === null ? 5000 : Math.max(maxRows, 1)));
+  return queries;
 }
 
 class AppwriteQuery {
@@ -216,7 +261,7 @@ class AppwriteQuery {
     if (!tablesDB) return { data: null, error: new Error('Appwrite não está configurado.') };
     try {
       if (this.operation === 'select') {
-        let rows = await listAll(this.table);
+        let rows = await listAll(this.table, buildServerQueries(this.filters, this.sort, this.maxRows));
         rows = rows.filter((row) => this.filters.every((filter) => matchesFilter(row, filter)));
         if (this.sort) {
           const { key, ascending } = this.sort;
@@ -238,12 +283,14 @@ class AppwriteQuery {
           const row = await tablesDB.createRow({ databaseId, tableId: this.table, rowId: id, data: serializePayload({ ...entry, id }) });
           created.push(hydrate(this.table, row));
         }
+        invalidateListCache();
         return { data: this.resultMode === 'single' ? created[0] : created, error: null };
       }
 
-      const rows = (await listAll(this.table)).filter((row) => this.filters.every((filter) => matchesFilter(row, filter)));
+      const rows = (await listAll(this.table, buildServerQueries(this.filters, null, null), false)).filter((row) => this.filters.every((filter) => matchesFilter(row, filter)));
       if (this.operation === 'delete') {
         for (const row of rows) await tablesDB.deleteRow({ databaseId, tableId: this.table, rowId: row.id });
+        invalidateListCache();
         return { data: rows, error: null };
       }
       const entries = Array.isArray(this.payload) ? this.payload : [this.payload || {}];
@@ -262,6 +309,7 @@ class AppwriteQuery {
           changed.push(hydrate(this.table, created));
         }
       }
+      if (changed.length) invalidateListCache();
       return { data: this.resultMode === 'single' ? changed[0] : changed, error: null };
     } catch (error) {
       return errorResult(error);
