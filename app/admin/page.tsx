@@ -798,11 +798,19 @@ export default function AdminPage() {
           const entries = listed || [];
           for (const file of entries) {
             const filePath = folder ? `${folder}/${file.name}` : file.name;
-            if (!file.id) {
+            // Appwrite returns `$id` while Supabase Storage returns `id`.
+            // The previous implementation only checked `id`, so every
+            // Appwrite image was mistaken for a folder and the export never
+            // downloaded the real files.
+            const fileId = String(file.id || file.$id || '');
+            if (!fileId) {
               pendingFolders.push(filePath);
               continue;
             }
-            const { data: blob, error: downloadError } = await storage.download(filePath);
+            // Appwrite downloads by file id; Supabase Storage downloads by
+            // the relative path. Keep both adapters supported.
+            const downloadTarget = file.$id ? fileId : filePath;
+            const { data: blob, error: downloadError } = await storage.download(downloadTarget);
             if (downloadError || !blob) throw downloadError || new Error(`Não foi possível baixar ${filePath}`);
             const bytes = new Uint8Array(await blob.arrayBuffer());
             const safePath = filePath.replace(/\\/g, '/').replace(/^\/+/, '').replace(/\.\./g, '_');
