@@ -1,4 +1,3 @@
-import { createSign } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { Client, Query, Storage, TablesDB } from 'appwrite';
@@ -76,37 +75,24 @@ async function listStorageFiles() {
   }
 }
 
-function base64Url(value) {
-  return Buffer.from(value).toString('base64url');
-}
-
-async function getDriveToken() {
-  const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON || '{}');
-  if (!credentials.client_email || !credentials.private_key) {
-    throw new Error('Google Drive não configurado: informe GOOGLE_SERVICE_ACCOUNT_JSON.');
+async function getGoogleToken() {
+  const clientId = process.env.GOOGLE_CLIENT_ID || process.env.GMAIL_CLIENT_ID;
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET || process.env.GMAIL_CLIENT_SECRET;
+  const refreshToken = process.env.GOOGLE_REFRESH_TOKEN || process.env.GMAIL_REFRESH_TOKEN;
+  if (!clientId || !clientSecret || !refreshToken) {
+    throw new Error('Google não configurado: informe o cliente OAuth e o refresh token.');
   }
-  const header = base64Url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
-  const now = Math.floor(Date.now() / 1000);
-  const claim = base64Url(JSON.stringify({
-    iss: credentials.client_email,
-    scope: 'https://www.googleapis.com/auth/drive.file',
-    aud: 'https://oauth2.googleapis.com/token',
-    iat: now,
-    exp: now + 3600,
-  }));
-  const unsigned = `${header}.${claim}`;
-  const signer = createSign('RSA-SHA256');
-  signer.update(unsigned);
-  const assertion = `${unsigned}.${signer.sign(credentials.private_key, 'base64url')}`;
   const response = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
-      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-      assertion,
+      client_id: clientId,
+      client_secret: clientSecret,
+      refresh_token: refreshToken,
+      grant_type: 'refresh_token',
     }),
   });
-  if (!response.ok) throw new Error(`Google Drive token recusado (${response.status}).`);
+  if (!response.ok) throw new Error(`Google recusou a autenticação (${response.status}).`);
   const payload = await response.json();
   return payload.access_token;
 }
@@ -114,7 +100,7 @@ async function getDriveToken() {
 async function uploadToDrive(filePath) {
   const folderId = process.env.GOOGLE_DRIVE_FOLDER_ID;
   if (!folderId) throw new Error('Google Drive não configurado: informe GOOGLE_DRIVE_FOLDER_ID.');
-  const token = await getDriveToken();
+  const token = await getGoogleToken();
   const content = await readFile(filePath);
   const metadata = { name: filename, parents: [folderId] };
   const boundary = `backup-${Date.now()}`;
@@ -133,22 +119,6 @@ async function uploadToDrive(filePath) {
   return response.json();
 }
 
-async function getGmailToken() {
-  const response = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      client_id: process.env.GMAIL_CLIENT_ID || '',
-      client_secret: process.env.GMAIL_CLIENT_SECRET || '',
-      refresh_token: process.env.GMAIL_REFRESH_TOKEN || '',
-      grant_type: 'refresh_token',
-    }),
-  });
-  if (!response.ok) throw new Error(`Gmail recusou a autenticação (${response.status}).`);
-  const payload = await response.json();
-  return payload.access_token;
-}
-
 function encodeHeader(value) {
   return `=?UTF-8?B?${Buffer.from(value).toString('base64')}?=`;
 }
@@ -157,10 +127,13 @@ async function sendEmail(filePath, driveFile) {
   const sender = process.env.GMAIL_SENDER_EMAIL;
   const recipients = (process.env.BACKUP_RECIPIENTS || 'cardozoalmeidaguilherme@gmail.com,tileo123321@gmail.com')
     .split(',').map((value) => value.trim()).filter(Boolean);
-  if (!process.env.GMAIL_CLIENT_ID || !process.env.GMAIL_CLIENT_SECRET || !process.env.GMAIL_REFRESH_TOKEN || !sender || !recipients.length) {
+  const clientId = process.env.GOOGLE_CLIENT_ID || process.env.GMAIL_CLIENT_ID;
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET || process.env.GMAIL_CLIENT_SECRET;
+  const refreshToken = process.env.GOOGLE_REFRESH_TOKEN || process.env.GMAIL_REFRESH_TOKEN;
+  if (!clientId || !clientSecret || !refreshToken || !sender || !recipients.length) {
     throw new Error('E-mail não configurado: informe as credenciais OAuth do Gmail e GMAIL_SENDER_EMAIL.');
   }
-  const token = await getGmailToken();
+  const token = await getGoogleToken();
   const fileContent = await readFile(filePath);
   const canAttach = fileContent.byteLength <= 24 * 1024 * 1024;
   const attachment = canAttach ? fileContent.toString('base64') : '';
