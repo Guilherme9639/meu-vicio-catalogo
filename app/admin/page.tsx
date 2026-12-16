@@ -603,10 +603,10 @@ export default function AdminPage() {
       await logStockChanges(editingProductId, form.name.trim(), previousItem?.sizeQuantities || {}, nextItem.sizeQuantities, 'Ajuste manual');
       setItems((current) => current.map((item) => item.id === editingProductId ? nextItem : item));
     } else if (supabase && session) {
-      const inserted = await supabase.from('products').insert({ name: form.name.trim(), category: form.category, color: form.color.trim(), tag: form.tag || null, price: numericPrice, description: form.description.trim(), image_url: imageValue, is_active: form.isActive }).select('id,created_at').single();
-      if (inserted.error || !inserted.data) { setActionMessage('Não foi possível salvar o produto.'); return; }
-      const sizes = sizeRows.map((row) => ({ ...row, product_id: inserted.data.id }));
-      if (sizes.length) { const sizeResult = await supabase.from('product_sizes').insert(sizes); if (sizeResult.error) { setActionMessage('Produto salvo, mas não foi possível salvar os tamanhos.'); return; } }
+      const inserted = await supabase.from('products').insert({ id: crypto.randomUUID(), name: form.name.trim(), category: form.category, color: form.color.trim(), tag: form.tag || null, price: numericPrice, description: form.description.trim(), image_url: imageValue, is_active: form.isActive }).select('id,created_at').single();
+      if (inserted.error || !inserted.data) { console.error('[admin] Falha ao inserir produto', inserted.error); setActionMessage('Não foi possível salvar o produto.'); return; }
+      const sizes = sizeRows.map((row) => ({ id: crypto.randomUUID(), ...row, product_id: inserted.data.id }));
+      if (sizes.length) { const sizeResult = await supabase.from('product_sizes').insert(sizes); if (sizeResult.error) { console.error('[admin] Falha ao inserir tamanhos do produto', sizeResult.error); setActionMessage('Produto salvo, mas não foi possível salvar os tamanhos.'); return; } }
       await logStockChanges(inserted.data.id, form.name.trim(), {}, Object.fromEntries(form.sizes.map((label) => [label, form.quantities[label] ?? 0])), 'Cadastro inicial');
       setItems((current) => [{ id: inserted.data.id, name: form.name.trim(), category: form.category, color: form.color.trim(), tag: form.tag, price: numericPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }), stock: sizeRows.reduce((total, row) => total + row.quantity, 0), status: form.isActive ? 'Ativo' as const : 'Rascunho' as const, sizes: form.sizes.filter((label) => (form.quantities[label] ?? 0) > 0), sizeQuantities: Object.fromEntries(form.sizes.map((label) => [label, form.quantities[label] ?? 0])), description: form.description.trim(), image: imageUrl || '/products/havaianas-branco.png', imageAdjust: form.imageAdjust, createdAt: inserted.data.created_at || '' }, ...current]);
     } else {
