@@ -296,7 +296,8 @@
         "38",
         "39"
       ],
-      "price": 80
+      "price": 80,
+      "image_url": "/products/recovered/2d58b6a6-ca7d-4c02-ba6b-af06bff29301-img-0135.jpeg"
     },
     {
       "id": "backup-5",
@@ -424,7 +425,8 @@
         "39",
         "40"
       ],
-      "price": 45
+      "price": 45,
+      "image_url": "/products/recovered/1bda621e-8ffd-4a2e-9b4b-6a99ea633643-img-0144.jpeg"
     },
     {
       "id": "backup-13",
@@ -470,7 +472,8 @@
         "34",
         "36"
       ],
-      "price": 180
+      "price": 180,
+      "image_url": "/products/recovered/969b87ed-c85c-44cb-84e0-50df4efcf9e2-whatsapp-image-2026-09-09-at-15.22.05.jpeg"
     },
     {
       "id": "backup-16",
@@ -632,7 +635,8 @@
         "36",
         "37"
       ],
-      "price": 180
+      "price": 180,
+      "image_url": "/products/recovered/5b646749-f6be-48f2-a5fa-5b66db9511f5-whatsapp-image-2026-09-09-at-15.22.06.jpeg"
     },
     {
       "id": "backup-28",
@@ -691,7 +695,8 @@
         "38",
         "39"
       ],
-      "price": 120
+      "price": 120,
+      "image_url": "/products/recovered/e8ede5d8-9bb0-4b63-a99a-ecb8fa6322b8-whatsapp-image-2026-09-09-at-15.17.06.jpeg"
     },
     {
       "id": "backup-32",
@@ -707,7 +712,8 @@
         "38",
         "39"
       ],
-      "price": 120
+      "price": 120,
+      "image_url": "/products/recovered/8b4c34a5-d87f-41a4-875d-13e41c962fc1-whatsapp-image-2026-09-09-at-15.16.20.jpeg"
     },
     {
       "id": "backup-33",
@@ -2676,11 +2682,11 @@
     }
   ],
   "imageRestore": {
-    "restored": 155,
+    "restored": 161,
     "pendingReview": 0,
-    "unmatched": 11,
+    "unmatched": 5,
     "source": "Appwrite 6b1ca364000132a61a05",
-    "updatedAt": "2026-12-16T19:30:00-03:00",
-    "heuristic": "Catálogo atualizado com os 35 cadastros recentes do Appwrite, tamanhos com estoque e imagens vinculadas."
+    "updatedAt": "2026-12-16T20:05:00-03:00",
+    "heuristic": "Seis imagens candidatas do backup de 29/09 foram incorporadas ao catálogo como sugestões para conferência do cliente."
   }
 }
