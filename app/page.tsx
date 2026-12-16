@@ -73,6 +73,7 @@ type BackupCatalogPayload = {
     tag?: string;
     description: string;
     sizes: string[];
+    image_url?: string;
   }>;
 };
 
@@ -784,8 +785,8 @@ export default function Home() {
           return {
             ...row,
             price: row.price,
-            image: '/products/havaianas-branco.png',
-            imageAdjust: DEFAULT_IMAGE_ADJUST,
+            image: parseImageUrl(row.image_url).src,
+            imageAdjust: parseImageUrl(row.image_url).adjust,
             sizes,
             sizeOptions,
             registeredSizes: row.sizes,
