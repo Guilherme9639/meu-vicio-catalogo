@@ -137,11 +137,44 @@ async function listAll(table: string, queries = [Query.limit(5000)], useCache = 
     const existing = listRequests.get(key);
     if (existing) return existing;
   }
-  const request = tablesDB.listRows({ databaseId, tableId: table, queries }).then((result) => {
-    const rows = (result.rows || []).map((row: Record<string, unknown>) => hydrate(table, row));
-    if (useCache) listCache.set(key, { expiresAt: Date.now() + listCacheTtlMs, rows });
-    return rows;
-  });
+  const request = (async () => {
+    // Appwrite limits each response. The old adapter requested one page only,
+    // which silently omitted rows when a table grew past the page size.
+    // Keep small explicit limits (for single/maybeSingle queries), but treat
+    // the compatibility layer's 5,000 limit as a page size and continue until
+    // the complete table has been read.
+    let requestedLimit: number | null = null;
+    const baseQueries = queries.filter((query) => {
+      try {
+        const parsed = JSON.parse(query) as { method?: string; values?: unknown[] };
+        if (parsed.method === 'limit') {
+          const value = Number(parsed.values?.[0]);
+          if (Number.isFinite(value)) requestedLimit = value;
+          return false;
+        }
+        return parsed.method !== 'offset';
+      } catch {
+        return true;
+      }
+    });
+    const pageSize = Math.min(Math.max(requestedLimit || 5000, 1), 5000);
+    const rows: Record<string, any>[] = [];
+    let offset = 0;
+    while (true) {
+      const pageResult = await tablesDB.listRows({
+        databaseId,
+        tableId: table,
+        queries: [...baseQueries, Query.limit(pageSize), Query.offset(offset)],
+      });
+      const page = (pageResult.rows || []).map((row: Record<string, unknown>) => hydrate(table, row));
+      rows.push(...page);
+      offset += page.length;
+      if (page.length < pageSize || (requestedLimit !== null && requestedLimit < 5000 && rows.length >= requestedLimit)) break;
+    }
+    const result = requestedLimit !== null && requestedLimit < 5000 ? rows.slice(0, requestedLimit) : rows;
+    if (useCache) listCache.set(key, { expiresAt: Date.now() + listCacheTtlMs, rows: result });
+    return result;
+  })();
   if (useCache) listRequests.set(key, request);
   try {
     return await request;

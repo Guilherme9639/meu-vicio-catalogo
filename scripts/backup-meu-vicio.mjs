@@ -25,7 +25,8 @@ const storage = new Storage(client);
 
 async function listRows(tableId) {
   const all = [];
-  for (let offset = 0; ; offset += 5000) {
+  let offset = 0;
+  for (;;) {
     const result = await tables.listRows({
       databaseId,
       tableId,
@@ -33,6 +34,7 @@ async function listRows(tableId) {
     });
     const rows = result.rows || [];
     all.push(...rows);
+    offset += rows.length;
     if (rows.length < 5000) return all;
   }
 }

@@ -19,6 +19,13 @@ type AdminProfile = { fullName: string };
 type AdminLog = { id: string; action: string; entityType: string; entityId: string | null; description: string; createdAt: string; userName: string };
 type LoyaltyPurchase = { id: string; purchaseDate: string };
 type LoyaltyCard = { id: string; customerName: string; customerPhone: string; purchases: LoyaltyPurchase[] };
+type ProductRow = { id: string; name: string; category: string | null; color: string | null; tag: string | null; price: number | string; description: string | null; is_active: boolean; image_url: string | null; created_at: string; product_sizes?: { size: number; quantity: number }[] | null };
+type OrderItemRow = { product_id: string | null; product_name: string; selected_size: string; quantity: number };
+type OrderRow = { id: string; total: number | string; status: string; stock_deducted: boolean; whatsapp_number: string | null; customer_name: string | null; notes: string | null; created_at: string; order_items?: OrderItemRow[] | null };
+type StockMovementRow = { id: string; product_name: string; size_label: string; previous_quantity: number | string; new_quantity: number | string; reason: string; created_at: string };
+type LoyaltyPurchaseRow = { id: string; purchase_date: string };
+type LoyaltyCardRow = { id: string; customer_name: string; customer_phone: string | null; loyalty_purchases?: LoyaltyPurchaseRow[] | null };
+type ActivityLogRow = { id: string; action: string; entity_type: string; entity_id: string | null; description: string; created_at: string; profiles?: { full_name: string | null }[] | null };
 const defaultSettings: AdminSettings = { storeName: 'Meu Vício', hours: 'Segunda a sábado • 9h às 18h', whatsappPrimary: '5531994483976', whatsappPrimaryLabel: 'Atendimento principal', whatsappSecondary: '5531999999999', whatsappSecondaryLabel: 'Número de demonstração', whatsappMessage: 'Olá! Vim pelo catálogo Meu Vício e gostaria de fazer um pedido.' };
 
 function imageAdjustStyle(adjust?: ImageAdjust) {
@@ -166,7 +173,7 @@ export default function AdminPage() {
       if (mounted) setLoading(false);
     }
     void initialize();
-    const { data: listener } = db.auth.onAuthStateChange((_event, currentSession) => setSession(currentSession));
+    const { data: listener } = db.auth.onAuthStateChange((_event: string, currentSession: Session | null) => setSession(currentSession));
     return () => { mounted = false; listener.subscription.unsubscribe(); };
   }, []);
   useEffect(() => {
@@ -219,7 +226,7 @@ export default function AdminPage() {
       setCategorySizeOptions(nextCategorySizeOptions);
       setCategorySizeDrafts(Object.fromEntries(nextCategories.map((category) => [category.id, formatCategorySizeOptions(nextCategorySizeOptions[category.name] || defaultOptionsForCategory(category.name))])));
       if (!productRows?.length) return;
-      setItems(productRows.map((row) => {
+      setItems(productRows.map((row: ProductRow) => {
         const categoryName = String(row.category || 'Adulto');
         const options = nextCategorySizeOptions[categoryName] || defaultOptionsForCategory(categoryName);
         const sizeQuantities = Object.fromEntries((row.product_sizes || []).map((item: { size: number; quantity: number }) => {
@@ -234,25 +241,25 @@ export default function AdminPage() {
       setOrdersLoading(true);
       const { data } = await db.from('orders').select('id,total,status,stock_deducted,whatsapp_number,customer_name,notes,created_at,order_items(product_id,product_name,selected_size,quantity)').order('created_at', { ascending: false });
       let productRows: { id: string; color: string | null }[] = [];
-      const productIds = Array.from(new Set((data || []).flatMap((row) => (row.order_items || []).map((item: { product_id: string | null }) => item.product_id).filter((id): id is string => Boolean(id)))));
+      const productIds = Array.from(new Set((data || []).flatMap((row: OrderRow) => (row.order_items || []).map((item: { product_id: string | null }) => item.product_id).filter((id): id is string => Boolean(id)))));
       if (productIds.length) {
         const { data: rows } = await db.from('products').select('id,color').in('id', productIds);
         productRows = (rows || []) as { id: string; color: string | null }[];
       }
       const colorByProductId = new Map(productRows.map((row) => [row.id, row.color || '']));
-      if (mounted && data) setOrders(data.map((row) => ({ id: row.id, total: Number(row.total), status: row.status, stockDeducted: Boolean(row.stock_deducted), whatsappNumber: row.whatsapp_number, customerName: row.customer_name || null, notes: row.notes || null, createdAt: row.created_at, items: (row.order_items || []).map((item: { product_id: string | null; product_name: string; selected_size: string; quantity: number }) => ({ productName: normalizeProductName(item.product_name), color: item.product_id ? colorByProductId.get(item.product_id) || '' : '', size: item.selected_size, quantity: item.quantity })) })));
+      if (mounted && data) setOrders(data.map((row: OrderRow) => ({ id: row.id, total: Number(row.total), status: row.status, stockDeducted: Boolean(row.stock_deducted), whatsappNumber: row.whatsapp_number, customerName: row.customer_name || null, notes: row.notes || null, createdAt: row.created_at, items: (row.order_items || []).map((item: { product_id: string | null; product_name: string; selected_size: string; quantity: number }) => ({ productName: normalizeProductName(item.product_name), color: item.product_id ? colorByProductId.get(item.product_id) || '' : '', size: item.selected_size, quantity: item.quantity })) })));
       if (mounted) setOrdersLoading(false);
     }
     async function loadStockMovements() {
       setStockHistoryLoading(true);
       const { data } = await db.from('stock_movements').select('id,product_name,size_label,previous_quantity,new_quantity,reason,created_at').order('created_at', { ascending: false }).limit(30);
-      if (mounted && data) setStockMovements(data.map((row) => ({ id: row.id, productName: normalizeProductName(row.product_name), size: row.size_label, previousQuantity: Number(row.previous_quantity), newQuantity: Number(row.new_quantity), reason: row.reason, createdAt: row.created_at })));
+      if (mounted && data) setStockMovements(data.map((row: StockMovementRow) => ({ id: row.id, productName: normalizeProductName(row.product_name), size: row.size_label, previousQuantity: Number(row.previous_quantity), newQuantity: Number(row.new_quantity), reason: row.reason, createdAt: row.created_at })));
       if (mounted) setStockHistoryLoading(false);
     }
     async function loadLoyaltyCards() {
       setLoyaltyLoading(true);
       const { data } = await db.from('loyalty_cards').select('id,customer_name,customer_phone,created_at,loyalty_purchases(id,purchase_date)').order('created_at', { ascending: false });
-      if (mounted && data) setLoyaltyCards(data.map((row) => ({ id: row.id, customerName: row.customer_name, customerPhone: row.customer_phone || '', purchases: (row.loyalty_purchases || []).map((purchase: { id: string; purchase_date: string }) => ({ id: purchase.id, purchaseDate: purchase.purchase_date })).sort((a: LoyaltyPurchase, b: LoyaltyPurchase) => a.purchaseDate.localeCompare(b.purchaseDate)) })));
+      if (mounted && data) setLoyaltyCards(data.map((row: LoyaltyCardRow) => ({ id: row.id, customerName: row.customer_name, customerPhone: row.customer_phone || '', purchases: (row.loyalty_purchases || []).map((purchase: { id: string; purchase_date: string }) => ({ id: purchase.id, purchaseDate: purchase.purchase_date })).sort((a: LoyaltyPurchase, b: LoyaltyPurchase) => a.purchaseDate.localeCompare(b.purchaseDate)) })));
       if (mounted) setLoyaltyLoading(false);
     }
     async function loadSettings() {
@@ -268,7 +275,7 @@ export default function AdminPage() {
     async function loadActivityLogs() {
       setLogsLoading(true);
       const { data } = await db.from('activity_logs').select('id,action,entity_type,entity_id,description,created_at,profiles:changed_by(full_name)').order('created_at', { ascending: false }).limit(100);
-      if (mounted && data) setActivityLogs(data.map((row) => ({ id: row.id, action: row.action, entityType: row.entity_type, entityId: row.entity_id, description: row.description, createdAt: row.created_at, userName: row.profiles?.[0]?.full_name || 'Administrador' })));
+      if (mounted && data) setActivityLogs(data.map((row: ActivityLogRow) => ({ id: row.id, action: row.action, entityType: row.entity_type, entityId: row.entity_id, description: row.description, createdAt: row.created_at, userName: row.profiles?.[0]?.full_name || 'Administrador' })));
       if (mounted) setLogsLoading(false);
     }
     const loadedSections = new Set<string>();
@@ -395,7 +402,7 @@ export default function AdminPage() {
     if (!changes.length) return;
     const { data, error } = await supabase.from('stock_movements').insert(changes).select('id,product_name,size_label,previous_quantity,new_quantity,reason,created_at');
     if (error) { setActionMessage('Produto salvo, mas o histórico do estoque não foi registrado.'); return; }
-    if (data) setStockMovements((current) => [...data.map((row) => ({ id: row.id, productName: row.product_name, size: row.size_label, previousQuantity: Number(row.previous_quantity), newQuantity: Number(row.new_quantity), reason: row.reason, createdAt: row.created_at })), ...current].slice(0, 30));
+    if (data) setStockMovements((current) => [...data.map((row: StockMovementRow) => ({ id: row.id, productName: row.product_name, size: row.size_label, previousQuantity: Number(row.previous_quantity), newQuantity: Number(row.new_quantity), reason: row.reason, createdAt: row.created_at })), ...current].slice(0, 30));
   }
   async function saveCategory(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -758,12 +765,12 @@ export default function AdminPage() {
     URL.revokeObjectURL(url);
     setActionMessage('Backup do catálogo baixado com sucesso.');
   }
-  async function exportCatalogBackup() {
+  async function exportCatalogBackup(includeImages = true) {
     if (!supabase || !session) { setActionMessage('Entre no painel para gerar o backup completo.'); return; }
     if (backupDownload) URL.revokeObjectURL(backupDownload.url);
     setBackupDownload(null);
     setBackupExporting(true);
-    setActionMessage('Coletando dados e fotos do sistema...');
+    setActionMessage(includeImages ? 'Coletando dados e fotos do sistema...' : 'Coletando os dados do sistema...');
     const db = supabase;
     try {
       const [categoriesResult, categorySizesResult, productsResult, ordersResult, loyaltyResult, settingsResult, stockResult, logsResult, profileResult] = await Promise.all([
@@ -785,48 +792,52 @@ export default function AdminPage() {
       const failedQuery = queryErrors.find(([, error]) => error);
       if (failedQuery) { setActionMessage(`Não foi possível montar o backup: erro em ${failedQuery[0]}.`); return; }
       const exportedAt = new Date().toISOString();
-      const storage = db.storage.from('product-images');
+      const storage = includeImages ? db.storage.from('product-images') : null;
       const storageFiles: { path: string; size: number; contentType: string }[] = [];
       const zipFiles: Record<string, Uint8Array> = {};
-      const pendingFolders = [''];
-      while (pendingFolders.length) {
-        const folder = pendingFolders.shift() || '';
-        let storageOffset = 0;
-        while (true) {
-          const { data: listed, error: listError } = await storage.list(folder, { limit: 100, offset: storageOffset, sortBy: { column: 'name', order: 'asc' } });
-          if (listError) throw listError;
-          const entries = listed || [];
-          for (const file of entries) {
-            const filePath = folder ? `${folder}/${file.name}` : file.name;
-            // Appwrite returns `$id` while Supabase Storage returns `id`.
-            // The previous implementation only checked `id`, so every
-            // Appwrite image was mistaken for a folder and the export never
-            // downloaded the real files.
-            const fileId = String(file.id || file.$id || '');
-            if (!fileId) {
-              pendingFolders.push(filePath);
-              continue;
+      if (storage) {
+        const pendingFolders = [''];
+        while (pendingFolders.length) {
+          const folder = pendingFolders.shift() || '';
+          let storageOffset = 0;
+          while (true) {
+            const { data: listed, error: listError } = await storage.list(folder, { limit: 100, offset: storageOffset, sortBy: { column: 'name', order: 'asc' } });
+            if (listError) throw listError;
+            const entries = listed || [];
+            for (const file of entries) {
+              const filePath = folder ? `${folder}/${file.name}` : file.name;
+              // Appwrite returns `$id`; Supabase Storage normally returns `id`.
+              const fileId = String(file.id || file.$id || '');
+              if (!fileId) {
+                pendingFolders.push(filePath);
+                continue;
+              }
+              const downloadTarget = file.$id ? fileId : filePath;
+              const { data: blob, error: downloadError } = await storage.download(downloadTarget);
+              if (downloadError || !blob) {
+                const status = Number((downloadError as { code?: number } | null)?.code || 0);
+                if (status === 402 || status === 429) {
+                  throw new Error('O Appwrite bloqueou o download das imagens por limite de consumo. Use “Backup só dados” para migrar as informações e tente as fotos após trocar o armazenamento.');
+                }
+                throw downloadError || new Error(`Não foi possível baixar ${filePath}`);
+              }
+              const bytes = new Uint8Array(await blob.arrayBuffer());
+              const safePath = filePath.replace(/\\/g, '/').replace(/^\/+/, '').replace(/\.\./g, '_');
+              zipFiles[`imagens/${safePath}`] = bytes;
+              storageFiles.push({ path: filePath, size: bytes.byteLength, contentType: file.metadata?.mimetype || blob.type || 'application/octet-stream' });
+              setActionMessage(`Baixando fotos do sistema... ${storageFiles.length} arquivo(s)`);
             }
-            // Appwrite downloads by file id; Supabase Storage downloads by
-            // the relative path. Keep both adapters supported.
-            const downloadTarget = file.$id ? fileId : filePath;
-            const { data: blob, error: downloadError } = await storage.download(downloadTarget);
-            if (downloadError || !blob) throw downloadError || new Error(`Não foi possível baixar ${filePath}`);
-            const bytes = new Uint8Array(await blob.arrayBuffer());
-            const safePath = filePath.replace(/\\/g, '/').replace(/^\/+/, '').replace(/\.\./g, '_');
-            zipFiles[`imagens/${safePath}`] = bytes;
-            storageFiles.push({ path: filePath, size: bytes.byteLength, contentType: file.metadata?.mimetype || blob.type || 'application/octet-stream' });
-            setActionMessage(`Baixando fotos do sistema... ${storageFiles.length} arquivo(s)`);
+            if (entries.length < 100) break;
+            storageOffset += entries.length;
           }
-          if (entries.length < 100) break;
-          storageOffset += entries.length;
         }
       }
       const backup = {
         format: 'meu-vicio-backup-completo',
-        version: 2,
+        version: 3,
         exportedAt,
         source: { project: 'Meu Vício', bucket: 'meu-vicio-imagens' },
+        migration: { imagesIncluded: includeImages, imageNote: includeImages ? 'Arquivos reais incluídos em imagens/.' : 'Somente referências de imagem incluídas; os arquivos precisam ser exportados depois.' },
         store: settingsResult.data || settings,
         categories: categoriesResult.data || [],
         categorySizes: categorySizesResult.data || [],
@@ -846,16 +857,16 @@ export default function AdminPage() {
         `Gerado em: ${exportedAt}`,
         '',
         'dados/catalogo.json contém os registros do catálogo, estoque, pedidos, fidelidade, configurações, logs e referências das imagens.',
-        'imagens/ contém os arquivos reais armazenados no bucket meu-vicio-imagens.',
+        includeImages ? 'imagens/ contém os arquivos reais armazenados no bucket meu-vicio-imagens.' : 'Este arquivo não contém os bytes das imagens porque foi gerado no modo “somente dados”. As referências estão no catalogo.json.',
         '',
         'Importante: senhas de usuários não podem ser exportadas. Antes de desligar o projeto antigo, teste a restauração dos dados e recrie os acessos no novo sistema.',
       ].join('\n'));
       setActionMessage('Compactando dados e fotos...');
       const archive = zipSync(zipFiles, { level: 6 });
-      const filename = `backup-meu-vicio-completo-${exportedAt.slice(0, 10)}.zip`;
+      const filename = `backup-meu-vicio-${includeImages ? 'completo' : 'dados'}-${exportedAt.slice(0, 10)}.zip`;
       const url = URL.createObjectURL(new Blob([archive], { type: 'application/zip' }));
       setBackupDownload({ url, filename });
-      setActionMessage(`Backup completo preparado com ${storageFiles.length} foto(s) e ${productsResult.data?.length || 0} produto(s). Clique em “Baixar backup” para salvar.`);
+      setActionMessage(`${includeImages ? 'Backup completo' : 'Backup de dados'} preparado com ${storageFiles.length} foto(s) e ${productsResult.data?.length || 0} produto(s). Clique em “Baixar backup” para salvar.`);
     } catch (error) {
       setActionMessage(`Não foi possível concluir o backup: ${error instanceof Error ? error.message : 'erro no sistema'}.`);
     } finally {
@@ -1010,7 +1021,7 @@ export default function AdminPage() {
           <div className="products-table-wrap"><table className="products-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Itens escolhidos</th><th>WhatsApp</th><th>Total</th><th>Data</th><th>Status</th><th>Ações</th></tr></thead><tbody>{ordersLoading ? <tr><td colSpan={8}>Carregando pedidos...</td></tr> : visibleOrders.length ? visibleOrders.map((order) => <tr key={order.id}><td><strong>#{order.id.slice(0, 8).toUpperCase()}</strong></td><td><strong>{order.customerName || 'Não informado'}</strong>{order.notes && <small className="order-note">{order.notes}</small>}</td><td>{order.items.map((item) => `${item.productName}${item.color ? ` • cor ${item.color}` : ''} • ${item.size} • ${item.quantity}x`).join(' | ')}</td><td>{order.whatsappNumber ? <a className="order-whatsapp-link" href={`https://wa.me/${order.whatsappNumber}`} target="_blank" rel="noreferrer">{order.whatsappNumber}</a> : 'Não informado'}</td><td className="table-price">{order.total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td><td>{new Date(order.createdAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</td><td><select className="order-status-select" value={order.status} onChange={(event) => updateOrderStatus(order.id, event.target.value)} aria-label={`Status do pedido ${order.id.slice(0, 8)}`}><option>Novo</option><option>Em contato</option><option>Confirmado</option><option>Concluído</option><option>Cancelado</option></select></td><td><div className="row-actions"><button type="button" className="row-menu row-menu-danger" onClick={() => deleteOrder(order)} aria-label={`Excluir pedido ${order.id.slice(0, 8)}`} title="Excluir pedido"><Trash2 size={16} /></button></div></td></tr>) : <tr><td colSpan={8}>{orders.length ? 'Nenhum pedido corresponde à busca.' : 'Ainda não há pedidos registrados. Eles aparecerão aqui quando alguém enviar uma sacola pelo WhatsApp.'}</td></tr>}</tbody></table></div>
         </section>
         <section className="stock-history-section" id="historico-estoque">
-          <div className="admin-section-head"><div><span className="admin-kicker">controle</span><h2>Histórico do estoque</h2></div><div className="admin-head-actions"><button type="button" className="secondary-admin-button" onClick={() => void exportCatalogBackup()} disabled={backupExporting}><Upload size={15} /> {backupExporting ? 'Preparando backup...' : 'Backup completo'}</button>{backupDownload && <a className="primary-admin-button" href={backupDownload.url} download={backupDownload.filename}><Upload size={15} /> Baixar backup</a>}<span className="admin-breadcrumb">dados + fotos</span></div></div>
+          <div className="admin-section-head"><div><span className="admin-kicker">controle</span><h2>Histórico do estoque</h2></div><div className="admin-head-actions"><button type="button" className="secondary-admin-button" onClick={() => void exportCatalogBackup(true)} disabled={backupExporting}><Upload size={15} /> {backupExporting ? 'Preparando backup...' : 'Backup dados + fotos'}</button><button type="button" className="secondary-admin-button" onClick={() => void exportCatalogBackup(false)} disabled={backupExporting}><Upload size={15} /> Backup só dados</button>{backupDownload && <a className="primary-admin-button" href={backupDownload.url} download={backupDownload.filename}><Upload size={15} /> Baixar backup</a>}<span className="admin-breadcrumb">migração</span></div></div>
           <p className="stock-history-intro">Veja quando um tamanho foi alterado, qual era a quantidade anterior e quem realizou o ajuste.</p>
           <div className="products-table-wrap"><table className="products-table"><thead><tr><th>Produto</th><th>Tamanho</th><th>Antes</th><th>Depois</th><th>Motivo</th><th>Data</th></tr></thead><tbody>{stockHistoryLoading ? <tr><td colSpan={6}>Carregando histórico...</td></tr> : stockMovements.length ? stockMovements.map((movement) => <tr key={movement.id}><td><strong>{movement.productName}</strong></td><td>{movement.size}</td><td>{movement.previousQuantity} pares</td><td><strong>{movement.newQuantity} pares</strong></td><td>{movement.reason}</td><td>{new Date(movement.createdAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</td></tr>) : <tr><td colSpan={6}>As alterações de estoque aparecerão aqui após novos cadastros, edições ou confirmações de pedidos.</td></tr>}</tbody></table></div>
         </section>
