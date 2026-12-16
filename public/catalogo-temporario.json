@@ -551,7 +551,8 @@
       "sizes": [
         "36"
       ],
-      "price": 170
+      "price": 170,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0068/view?project=6b1ca364000132a61a05"
     },
     {
       "id": "backup-22",
@@ -722,7 +723,8 @@
         "39",
         "40"
       ],
-      "price": 70
+      "price": 70,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0222/view?project=6b1ca364000132a61a05"
     },
     {
       "id": "backup-34",
@@ -826,7 +828,8 @@
         "35",
         "37"
       ],
-      "price": 170
+      "price": 170,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0068/view?project=6b1ca364000132a61a05"
     },
     {
       "id": "backup-41",
@@ -2156,10 +2159,11 @@
     }
   ],
   "imageRestore": {
-    "restored": 117,
-    "pendingReview": 3,
+    "restored": 120,
+    "pendingReview": 0,
     "unmatched": 11,
     "source": "Appwrite 6b1ca364000132a61a05",
-    "updatedAt": "2026-12-16T18:53:08.3924351Z"
+    "updatedAt": "2026-12-16T19:12:00-03:00",
+    "heuristic": "Nos 3 casos ambíguos, foi escolhida a imagem com maior número de migração disponível."
   }
 }
