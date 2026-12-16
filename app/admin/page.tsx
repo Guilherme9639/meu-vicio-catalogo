@@ -593,9 +593,12 @@ export default function AdminPage() {
     if (supabase && session && editingProductId && !editingProductId.startsWith('demo-')) {
       const update = await supabase.from('products').update({ name: form.name.trim(), category: form.category, color: form.color.trim(), tag: form.tag || null, price: numericPrice, description: form.description.trim(), image_url: imageValue, is_active: form.isActive }).eq('id', editingProductId);
       if (update.error) { setActionMessage('Não foi possível atualizar o produto.'); return; }
-      const sizes = sizeRows.map((row) => ({ ...row, product_id: editingProductId }));
+      const existingSizesResult = await supabase.from('product_sizes').select('id,size').eq('product_id', editingProductId);
+      if (existingSizesResult.error) { console.error('[admin] Falha ao ler tamanhos atuais do produto', existingSizesResult.error); setActionMessage('Não foi possível carregar os tamanhos atuais do produto.'); return; }
+      const existingSizeIds = new Map((existingSizesResult.data || []).map((row: { id: string; size: number }) => [Number(row.size), row.id]));
+      const sizes = sizeRows.map((row) => ({ id: existingSizeIds.get(Number(row.size)) || crypto.randomUUID(), ...row, product_id: editingProductId }));
       const sizesResult = sizes.length ? await supabase.from('product_sizes').upsert(sizes, { onConflict: 'product_id,size' }) : null;
-      if (sizesResult?.error) { setActionMessage('Produto atualizado, mas não foi possível salvar os tamanhos.'); return; }
+      if (sizesResult?.error) { console.error('[admin] Falha ao salvar tamanhos do produto', sizesResult.error); setActionMessage('Produto atualizado, mas não foi possível salvar os tamanhos.'); return; }
       const selectedValues = sizeRows.map((row) => row.size);
       const removeResult = selectedValues.length ? await supabase.from('product_sizes').delete().eq('product_id', editingProductId).not('size', 'in', `(${selectedValues.join(',')})`) : await supabase.from('product_sizes').delete().eq('product_id', editingProductId);
       if (removeResult.error) { setActionMessage('Produto atualizado, mas alguns tamanhos antigos permaneceram.'); return; }
