@@ -26,11 +26,16 @@ type StockMovementRow = { id: string; product_name: string; size_label: string; 
 type LoyaltyPurchaseRow = { id: string; purchase_date: string };
 type LoyaltyCardRow = { id: string; customer_name: string; customer_phone: string | null; loyalty_purchases?: LoyaltyPurchaseRow[] | null };
 type ActivityLogRow = { id: string; action: string; entity_type: string; entity_id: string | null; description: string; created_at: string; profiles?: { full_name: string | null }[] | null };
+type ProductImageRow = { id?: string; $id?: string; product_id: string; file_id: string; image_url: string; sort_order?: number | null; status?: string | null; source?: string | null; notes?: string | null; created_at?: string | null; updated_at?: string | null; $createdAt?: string | null; $updatedAt?: string | null };
 const defaultSettings: AdminSettings = { storeName: 'Meu Vício', hours: 'Segunda a sábado • 9h às 18h', whatsappPrimary: '5531994483976', whatsappPrimaryLabel: 'Atendimento principal', whatsappSecondary: '5531999999999', whatsappSecondaryLabel: 'Número de demonstração', whatsappMessage: 'Olá! Vim pelo catálogo Meu Vício e gostaria de fazer um pedido.' };
 
 function imageAdjustStyle(adjust?: ImageAdjust) {
   const current = adjust || DEFAULT_IMAGE_ADJUST;
   return { transform: `translate(${current.x}%, ${current.y}%) scale(${current.zoom})` };
+}
+async function sha256Hex(bytes: Uint8Array) {
+  const digest = await crypto.subtle.digest('SHA-256', bytes as unknown as BufferSource);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 const initialProducts: AdminProduct[] = [
   { id: 'demo-1', name: 'Brasil Logo Branco', category: 'Adulto', price: 'R$ 39,90', stock: 17, status: 'Ativo', sizes: ['33/34', '35/36', '37/38', '39/40'], image: '/products/havaianas-branco.png' },
@@ -773,10 +778,11 @@ export default function AdminPage() {
     setActionMessage(includeImages ? 'Coletando dados e fotos do sistema...' : 'Coletando os dados do sistema...');
     const db = supabase;
     try {
-      const [categoriesResult, categorySizesResult, productsResult, ordersResult, loyaltyResult, settingsResult, stockResult, logsResult, profileResult] = await Promise.all([
+      const [categoriesResult, categorySizesResult, productsResult, productImagesResult, ordersResult, loyaltyResult, settingsResult, stockResult, logsResult, profileResult] = await Promise.all([
         db.from('categories').select('*').order('name', { ascending: true }),
         db.from('category_sizes').select('*').order('sort_order', { ascending: true }),
         db.from('products').select('*,product_sizes(*)').order('created_at', { ascending: false }),
+        db.from('product_images').select('*').order('product_id', { ascending: true }).order('sort_order', { ascending: true }),
         db.from('orders').select('*,order_items(*)').order('created_at', { ascending: false }),
         db.from('loyalty_cards').select('*,loyalty_purchases(*)').order('created_at', { ascending: false }),
         db.from('store_settings').select('*'),
@@ -793,7 +799,8 @@ export default function AdminPage() {
       if (failedQuery) { setActionMessage(`Não foi possível montar o backup: erro em ${failedQuery[0]}.`); return; }
       const exportedAt = new Date().toISOString();
       const storage = includeImages ? db.storage.from('product-images') : null;
-      const storageFiles: { path: string; size: number; contentType: string }[] = [];
+      const productImages: ProductImageRow[] = (productImagesResult.data || []) as ProductImageRow[];
+      const storageFiles: { id: string; path: string; name: string; size: number; contentType: string; createdAt: string | null; updatedAt: string | null; sha256: string }[] = [];
       const zipFiles: Record<string, Uint8Array> = {};
       if (storage) {
         const pendingFolders = [''];
@@ -824,7 +831,16 @@ export default function AdminPage() {
               const bytes = new Uint8Array(await blob.arrayBuffer());
               const safePath = filePath.replace(/\\/g, '/').replace(/^\/+/, '').replace(/\.\./g, '_');
               zipFiles[`imagens/${safePath}`] = bytes;
-              storageFiles.push({ path: filePath, size: bytes.byteLength, contentType: file.metadata?.mimetype || blob.type || 'application/octet-stream' });
+              storageFiles.push({
+                id: fileId,
+                path: filePath,
+                name: file.name,
+                size: bytes.byteLength,
+                contentType: file.metadata?.mimetype || blob.type || 'application/octet-stream',
+                createdAt: file.$createdAt || file.createdAt || null,
+                updatedAt: file.$updatedAt || file.updatedAt || null,
+                sha256: await sha256Hex(bytes),
+              });
               setActionMessage(`Baixando fotos do sistema... ${storageFiles.length} arquivo(s)`);
             }
             if (entries.length < 100) break;
@@ -834,14 +850,20 @@ export default function AdminPage() {
       }
       const backup = {
         format: 'meu-vicio-backup-completo',
-        version: 3,
+        version: 4,
         exportedAt,
         source: { project: 'Meu Vício', bucket: 'meu-vicio-imagens' },
-        migration: { imagesIncluded: includeImages, imageNote: includeImages ? 'Arquivos reais incluídos em imagens/.' : 'Somente referências de imagem incluídas; os arquivos precisam ser exportados depois.' },
+        migration: {
+          imagesIncluded: includeImages,
+          imageNote: includeImages ? 'Arquivos reais incluídos em imagens/.' : 'Somente referências de imagem incluídas; os arquivos precisam ser exportados depois.',
+          galleryIncluded: true,
+          galleryNote: 'productImages contém as imagens adicionais e seus vínculos. A imagem principal continua em products.image_url.',
+        },
         store: settingsResult.data || settings,
         categories: categoriesResult.data || [],
         categorySizes: categorySizesResult.data || [],
         products: productsResult.data || [],
+        productImages,
         orders: ordersResult.data || [],
         loyaltyCards: loyaltyResult.data || [],
         stockMovements: stockResult.data || [],
@@ -849,6 +871,20 @@ export default function AdminPage() {
         profiles: profileResult.data || [],
         storageFiles,
         imageReferences: (productsResult.data || []).map((product: { id: string; image_url?: string | null }) => ({ productId: product.id, imageUrl: product.image_url || null })),
+        imageAssociations: (productsResult.data || []).map((product: { id: string; image_url?: string | null }) => ({
+          productId: product.id,
+          primaryImageUrl: product.image_url || null,
+          additionalImages: productImages.filter((image) => image.product_id === product.id).map((image) => ({
+            id: image.id || image.$id || null,
+            fileId: image.file_id,
+            imageUrl: image.image_url,
+            sortOrder: image.sort_order ?? 0,
+            status: image.status || null,
+            source: image.source || null,
+            notes: image.notes || null,
+          })),
+        })),
+        warnings: productImagesResult.error ? [`A tabela product_images não pôde ser lida: ${productImagesResult.error.message || 'erro desconhecido'}`] : [],
         auth: { currentUser: { id: session.user.id, email: session.user.email || null }, note: 'As senhas não podem ser exportadas. Usuários devem ser recriados ou redefinir a senha no novo sistema.' },
       };
       zipFiles['dados/catalogo.json'] = strToU8(JSON.stringify(backup, null, 2));
@@ -856,8 +892,9 @@ export default function AdminPage() {
         'BACKUP COMPLETO - MEU VÍCIO',
         `Gerado em: ${exportedAt}`,
         '',
-        'dados/catalogo.json contém os registros do catálogo, estoque, pedidos, fidelidade, configurações, logs e referências das imagens.',
+        'dados/catalogo.json contém os registros do catálogo, estoque, pedidos, fidelidade, configurações, logs, imagens adicionais e vínculos das imagens.',
         includeImages ? 'imagens/ contém os arquivos reais armazenados no bucket meu-vicio-imagens.' : 'Este arquivo não contém os bytes das imagens porque foi gerado no modo “somente dados”. As referências estão no catalogo.json.',
+        'storageFiles contém o ID, nome, caminho, tamanho, tipo, datas e SHA-256 de cada arquivo. productImages e imageAssociations preservam as imagens adicionais por produto.',
         '',
         'Importante: senhas de usuários não podem ser exportadas. Antes de desligar o projeto antigo, teste a restauração dos dados e recrie os acessos no novo sistema.',
       ].join('\n'));
@@ -866,7 +903,7 @@ export default function AdminPage() {
       const filename = `backup-meu-vicio-${includeImages ? 'completo' : 'dados'}-${exportedAt.slice(0, 10)}.zip`;
       const url = URL.createObjectURL(new Blob([archive], { type: 'application/zip' }));
       setBackupDownload({ url, filename });
-      setActionMessage(`${includeImages ? 'Backup completo' : 'Backup de dados'} preparado com ${storageFiles.length} foto(s) e ${productsResult.data?.length || 0} produto(s). Clique em “Baixar backup” para salvar.`);
+      setActionMessage(`${includeImages ? 'Backup completo' : 'Backup de dados'} preparado com ${storageFiles.length} foto(s), ${productImages.length} imagem(ns) adicional(is) e ${productsResult.data?.length || 0} produto(s). Clique em “Baixar backup” para salvar.`);
     } catch (error) {
       setActionMessage(`Não foi possível concluir o backup: ${error instanceof Error ? error.message : 'erro no sistema'}.`);
     } finally {

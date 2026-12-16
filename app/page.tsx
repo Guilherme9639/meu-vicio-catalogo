@@ -1086,7 +1086,7 @@ export default function Home() {
         total: cartTotal,
         status: 'Novo',
       })
-      .then(({ error }) =>
+      .then(({ error }: { error: unknown }) =>
         error ? null : client.from('order_items').insert(orderItems),
       );
   }
