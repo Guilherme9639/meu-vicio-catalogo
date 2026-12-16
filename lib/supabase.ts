@@ -423,8 +423,11 @@ function createAppwriteCompat() {
           },
           async download(filePath: string) {
             try {
-              const result = await storage?.getFileDownload({ bucketId: imageBucketId, fileId: filePath });
-              return { data: result, error: null };
+              const downloadUrl = storage?.getFileDownload({ bucketId: imageBucketId, fileId: filePath });
+              if (!downloadUrl) return { data: null, error: { message: 'URL de download não disponível.' } };
+              const response = await fetch(downloadUrl);
+              if (!response.ok) return { data: null, error: { code: response.status, message: `Falha ao baixar o arquivo (${response.status}).` } };
+              return { data: await response.blob(), error: null };
             } catch (error) { return errorResult(error); }
           },
         };
