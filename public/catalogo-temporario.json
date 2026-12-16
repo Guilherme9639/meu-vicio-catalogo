@@ -1,5 +1,5 @@
 {
-  "exportedAt": "12/16/2026 19:30:00",
+  "exportedAt": "2026-12-16T15:36:23.226Z",
   "whatsappPrimary": "5531989826945",
   "categories": [
     "HAVAIANAS ADULTO",
@@ -246,7 +246,7 @@
         "40"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0017/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_de239008fc5075bd16ec53f25a16/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-2",
@@ -258,12 +258,10 @@
       "sizes": [
         "39",
         "40",
-        "41",
-        "42",
-        "43"
+        "41"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0146/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_e04a47b61e0ba2a850100557cb1e/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-3",
@@ -273,14 +271,11 @@
       "tag": "",
       "description": "Numeração conjugada ex:42/43",
       "sizes": [
-        "39",
         "40",
-        "41",
-        "42",
-        "43"
+        "41"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0010/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_3415ad1b9237820d14ee1471a65b/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-4",
@@ -292,11 +287,9 @@
       "sizes": [
         "35",
         "36",
-        "37",
-        "38",
         "39"
       ],
-      "price": 80,
+      "price": 95,
       "image_url": "/products/recovered/2d58b6a6-ca7d-4c02-ba6b-af06bff29301-img-0135.jpeg"
     },
     {
@@ -314,7 +307,7 @@
         "39"
       ],
       "price": 80,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0074/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_87084826bce67bb8e4d368ccdb21/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-6",
@@ -324,14 +317,10 @@
       "tag": "",
       "description": "Numeração conjugada ex: 34/35",
       "sizes": [
-        "35",
-        "36",
-        "37",
-        "38",
-        "39"
+        "38"
       ],
       "price": 150,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b22be4e002adf80ed3d/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_0ff9772d4bc89cb7d251f2ec36c1/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-7",
@@ -347,7 +336,7 @@
         "37"
       ],
       "price": 70,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0003/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_b00db062576235e79cca0251f421/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-8",
@@ -361,7 +350,7 @@
         "37"
       ],
       "price": 70,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0139/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_45c9056ee5908d362b364531df78/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-9",
@@ -377,7 +366,7 @@
         "37"
       ],
       "price": 70,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0082/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1abc8900053d6ad02a/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-10",
@@ -391,7 +380,7 @@
         "35"
       ],
       "price": 70,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0113/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1abc93001d2378bcc4/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-11",
@@ -408,25 +397,7 @@
         "43"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0051/view?project=6b1ca364000132a61a05"
-    },
-    {
-      "id": "backup-12",
-      "name": "PAPETE ATLÉTICO",
-      "category": "PAPETE FEMININA",
-      "color": "PRETA",
-      "tag": "",
-      "description": "Numeração conjugada ex: 42/43",
-      "sizes": [
-        "34",
-        "35",
-        "36",
-        "37",
-        "39",
-        "40"
-      ],
-      "price": 45,
-      "image_url": "/products/recovered/1bda621e-8ffd-4a2e-9b4b-6a99ea633643-img-0144.jpeg"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_52664713df4546399e9cf5b1673b/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-13",
@@ -438,14 +409,11 @@
       "sizes": [
         "34",
         "35",
-        "36",
-        "37",
         "38",
-        "39",
-        "40"
+        "39"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0096/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_17ee15bc414cc446bfa1558519d0/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-14",
@@ -459,11 +427,11 @@
         "43"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0034/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_caca0aa32c29cacb6ad35c4b437d/view?project=6b19cf2600055fb4fab3"
     },
     {
-      "id": "backup-15",
-      "name": "PAPETE GUCCI LAÇO",
+      "id": "backup-167",
+      "name": "PAPETE GUCCI NOZINHO",
       "category": "PAPETE FEMININA",
       "color": "BRANCA",
       "tag": "",
@@ -473,7 +441,7 @@
         "36"
       ],
       "price": 180,
-      "image_url": "/products/recovered/969b87ed-c85c-44cb-84e0-50df4efcf9e2-whatsapp-image-2026-09-09-at-15.22.05.jpeg"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_77b632285cda34bdc416cc5e87e1/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-16",
@@ -487,7 +455,7 @@
         "44"
       ],
       "price": 100,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0148/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_d9ca0681a98f995705dc20402e55/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-17",
@@ -503,11 +471,11 @@
         "44"
       ],
       "price": 160,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0119/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_a4f5c4180e98356cb2ffdb9d3da8/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-18",
-      "name": "PAPETE LOUIS VUITTON VELCRO",
+      "name": "PAPETE LOUIS VIUTTON VELCRO",
       "category": "PAPETE FEMININA",
       "color": "BRANCA",
       "tag": "",
@@ -516,11 +484,11 @@
         "36"
       ],
       "price": 200,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0072/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_64e22eabeef2eb7d2ba1092d3765/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-19",
-      "name": "PAPETE LOUIS VUITTON VELCRO",
+      "name": "PAPETE LOUIS VIUTTON VELCRO",
       "category": "PAPETE FEMININA",
       "color": "MARROM",
       "tag": "",
@@ -528,7 +496,8 @@
       "sizes": [
         "36"
       ],
-      "price": 200
+      "price": 200,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_7570bd02269104899d26bd64282c/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-20",
@@ -542,7 +511,7 @@
         "39"
       ],
       "price": 170,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0184/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_43ef48413d17302380906bed9966/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-21",
@@ -555,11 +524,11 @@
         "36"
       ],
       "price": 170,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0068/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_caa51e604a3dd3111797f0886059/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-22",
-      "name": "PAPETE LOUIS VUITTON FAIXA",
+      "name": "PAPETE LOUIS VIUTTON FAIXA",
       "category": "PAPETE FEMININA",
       "color": "BRANCA",
       "tag": "",
@@ -567,7 +536,8 @@
       "sizes": [
         "37"
       ],
-      "price": 170
+      "price": 170,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_df6e13f1300ea8544e104219369e/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-23",
@@ -580,7 +550,7 @@
         "37"
       ],
       "price": 170,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0135/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_d5933c83222d18337da984f61089/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-24",
@@ -594,7 +564,7 @@
         "38"
       ],
       "price": 200,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0072/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_38fc6cb4ce570b28cd2b269a02d9/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-25",
@@ -607,7 +577,7 @@
         "37"
       ],
       "price": 170,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0166/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_dfcff0dbe85b7308988e4be2e879/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-26",
@@ -620,23 +590,21 @@
         "35"
       ],
       "price": 170,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0152/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_b0bbbea1f99decd8b4a1f775f82a/view?project=6b19cf2600055fb4fab3"
     },
     {
-      "id": "backup-27",
-      "name": "PAPETE GUCCI LAÇO",
+      "id": "backup-168",
+      "name": "PAPETE GUCCI NOZINHO",
       "category": "PAPETE FEMININA",
       "color": "PRETA",
       "tag": "",
       "description": "",
       "sizes": [
         "34",
-        "35",
-        "36",
-        "37"
+        "35"
       ],
       "price": 180,
-      "image_url": "/products/recovered/5b646749-f6be-48f2-a5fa-5b66db9511f5-whatsapp-image-2026-09-09-at-15.22.06.jpeg"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_7e35314726cedfce4619e43b2eba/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-28",
@@ -646,13 +614,11 @@
       "tag": "",
       "description": "NUMERACAO CONJUGADA EX 33/34",
       "sizes": [
-        "35",
-        "36",
         "39",
         "40"
       ],
       "price": 130,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0172/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_b8efca5593858347384c86e3c070/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-29",
@@ -666,7 +632,7 @@
         "37"
       ],
       "price": 180,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0023/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_558cb4c8ae2e9e3d7a1b46d66e12/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-30",
@@ -679,7 +645,7 @@
         "35"
       ],
       "price": 170,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0145/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_8f212e0bd669b7893fea568893f2/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-31",
@@ -689,13 +655,9 @@
       "tag": "",
       "description": "",
       "sizes": [
-        "35",
-        "36",
-        "37",
-        "38",
-        "39"
+        "35"
       ],
-      "price": 120,
+      "price": 130,
       "image_url": "/products/recovered/e8ede5d8-9bb0-4b63-a99a-ecb8fa6322b8-whatsapp-image-2026-09-09-at-15.17.06.jpeg"
     },
     {
@@ -707,12 +669,9 @@
       "description": "",
       "sizes": [
         "35",
-        "36",
-        "37",
-        "38",
-        "39"
+        "36"
       ],
-      "price": 120,
+      "price": 130,
       "image_url": "/products/recovered/8b4c34a5-d87f-41a4-875d-13e41c962fc1-whatsapp-image-2026-09-09-at-15.16.20.jpeg"
     },
     {
@@ -723,14 +682,10 @@
       "tag": "",
       "description": "NUMERACAO CONJUGADA EX 33/34",
       "sizes": [
-        "33",
-        "37",
-        "38",
-        "39",
-        "40"
+        "33"
       ],
       "price": 70,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0222/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_875f3687f34d8b12cca9823092e4/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-34",
@@ -740,11 +695,10 @@
       "tag": "",
       "description": "",
       "sizes": [
-        "33",
-        "39"
+        "33"
       ],
       "price": 70,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0118/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_d3b9ebf821b684c979c23898810b/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-35",
@@ -756,15 +710,14 @@
       "sizes": [
         "33",
         "35",
-        "37",
         "39"
       ],
       "price": 70,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0069/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_dbcbfb9f108afbc8216682239765/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-36",
-      "name": "PAPETE LOUIS VUITTON NUVEM",
+      "name": "PAPETE LOUIS VIUTTON NUVEM",
       "category": "PAPETE FEMININA",
       "color": "MARROM",
       "tag": "",
@@ -773,7 +726,8 @@
         "37",
         "38"
       ],
-      "price": 120
+      "price": 120,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_3d3137f669e3425655377243bf4b/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-37",
@@ -786,7 +740,7 @@
         "37"
       ],
       "price": 180,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0175/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_d9b35651d9926c374b5bfd7e90a8/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-38",
@@ -801,7 +755,7 @@
         "39"
       ],
       "price": 120,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0083/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_a2b8846bb61d907607fbb0a6ad77/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-39",
@@ -821,7 +775,7 @@
         "40"
       ],
       "price": 120,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0125/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_80ebcdf93958d02a213ee9cb875f/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-40",
@@ -831,11 +785,10 @@
       "tag": "",
       "description": "",
       "sizes": [
-        "35",
-        "37"
+        "35"
       ],
       "price": 170,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0068/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_0a54869a835a714565a58cab7236/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-41",
@@ -845,11 +798,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "22",
-        "23/24"
+        "23"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0005/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_d357f648d94a876b479c44ae32ae/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-42",
@@ -864,7 +816,7 @@
         "22"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0066/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_ec38fd100fb2848bd8334dc6fbf7/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-43",
@@ -878,7 +830,7 @@
         "20"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0168/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_46f54f8dc5aa6f1bf384e8233d2b/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-44",
@@ -891,7 +843,7 @@
         "22"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0114/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_952e5e125432e967cdf48b191839/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-45",
@@ -901,12 +853,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "23/24",
-        "27/28",
-        "29/30"
+        "27",
+        "29"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0047/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_ed381f9204107af62f52266931d0/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-46",
@@ -916,12 +867,12 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "25/26",
-        "27/28",
-        "31/32"
+        "25",
+        "27",
+        "31"
       ],
       "price": 70,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0064/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_6266a2705c4dc56778c9e764e0f6/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-47",
@@ -931,10 +882,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "31/32"
+        "31"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0108/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_e19c6051d5d551732a8ca3d4dff5/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-48",
@@ -949,7 +900,7 @@
         "21"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0162/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_40a548e722630e0611c0d9a102e2/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-49",
@@ -959,11 +910,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "20",
         "22"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0129/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_4c2080b1e1378c2639a00bd4c6cf/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-50",
@@ -976,7 +926,7 @@
         "22"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0151/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_1128f086bacda58448ea90a20b5b/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-51",
@@ -986,10 +936,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "23/24"
+        "23"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0104/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_d70bc1df039f9bce1ad770961995/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-52",
@@ -999,14 +949,13 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "23/24",
-        "25/26",
-        "27/28",
-        "29/30",
-        "31/32"
+        "23",
+        "25",
+        "27",
+        "29"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0097/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_d288b874c4b92cba248e11086c91/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-53",
@@ -1016,11 +965,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "29/30",
-        "31/32"
+        "29",
+        "31"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0052/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_36b0369f24072cc4f72dd7a14e24/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-54",
@@ -1030,12 +979,12 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "27/28",
-        "29/30",
-        "31/32"
+        "27",
+        "29",
+        "31"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0093/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_7613e725adb987dc055d1c5cf986/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-55",
@@ -1045,10 +994,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "31/32"
+        "31"
       ],
       "price": 64,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0177/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_b1b1b4b2d48cdd9946fd79043d4f/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-56",
@@ -1058,10 +1007,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "25/26"
+        "25"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0147/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_47e8714fc71f6b142ba7fa870d37/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-57",
@@ -1071,13 +1020,12 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "23/24",
-        "27/28",
-        "29/30",
-        "31/32"
+        "23",
+        "27",
+        "31"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0115/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_b78738ed6489748ab500bf77076e/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-58",
@@ -1087,26 +1035,27 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "23/24",
-        "27/28",
-        "29/30",
-        "31/32"
+        "23",
+        "27",
+        "29",
+        "31"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0054/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_e15e54d4ea9f2286bac488c6d451/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-59",
-      "name": "HAVAIANAS SLIM FROZEN",
+      "name": "HAVAIANAS SLIM FROZEM",
       "category": "HAVAIANAS INFANTIL",
       "color": "AZUL",
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "27/28",
-        "33/34"
+        "27",
+        "33"
       ],
-      "price": 50
+      "price": 50,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_2c70f18438230a9e710334b758fc/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-60",
@@ -1116,10 +1065,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "35/36"
+        "35"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0169/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_518b140f042fa4686c46fb36d545/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-61",
@@ -1129,10 +1078,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "35/36"
+        "35"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0031/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_93d1494a4d9139efac43d01422ba/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-62",
@@ -1142,12 +1091,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "27/28",
-        "29/30",
-        "33/34"
+        "27",
+        "33"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0170/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_dd8eafe3f16b6127f5cf55afe319/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-63",
@@ -1157,12 +1105,12 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "25/26",
-        "27/28",
-        "31/32"
+        "25",
+        "27",
+        "31"
       ],
       "price": 60,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0062/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_b2658e0c6317167fcba24769071e/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-64",
@@ -1172,13 +1120,13 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "23/24",
-        "25/26",
-        "29/30",
-        "31/32"
+        "23",
+        "25",
+        "29",
+        "31"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0179/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_5fdb97919005b8d4061f725768c3/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-65",
@@ -1188,11 +1136,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "27/28",
-        "31/32"
+        "27",
+        "31"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0132/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_5a1e748a4f0eda81e18145484d02/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-66",
@@ -1202,13 +1150,13 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "25/26",
-        "27/28",
-        "29/30",
-        "31/32"
+        "25",
+        "27",
+        "29",
+        "31"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0039/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_b6d6bb036d3494f42e03bafd74f5/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-67",
@@ -1218,11 +1166,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "25/26",
-        "29/30"
+        "25",
+        "29"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0050/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_d82a0d3da52a5c8d3507bce27418/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-68",
@@ -1232,13 +1180,13 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "23/24",
-        "25/26",
-        "27/28",
-        "29/30"
+        "23",
+        "25",
+        "27",
+        "29"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0070/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_45fe85e5b1342b895b2f47681d27/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-69",
@@ -1248,12 +1196,12 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "23/24",
-        "27/28",
-        "29/30"
+        "23",
+        "27",
+        "29"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0059/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_af3e738c2d210f588e77dc656d0b/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-70",
@@ -1263,10 +1211,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "45/46"
+        "45"
       ],
       "price": 60,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0094/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_6962a14dd0ae0ca4b052f631bc9f/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-71",
@@ -1276,10 +1224,10 @@
       "tag": "",
       "description": "",
       "sizes": [
-        "45/46"
+        "45"
       ],
       "price": 60,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0174/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_0b5121bdad6ba3e3a7e317f88fd2/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-72",
@@ -1289,16 +1237,14 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "37/38",
-        "39/40",
-        "41/42",
-        "43/44",
-        "45/46"
+        "33",
+        "35",
+        "39",
+        "43",
+        "45"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0122/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_0ef8e2f97240bc8086a3bc5dca1d/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-73",
@@ -1308,14 +1254,14 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "37/38",
-        "39/40",
-        "41/42"
+        "33",
+        "35",
+        "37",
+        "39",
+        "41"
       ],
       "price": 55,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0079/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_92f46aba97a00017ca981f2f0c0d/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-74",
@@ -1325,12 +1271,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "35/36",
-        "37/38",
-        "39/40"
+        "39"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0171/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_a9909d256ab65efed1591dcdd1b7/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-75",
@@ -1340,14 +1284,13 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "37/38",
-        "39/40",
-        "41/42"
+        "33",
+        "35",
+        "39",
+        "41"
       ],
       "price": 74,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0076/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_568c568bcdec9f4ef569bc79053c/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-76",
@@ -1357,14 +1300,13 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "37/38",
-        "39/40",
-        "41/42"
+        "33",
+        "35",
+        "39",
+        "41"
       ],
       "price": 74,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0095/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_07672981a88b38ec128e636ef20a/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-77",
@@ -1374,14 +1316,14 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "41/42",
-        "43/44",
-        "45/46"
+        "33",
+        "35",
+        "41",
+        "43",
+        "45"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0124/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_acadab6a3537726d7662af77394b/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-78",
@@ -1391,11 +1333,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "35/36",
-        "37/38"
+        "35",
+        "37"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0026/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_7f6bd82aed8d64f34e32b8cfcda4/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-79",
@@ -1405,15 +1347,15 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "37/38",
-        "39/40",
-        "41/42",
-        "43/44"
+        "33",
+        "35",
+        "37",
+        "39",
+        "41",
+        "43"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0183/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_39b6f73171110076679945921dd1/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-80",
@@ -1423,12 +1365,12 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "37/38",
-        "39/40"
+        "33",
+        "37",
+        "39"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0063/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_94f966c4480df923d3d2fa9fd842/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-81",
@@ -1438,10 +1380,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34"
+        "33"
       ],
       "price": 60,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0176/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_b31094dfb2364658ff337addf0d9/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-82",
@@ -1451,11 +1393,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "43/44"
+        "33",
+        "43"
       ],
       "price": 70,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0103/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_6ad6ea12f0e883eb8ec8b983ea6b/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-83",
@@ -1465,11 +1407,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "37/38",
-        "39/40"
+        "37",
+        "39"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0088/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_64f43b35149766f19f100db7abea/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-84",
@@ -1479,10 +1421,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34"
+        "33"
       ],
       "price": 84,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0089/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_ba1a947fded4653c7d79f92226df/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-85",
@@ -1492,10 +1434,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34"
+        "33"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0158/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_55fa43da41aed2d5e20b0a7ae5cd/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-86",
@@ -1505,11 +1447,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "41/42"
+        "33",
+        "41"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0044/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_0f2c1b2163aa9f5c1a7c7ec43695/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-87",
@@ -1519,12 +1461,21 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "37/38",
-        "39/40"
+        "39"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0131/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_40e22b25c65a9baac02beb61a0ce/view?project=6b19cf2600055fb4fab3"
+    },
+    {
+      "id": "backup-169",
+      "name": "HAVAIANAS SQUARE CAFE",
+      "category": "HAVAIANAS ADULTO",
+      "color": "CAFE",
+      "tag": "",
+      "description": "Conforto e estilo para acompanhar a rotina.",
+      "sizes": [],
+      "price": 50,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_3daee7f54e01c0877a75f133054b/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-88",
@@ -1534,12 +1485,12 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "35/36",
-        "37/38",
-        "39/40"
+        "35",
+        "37",
+        "39"
       ],
       "price": 74,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0013/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_8063553b264e29966a5a53f558a0/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-89",
@@ -1549,12 +1500,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "39/40"
+        "33",
+        "39"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0109/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_e86a50bd33a532e5ff2cae6aeace/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-90",
@@ -1564,13 +1514,12 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "37/38",
-        "39/40",
-        "41/42"
+        "33",
+        "39",
+        "41"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0030/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_aded8df37db35ff5d2557140bf9f/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-91",
@@ -1580,14 +1529,13 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "37/38",
-        "39/40",
-        "41/42"
+        "35",
+        "37",
+        "39",
+        "41"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0046/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_3bfda04d47d4418a457decde253e/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-92",
@@ -1597,13 +1545,13 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "37/38",
-        "39/40"
+        "33",
+        "35",
+        "37",
+        "39"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0144/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_d9dd086d96c0e5709cdbe0f57e54/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-93",
@@ -1613,26 +1561,26 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "39/40"
+        "33"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0060/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_c8545c14cfe1b00b2c110051ddb2/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-94",
-      "name": "HAVAIANAS TOP AMARELO",
+      "name": "HAVAIAIANAS TOP AMARELO",
       "category": "HAVAIANAS ADULTO",
       "color": "AMARELO",
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "37/38",
-        "39/40"
+        "33",
+        "35",
+        "37",
+        "39"
       ],
-      "price": 40
+      "price": 40,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_b4fbdc6883f36eb1e96128abf412/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-95",
@@ -1642,13 +1590,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "37/38",
-        "39/40"
+        "33",
+        "39"
       ],
       "price": 70,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0020/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_f2aadea90cd42288f61bece9f157/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-96",
@@ -1658,11 +1604,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "35/36",
-        "39/40"
+        "35",
+        "39"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0080/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_c99354fe5a47d055ba533c772449/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-97",
@@ -1672,10 +1618,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34"
+        "33"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0049/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_43802b4aefacc75b8b961aa5b404/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-98",
@@ -1685,10 +1631,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "39/40"
+        "39"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0155/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_75c15cbf16f5d72f5728e87cd317/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-99",
@@ -1698,12 +1644,12 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "35/36",
-        "37/38",
-        "39/40"
+        "35",
+        "37",
+        "39"
       ],
       "price": 60,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0028/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_f44531a8bda115338ea361d5b80a/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-100",
@@ -1713,11 +1659,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "39/40",
-        "41/42"
+        "39",
+        "41"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0071/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_b6ad683d24824828a95319da415c/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-101",
@@ -1727,10 +1673,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "43/44"
+        "43"
       ],
       "price": 65,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0055/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_a2eeef5ed3e9952bb497c1488101/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-102",
@@ -1740,12 +1686,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "41/42"
+        "33",
+        "35"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0100/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_dbfefb8138be42710200d95b6cd0/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-103",
@@ -1755,10 +1700,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "35/36"
+        "35"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0102/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_edd0bde4813ee5a87a5d82ebfd72/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-104",
@@ -1768,10 +1713,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "41/42"
+        "41"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0090/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_4a9af6b6872df08736381b388a16/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-105",
@@ -1781,11 +1726,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "41/42"
+        "33",
+        "41"
       ],
       "price": 60,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0035/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_6da7878330f2ddd6edd7c3e32144/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-106",
@@ -1795,11 +1740,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "41/42"
+        "33",
+        "41"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0128/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_111a5243ec471fd8bc8650e542fd/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-107",
@@ -1812,7 +1757,7 @@
         "33/34"
       ],
       "price": 50,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0015/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_e65195d5e8e0f6a2461d3ce58274/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-108",
@@ -1822,14 +1767,12 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "37/38",
-        "39/40",
-        "41/42"
+        "33",
+        "39",
+        "41"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0033/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_65e2c7a51c5075430408ee1c1dab/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-109",
@@ -1839,10 +1782,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "37/38"
+        "37"
       ],
       "price": 74,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0156/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_e8f4639762c2d687bcf66f1c37bf/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-110",
@@ -1852,10 +1795,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34"
+        "33"
       ],
       "price": 74,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0040/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_e22786c29a9915223949756ccec4/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-111",
@@ -1865,10 +1808,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34"
+        "33"
       ],
       "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0045/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_d14ac32af41699b2196678aadd72/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-112",
@@ -1878,11 +1821,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "35/36",
-        "37/38"
+        "35"
       ],
       "price": 65,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0165/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_124d1bbeed8d1b6d30b069bea01e/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-113",
@@ -1892,14 +1834,13 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "37/38",
-        "39/40",
-        "43/44"
+        "33",
+        "35",
+        "37",
+        "39"
       ],
       "price": 55,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0159/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_c4471c7ceb92dbde5c9747961640/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-114",
@@ -1909,12 +1850,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "35/36",
-        "37/38",
-        "41/42"
+        "35",
+        "37"
       ],
       "price": 60,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0081/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_3d3b8c61f6217cc9a1b0b4a3b8f3/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-115",
@@ -1924,13 +1864,12 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "35/36",
-        "37/38",
-        "39/40",
-        "41/42"
+        "35",
+        "37",
+        "39"
       ],
       "price": 65,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0075/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_6268812d2d53c5512f61ed74d4ab/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-116",
@@ -1940,15 +1879,14 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "35/36",
-        "37/38",
-        "39/40",
-        "41/42",
-        "43/44",
-        "45/46"
+        "35",
+        "37",
+        "39",
+        "41",
+        "45"
       ],
       "price": 65,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0084/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_f0ac76df4531f266a666ba007cb4/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-117",
@@ -1958,11 +1896,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "39/40",
-        "41/42"
+        "39",
+        "41"
       ],
       "price": 55,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0014/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_ff0d87359c0143219e1a3b91ba6c/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-118",
@@ -1972,10 +1910,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "39/40"
+        "39"
       ],
       "price": 45,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0116/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_1acc48b98a5a59d5388b9f7eb897/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-119",
@@ -1985,10 +1923,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "41/42"
+        "41"
       ],
       "price": 70,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0058/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_f88b43fbfcb6717b1be8e7304a79/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-120",
@@ -1998,11 +1936,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "39/40",
-        "43/44"
+        "39",
+        "43"
       ],
       "price": 65,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0167/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_9924214c8b0737e644e38282a818/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-121",
@@ -2012,12 +1950,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "39/40",
-        "41/42",
-        "43/44"
+        "41",
+        "43"
       ],
       "price": 60,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0154/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_f32262d48a47c91c90247276df7b/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-122",
@@ -2027,13 +1964,11 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "37/38",
-        "39/40"
+        "33",
+        "35"
       ],
       "price": 65,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0141/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_469dd1a549488e4235d3248200f5/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-123",
@@ -2043,12 +1978,12 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "33/34",
-        "35/36",
-        "39/40"
+        "33",
+        "35",
+        "39"
       ],
       "price": 65,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0032/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_40b5b8dd26afd026b934f539790e/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-124",
@@ -2058,10 +1993,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "39/40"
+        "39"
       ],
       "price": 65,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0164/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_5bcde7aab288a0b8f682ec36bc02/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-125",
@@ -2071,82 +2006,10 @@
       "tag": "",
       "description": "Conforto e estilo para acompanhar a rotina.",
       "sizes": [
-        "43/44"
+        "43"
       ],
       "price": 55,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0041/view?project=6b1ca364000132a61a05"
-    },
-    {
-      "id": "backup-126",
-      "name": "HAVAIANAS BRASIL (com pequenas rachaduras)",
-      "category": "HAVAIANAS ADULTO",
-      "color": "Brasil",
-      "tag": "",
-      "description": "Clássico brasileiro para usar em todos os momentos.",
-      "sizes": [
-        "33/34"
-      ],
-      "price": 40,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b22c9a50017a74a308c/view?project=6b1ca364000132a61a05"
-    },
-    {
-      "id": "backup-127",
-      "name": "HAVAIANAS BRASIL",
-      "category": "HAVAIANAS ADULTO",
-      "color": "Azul",
-      "tag": "",
-      "description": "Visual brasileiro com cor marcante e confortável.",
-      "sizes": [
-        "37/38",
-        "43/44"
-      ],
-      "price": 55,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b22c9a50017a4e28b61/view?project=6b1ca364000132a61a05"
-    },
-    {
-      "id": "backup-128",
-      "name": "HAVAIANAS ATLETICO MINEIRO",
-      "category": "HAVAIANAS ADULTO",
-      "color": "Atlético Mineiro",
-      "tag": "",
-      "description": "Modelo para acompanhar a paixão pelo Galo.",
-      "sizes": [
-        "37/38",
-        "39/40",
-        "43/44"
-      ],
-      "price": 60,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0042/view?project=6b1ca364000132a61a05"
-    },
-    {
-      "id": "backup-129",
-      "name": "HAVAIANAS MAX CONFORT",
-      "category": "HAVAIANAS ADULTO",
-      "color": "Top Max",
-      "tag": "",
-      "description": "Conforto e estilo para acompanhar a rotina.",
-      "sizes": [
-        "43/44",
-        "45/46"
-      ],
-      "price": 65,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b22c9a50017a0f6755f/view?project=6b1ca364000132a61a05"
-    },
-    {
-      "id": "backup-130",
-      "name": "HAVAIANAS CRUZEIRO",
-      "category": "HAVAIANAS ADULTO",
-      "color": "Cruzeiro",
-      "tag": "",
-      "description": "Modelo para torcedores usarem no dia a dia.",
-      "sizes": [
-        "35/36",
-        "37/38",
-        "39/40",
-        "43/44"
-      ],
-      "price": 60,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b22c9a50017ad270d80/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_2a0271dd13c616f3405f58228a4e/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-131",
@@ -2156,12 +2019,96 @@
       "tag": "",
       "description": "Modelo temático para quem gosta de conforto e personalidade.",
       "sizes": [
-        "39/40",
-        "41/42",
-        "43/44"
+        "39"
       ],
       "price": 65,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b22c9a50017a644f887/view?project=6b1ca364000132a61a05"
+      "image_url": "/products/havaianas-star-wars.jpg"
+    },
+    {
+      "id": "backup-127",
+      "name": "HAVAIANAS BRASIL",
+      "category": "HAVAIANAS ADULTO",
+      "color": "Azul",
+      "tag": "",
+      "description": "Visual brasileiro com cor marcante e confortável.",
+      "sizes": [
+        "37",
+        "43"
+      ],
+      "price": 55,
+      "image_url": "/products/havaianas-brasil-azul.jpg"
+    },
+    {
+      "id": "backup-129",
+      "name": "HAVAIANAS MAX CONFORT",
+      "category": "HAVAIANAS ADULTO",
+      "color": "Top Max",
+      "tag": "",
+      "description": "Conforto e estilo para acompanhar a rotina.",
+      "sizes": [
+        "43",
+        "45"
+      ],
+      "price": 65,
+      "image_url": "/products/havaianas-top-max.jpg"
+    },
+    {
+      "id": "backup-130",
+      "name": "HAVAIANAS CRUZEIRO",
+      "category": "HAVAIANAS ADULTO",
+      "color": "Cruzeiro",
+      "tag": "",
+      "description": "Modelo para torcedores usarem no dia a dia.",
+      "sizes": [
+        "35",
+        "37",
+        "39",
+        "43"
+      ],
+      "price": 60,
+      "image_url": "/products/havaianas-cruzeiro.jpg#mv-adjust=%7B%22zoom%22%3A1%2C%22x%22%3A6%2C%22y%22%3A0%7D"
+    },
+    {
+      "id": "backup-170",
+      "name": "HAVAIANAS ALOHA",
+      "category": "HAVAIANAS ADULTO",
+      "color": "Preto e azul",
+      "tag": "",
+      "description": "Modelo descontraído com combinação de preto e azul.",
+      "sizes": [
+        "39",
+        "41"
+      ],
+      "price": 55,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_689d9b16885d880d2465045cac6d/view?project=6b19cf2600055fb4fab3"
+    },
+    {
+      "id": "backup-126",
+      "name": "HAVAIANAS BRASIL (com pequenas rachaduras)",
+      "category": "HAVAIANAS ADULTO",
+      "color": "Brasil",
+      "tag": "",
+      "description": "Clássico brasileiro para usar em todos os momentos.",
+      "sizes": [
+        "33"
+      ],
+      "price": 40,
+      "image_url": "/products/havaianas-brasil.jpg"
+    },
+    {
+      "id": "backup-128",
+      "name": "HAVAIANAS ATLETICO MINEIRO",
+      "category": "HAVAIANAS ADULTO",
+      "color": "Atlético Mineiro",
+      "tag": "",
+      "description": "Modelo para acompanhar a paixão pelo Galo.",
+      "sizes": [
+        "37",
+        "39",
+        "43"
+      ],
+      "price": 60,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/img_d4d448d32c39e2a0f3658d204d3b/view?project=6b19cf2600055fb4fab3"
     },
     {
       "id": "backup-132",
@@ -2194,7 +2141,7 @@
         "36"
       ],
       "price": 70,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0222/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1c6c4000060bc900d6/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-134",
@@ -2232,7 +2179,7 @@
       "description": "",
       "sizes": [],
       "price": 160,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0219/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac63f000fbafdb4c7/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-137",
@@ -2280,7 +2227,7 @@
         "39"
       ],
       "price": 70,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0216/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac598000eb93bb988/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-140",
@@ -2313,7 +2260,7 @@
         "39"
       ],
       "price": 80,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0214/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac4470008bdfa9064/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-142",
@@ -2330,7 +2277,7 @@
         "39"
       ],
       "price": 80,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0213/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac422003a313ff2be/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-143",
@@ -2346,7 +2293,7 @@
         "38"
       ],
       "price": 95,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0212/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac3c80001340ce1e5/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-144",
@@ -2362,7 +2309,7 @@
         "39"
       ],
       "price": 95,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0211/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac385001b28842552/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-145",
@@ -2375,7 +2322,7 @@
         "35"
       ],
       "price": 150,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0210/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac33a00153549d62c/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-146",
@@ -2391,7 +2338,7 @@
         "38"
       ],
       "price": 150,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0209/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac30b002438698fde/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-147",
@@ -2406,7 +2353,7 @@
         "38"
       ],
       "price": 150,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0208/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac2eb003920ea1f08/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-148",
@@ -2437,7 +2384,7 @@
         "39"
       ],
       "price": 160,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0206/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac1b000102c43aef6/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-150",
@@ -2495,7 +2442,7 @@
         "35"
       ],
       "price": 90,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0202/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac0f9001c3b04c81b/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-154",
@@ -2509,7 +2456,7 @@
         "37"
       ],
       "price": 90,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0201/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac0c8000628bf47ba/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-155",
@@ -2523,7 +2470,7 @@
         "44"
       ],
       "price": 100,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0200/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac084003d2c3932ff/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-156",
@@ -2537,7 +2484,7 @@
         "38"
       ],
       "price": 100,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0199/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac05d002ea34ecdeb/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-157",
@@ -2551,7 +2498,7 @@
         "38"
       ],
       "price": 100,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0198/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac0360004b10581c8/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-158",
@@ -2565,7 +2512,7 @@
         "38"
       ],
       "price": 100,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0197/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac01d003e23527928/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-159",
@@ -2582,7 +2529,7 @@
         "39"
       ],
       "price": 150,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0217/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1abfc300232df0b818/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-160",
@@ -2595,7 +2542,7 @@
         "41"
       ],
       "price": 120,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0192/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1abe790014a3af78dd/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-161",
@@ -2609,7 +2556,7 @@
         "41"
       ],
       "price": 120,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0195/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1abe4f000531650155/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-162",
@@ -2622,7 +2569,7 @@
         "41"
       ],
       "price": 120,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0193/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1abe030036215aac0a/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-163",
@@ -2636,7 +2583,7 @@
         "42"
       ],
       "price": 120,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0194/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1abddd003db343e57b/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-164",
@@ -2650,7 +2597,7 @@
         "39"
       ],
       "price": 120,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0191/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1abd260034a1184d5b/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-165",
@@ -2665,7 +2612,7 @@
         "41"
       ],
       "price": 120,
-      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0190/view?project=6b1ca364000132a61a05"
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1abd010012c72fff0b/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     },
     {
       "id": "backup-166",
@@ -2682,11 +2629,11 @@
     }
   ],
   "imageRestore": {
-    "restored": 161,
+    "restored": 167,
     "pendingReview": 0,
-    "unmatched": 5,
-    "source": "Appwrite 6b1ca364000132a61a05",
-    "updatedAt": "2026-12-16T20:05:00-03:00",
-    "heuristic": "Seis imagens candidatas do backup de 29/09 foram incorporadas ao catálogo como sugestões para conferência do cliente."
+    "unmatched": 0,
+    "source": "Backup completo Appwrite de 16/12/2026",
+    "updatedAt": "2026-12-16T15:36:23-03:00",
+    "heuristic": "Catálogo sincronizado com o backup completo mais recente; imagens vinculadas pelas referências dos produtos, preservando imagens locais recuperadas."
   }
 }
