@@ -780,7 +780,8 @@ export default function Home() {
           const sizes = Object.fromEntries(
             row.sizes.flatMap((label) => {
               const option = sizeOptions.find((item) => item.label === label);
-              return (option?.values || []).map((value) => [value, 1]);
+              const directValue = /^\d+$/.test(label) ? [Number(label)] : [];
+              return (option?.values || directValue).map((value) => [value, 1]);
             }),
           );
           return {

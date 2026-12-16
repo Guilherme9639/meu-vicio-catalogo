@@ -1,5 +1,5 @@
 {
-  "exportedAt": "09/22/2026 10:21:35",
+  "exportedAt": "12/16/2026 19:30:00",
   "whatsappPrimary": "5531989826945",
   "categories": [
     "HAVAIANAS ADULTO",
@@ -2156,14 +2156,531 @@
       ],
       "price": 65,
       "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b22c9a50017a644f887/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-132",
+      "name": "PAPETE MIUMIU",
+      "category": "PAPETE FEMININA",
+      "color": "DOURADA",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "price": 130,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b2028320020538e15fe/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
+    },
+    {
+      "id": "backup-133",
+      "name": "CHINELO BRILHO",
+      "category": "PAPETE FEMININA",
+      "color": "Marrom",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "price": 70,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0222/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-134",
+      "name": "PAPETE GUCCI ANEL",
+      "category": "PAPETE FEMININA",
+      "color": "",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "38"
+      ],
+      "price": 150,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1c23f7002fafac4b67/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
+    },
+    {
+      "id": "backup-135",
+      "name": "Havaianas square metálica",
+      "category": "HAVAIANAS ADULTO",
+      "color": "Terra Cota",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "37"
+      ],
+      "price": 50,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1b103b003960383b9b/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
+    },
+    {
+      "id": "backup-136",
+      "name": "GUCCI BRILHO",
+      "category": "PAPETE FEMININA",
+      "color": "PRETA",
+      "tag": "",
+      "description": "",
+      "sizes": [],
+      "price": 160,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0219/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-137",
+      "name": "PAPETE GUCCI ANEL",
+      "category": "PAPETE FEMININA",
+      "color": "BRANCA",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "36"
+      ],
+      "price": 150,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac5f30008cb750f29/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
+    },
+    {
+      "id": "backup-138",
+      "name": "PAPETE GUCCI FAIXA ANEL",
+      "category": "PAPETE FEMININA",
+      "color": "MARROM",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38"
+      ],
+      "price": 150,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac5c800353f468d7d/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
+    },
+    {
+      "id": "backup-139",
+      "name": "RASTEIRINHAS",
+      "category": "PAPETE FEMININA",
+      "color": "ROSA/AMARELO",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "price": 70,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0216/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-140",
+      "name": "PAPETE GUCCI FAIXA ANEL",
+      "category": "PAPETE FEMININA",
+      "color": "PRETA",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "39"
+      ],
+      "price": 150,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac4880018bd342dff/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
+    },
+    {
+      "id": "backup-141",
+      "name": "SALTO",
+      "category": "PAPETE FEMININA",
+      "color": "DOURADO",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "price": 80,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0214/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-142",
+      "name": "SALTO",
+      "category": "PAPETE FEMININA",
+      "color": "PRETO",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "price": 80,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0213/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-143",
+      "name": "CHINELO BRILHO",
+      "category": "PAPETE FEMININA",
+      "color": "BRANCA",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38"
+      ],
+      "price": 95,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0212/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-144",
+      "name": "CHINELO BRILH9O",
+      "category": "PAPETE FEMININA",
+      "color": "DOURADO",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "39"
+      ],
+      "price": 95,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0211/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-145",
+      "name": "PAPETE GUCCI LAÇO",
+      "category": "PAPETE FEMININA",
+      "color": "MARROM",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35"
+      ],
+      "price": 150,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0210/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-146",
+      "name": "PAPETE GUCCI LAÇO",
+      "category": "PAPETE FEMININA",
+      "color": "PRETA",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38"
+      ],
+      "price": 150,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0209/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-147",
+      "name": "PAPETE GUCCI LAÇO",
+      "category": "PAPETE FEMININA",
+      "color": "OFF",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "37",
+        "38"
+      ],
+      "price": 150,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0208/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-148",
+      "name": "PAPETE GUCCI FAIXA ANEL",
+      "category": "PAPETE FEMININA",
+      "color": "OFF",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "36",
+        "37",
+        "39"
+      ],
+      "price": 150,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac1ee002d3c0e83f4/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
+    },
+    {
+      "id": "backup-149",
+      "name": "PAPETE GUCCI BRILHO",
+      "category": "PAPETE FEMININA",
+      "color": "BEGE",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "39"
+      ],
+      "price": 160,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0206/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-150",
+      "name": "PAPETE MIU MIU",
+      "category": "PAPETE FEMININA",
+      "color": "DOURADA",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "price": 130,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac1870024315c90cb/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
+    },
+    {
+      "id": "backup-151",
+      "name": "PAPETE CORREIA GUCCI",
+      "category": "PAPETE FEMININA",
+      "color": "BEGE",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35"
+      ],
+      "price": 160,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac149002524261aea/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
+    },
+    {
+      "id": "backup-152",
+      "name": "PAPETE CORREIA GUCCI",
+      "category": "PAPETE FEMININA",
+      "color": "OFF",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "37",
+        "38"
+      ],
+      "price": 160,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ac12c00282e1b968b/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
+    },
+    {
+      "id": "backup-153",
+      "name": "PAPETE ALO",
+      "category": "PAPETE FEMININA",
+      "color": "VERDE AGUA",
+      "tag": "",
+      "description": "ACOMPANHA FAIXA DE CABELO",
+      "sizes": [
+        "34",
+        "35"
+      ],
+      "price": 90,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0202/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-154",
+      "name": "PAPETE ALO",
+      "category": "PAPETE FEMININA",
+      "color": "",
+      "tag": "",
+      "description": "ACOMPANHA FAIXA DE CABELO",
+      "sizes": [
+        "36",
+        "37"
+      ],
+      "price": 90,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0201/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-155",
+      "name": "PAPETE NUVEM",
+      "category": "PAPETE MASCULINA",
+      "color": "PRETA",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "43",
+        "44"
+      ],
+      "price": 100,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0200/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-156",
+      "name": "PAPETE NUVEM",
+      "category": "PAPETE FEMININA",
+      "color": "BRANCA",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "37",
+        "38"
+      ],
+      "price": 100,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0199/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-157",
+      "name": "PAPETE NUVEM",
+      "category": "PAPETE FEMININA",
+      "color": "LILAS",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "37",
+        "38"
+      ],
+      "price": 100,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0198/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-158",
+      "name": "PAPETE NUVEM",
+      "category": "PAPETE FEMININA",
+      "color": "ROSA",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "37",
+        "38"
+      ],
+      "price": 100,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0197/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-159",
+      "name": "PAPETE GUCCI NOZINHO ESTAMPA",
+      "category": "PAPETE FEMININA",
+      "color": "OFF",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "price": 150,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0217/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-160",
+      "name": "PAPETE MIZUNO",
+      "category": "PAPETE MASCULINA",
+      "color": "BEACA/PRETO",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "41"
+      ],
+      "price": 120,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0192/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-161",
+      "name": "PAPETE MIZUNO",
+      "category": "PAPETE MASCULINA",
+      "color": "PRETO/BRANCO",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "39",
+        "41"
+      ],
+      "price": 120,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0195/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-162",
+      "name": "PAPETE MIZUNO",
+      "category": "PAPETE MASCULINA",
+      "color": "PRETO/CINZA",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "41"
+      ],
+      "price": 120,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0193/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-163",
+      "name": "PAPETE MIZUNO",
+      "category": "PAPETE MASCULINA",
+      "color": "BEGE",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "41",
+        "42"
+      ],
+      "price": 120,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0194/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-164",
+      "name": "PAPETE LACOSTE NUVEM",
+      "category": "PAPETE MASCULINA",
+      "color": "OFF",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "38",
+        "39"
+      ],
+      "price": 120,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0191/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-165",
+      "name": "PAPETE LACOSTE NUVEM",
+      "category": "PAPETE MASCULINA",
+      "color": "PRETA",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "38",
+        "39",
+        "41"
+      ],
+      "price": 120,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/migrated_0190/view?project=6b1ca364000132a61a05"
+    },
+    {
+      "id": "backup-166",
+      "name": "PAPETE GUCCI BRILHO",
+      "category": "PAPETE FEMININA",
+      "color": "OFF",
+      "tag": "",
+      "description": "",
+      "sizes": [
+        "39"
+      ],
+      "price": 160,
+      "image_url": "https://nyc.cloud.appwrite.io/v1/storage/buckets/meu-vicio-imagens/files/6b1ab8f400353ab63028/view?project=6b19cf2600055fb4fab3&environment=&impersonateuserid="
     }
   ],
   "imageRestore": {
-    "restored": 120,
+    "restored": 155,
     "pendingReview": 0,
     "unmatched": 11,
     "source": "Appwrite 6b1ca364000132a61a05",
-    "updatedAt": "2026-12-16T19:12:00-03:00",
-    "heuristic": "Nos 3 casos ambíguos, foi escolhida a imagem com maior número de migração disponível."
+    "updatedAt": "2026-12-16T19:30:00-03:00",
+    "heuristic": "Catálogo atualizado com os 35 cadastros recentes do Appwrite, tamanhos com estoque e imagens vinculadas."
   }
 }
