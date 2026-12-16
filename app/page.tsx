@@ -776,6 +776,7 @@ export default function Home() {
         const optionsByCategory = payload.categoryOptions || {};
         const nextProducts: Product[] = payload.products.map((row) => {
           const sizeOptions = optionsByCategory[row.category] || [];
+          const parsedImage = parseImageUrl(row.image_url);
           const sizes = Object.fromEntries(
             row.sizes.flatMap((label) => {
               const option = sizeOptions.find((item) => item.label === label);
@@ -785,8 +786,8 @@ export default function Home() {
           return {
             ...row,
             price: row.price,
-            image: parseImageUrl(row.image_url).src,
-            imageAdjust: parseImageUrl(row.image_url).adjust,
+            image: row.image_url ? parsedImage.src : '',
+            imageAdjust: parsedImage.adjust,
             sizes,
             sizeOptions,
             registeredSizes: row.sizes,
@@ -1574,7 +1575,7 @@ export default function Home() {
                         fill={isFavorite ? 'currentColor' : 'none'}
                       />
                     </button>
-                    {usingBackupCatalog ? (
+                    {!product.image ? (
                       <div
                         className="backup-image-placeholder"
                         aria-label={`Foto temporariamente indisponível para ${product.name}`}
