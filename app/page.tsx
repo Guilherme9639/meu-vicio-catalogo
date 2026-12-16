@@ -768,7 +768,7 @@ export default function Home() {
           cache: 'no-store',
         });
         if (!response.ok) {
-          throw new Error('Não foi possível carregar o catálogo temporário.');
+          throw new Error('Não foi possível carregar o catálogo.');
         }
         const payload = (await response.json()) as BackupCatalogPayload;
         if (!mounted) return;
@@ -1136,7 +1136,7 @@ export default function Home() {
   }
   function consultBackupProduct(product: Product) {
     const message = [
-      'Olá! Vi este modelo no catálogo temporário da Meu Vício.',
+      'Olá! Vi este modelo no catálogo Meu Vício, que está em atualização.',
       `Modelo: ${product.name}`,
       `Categoria: ${product.category}`,
       `Cor: ${product.color}`,
@@ -1508,9 +1508,8 @@ export default function Home() {
             className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950"
             role="status"
           >
-            Catálogo temporário baseado no backup de 22/09. As fotos estão
-            indisponíveis; valores e tamanhos são os registrados nessa data e
-            devem ser confirmados com a loja pelo WhatsApp.
+            Catálogo em atualização das informações. Para confirmar
+            disponibilidade, valores e tamanhos, fale com a loja pelo WhatsApp.
           </div>
         )}
         <div className="results-row">
