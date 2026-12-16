@@ -279,8 +279,10 @@ export default function AdminPage() {
     }
     async function loadActivityLogs() {
       setLogsLoading(true);
-      const { data } = await db.from('activity_logs').select('id,action,entity_type,entity_id,description,created_at,profiles:changed_by(full_name)').order('created_at', { ascending: false }).limit(100);
-      if (mounted && data) setActivityLogs(data.map((row: ActivityLogRow) => ({ id: row.id, action: row.action, entityType: row.entity_type, entityId: row.entity_id, description: row.description, createdAt: row.created_at, userName: row.profiles?.[0]?.full_name || 'Administrador' })));
+      // O backup preserva os logs, mas não possui perfis vinculados. A leitura
+      // não deve depender de um relacionamento inexistente para exibir o histórico.
+      const { data } = await db.from('activity_logs').select('id,action,entity_type,entity_id,description,created_at').order('created_at', { ascending: false }).limit(100);
+      if (mounted && data) setActivityLogs(data.map((row: ActivityLogRow) => ({ id: row.id, action: row.action, entityType: row.entity_type, entityId: row.entity_id, description: row.description, createdAt: row.created_at, userName: 'Administrador' })));
       if (mounted) setLogsLoading(false);
     }
     const loadedSections = new Set<string>();
