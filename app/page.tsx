@@ -73,6 +73,7 @@ type BackupCatalogPayload = {
     tag?: string;
     description: string;
     sizes: string[];
+    size_quantities?: Record<string, number>;
     image_url?: string;
   }>;
 };
@@ -777,13 +778,21 @@ export default function Home() {
         const nextProducts: Product[] = payload.products.map((row) => {
           const sizeOptions = optionsByCategory[row.category] || [];
           const parsedImage = parseImageUrl(row.image_url);
-          const sizes = Object.fromEntries(
-            row.sizes.flatMap((label) => {
-              const option = sizeOptions.find((item) => item.label === label);
-              const directValue = /^\d+$/.test(label) ? [Number(label)] : [];
-              return (option?.values || directValue).map((value) => [value, 1]);
-            }),
-          );
+          const storedQuantities = row.size_quantities || {};
+          const sizes = Object.keys(storedQuantities).length
+            ? Object.fromEntries(
+                Object.entries(storedQuantities).map(([size, quantity]) => [
+                  Number(size),
+                  Number(quantity) || 0,
+                ]),
+              )
+            : Object.fromEntries(
+                row.sizes.flatMap((label) => {
+                  const option = sizeOptions.find((item) => item.label === label);
+                  const directValue = /^\d+$/.test(label) ? [Number(label)] : [];
+                  return (option?.values || directValue).map((value) => [value, 1]);
+                }),
+              );
           return {
             ...row,
             price: row.price,
@@ -927,6 +936,9 @@ export default function Home() {
       return catalogProducts
         .filter((product) => {
           const term = search.trim().toLowerCase();
+          const hasStock = Object.values(product.sizes).some(
+            (quantity) => Number(quantity) > 0,
+          );
           const selectedOption = (
             product.sizeOptions || defaultOptionsForCategory(product.category)
           ).find((option) => option.label === selectedSize);
@@ -938,6 +950,7 @@ export default function Home() {
               ),
             );
           return (
+            hasStock &&
             (category === 'Todos' || product.category === category) &&
             hasSize &&
             (!term ||
