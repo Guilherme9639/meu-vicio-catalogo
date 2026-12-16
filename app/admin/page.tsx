@@ -581,11 +581,11 @@ export default function AdminPage() {
     let imageUrl: string | null = form.image.startsWith('blob:') ? null : form.image;
     if (imageFile && supabase && session) {
       const path = `${crypto.randomUUID()}-${imageFile.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-')}`;
-      const upload = await supabase.storage.from('product-images').upload(path, imageFile, { contentType: imageFile.type, upsert: false });
+      const upload = await supabase.storage.from('meu-vicio-imagens').upload(path, imageFile, { contentType: imageFile.type, upsert: false });
       if (upload.error) { setActionMessage('Não foi possível enviar a imagem. Confira as permissões do armazenamento de imagens.'); return; }
       const uploadedFileId = upload.data?.$id || upload.data?.id || upload.data?.path || path;
       if (!uploadedFileId) { setActionMessage('A imagem foi enviada, mas não foi possível gerar o link.'); return; }
-      imageUrl = supabase.storage.from('product-images').getPublicUrl(uploadedFileId).data.publicUrl;
+      imageUrl = supabase.storage.from('meu-vicio-imagens').getPublicUrl(uploadedFileId).data.publicUrl;
     }
     const imageValue = imageUrl ? serializeImageUrl(imageUrl, form.imageAdjust) : form.image;
     const productSizeOptions = getOptionsForCategory(form.category);
@@ -798,7 +798,7 @@ export default function AdminPage() {
       const failedQuery = queryErrors.find(([, error]) => error);
       if (failedQuery) { setActionMessage(`Não foi possível montar o backup: erro em ${failedQuery[0]}.`); return; }
       const exportedAt = new Date().toISOString();
-      const storage = includeImages ? db.storage.from('product-images') : null;
+      const storage = includeImages ? db.storage.from('meu-vicio-imagens') : null;
       const productImages: ProductImageRow[] = (productImagesResult.data || []) as ProductImageRow[];
       const storageFiles: { id: string; path: string; name: string; size: number; contentType: string; createdAt: string | null; updatedAt: string | null; sha256: string }[] = [];
       const zipFiles: Record<string, Uint8Array> = {};
