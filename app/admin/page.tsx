@@ -51,6 +51,13 @@ function verifyImageUrl(value: string) {
     image.src = parsed.toString();
   });
 }
+async function verifyImageUrlWithRetry(value: string, attempts = 3) {
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    if (await verifyImageUrl(value)) return true;
+    if (attempt < attempts - 1) await new Promise((resolve) => window.setTimeout(resolve, 800));
+  }
+  return false;
+}
 function withTimeout<T>(promise: Promise<T>, milliseconds: number, message: string) {
   return new Promise<T>((resolve, reject) => {
     const timer = window.setTimeout(() => reject(new Error(message)), milliseconds);
@@ -620,7 +627,16 @@ export default function AdminPage() {
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
           body: JSON.stringify({ filename: imageFile.name, contentType: imageFile.type }),
         }), 15000, 'O servidor demorou para preparar o upload.');
-        if (!prepared.ok) throw new Error('R2 preparation failed');
+        if (!prepared.ok) {
+          let detail = '';
+          try {
+            const body = await prepared.clone().json() as { error?: string };
+            detail = body.error || '';
+          } catch {
+            detail = '';
+          }
+          throw new Error(`R2 preparation failed${detail ? `: ${detail}` : ` (${prepared.status})`}`);
+        }
         const uploadData = await prepared.json() as { uploadUrl?: string; publicUrl?: string };
         if (!uploadData.uploadUrl || !uploadData.publicUrl) throw new Error('R2 URL missing');
         const uploaded = await withTimeout(fetch(uploadData.uploadUrl, {
@@ -630,7 +646,7 @@ export default function AdminPage() {
         }), 15000, 'O armazenamento demorou para receber a imagem.');
         if (!uploaded.ok) throw new Error('R2 upload failed');
         imageUrl = uploadData.publicUrl;
-        if (!imageUrl || !(await verifyImageUrl(imageUrl))) throw new Error('A imagem do Cloudflare não pôde ser visualizada após o envio.');
+        if (!imageUrl || !(await verifyImageUrlWithRetry(imageUrl))) throw new Error('A imagem do Cloudflare não pôde ser visualizada após o envio.');
       } catch (error) {
         console.warn('[admin] Cloudflare indisponível; usando armazenamento de contingência', error);
         const path = `${crypto.randomUUID()}-${imageFile.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-')}`;
@@ -638,9 +654,21 @@ export default function AdminPage() {
         if (fallbackUpload.error) { setActionMessage('Não foi possível enviar a imagem. Tente novamente em instantes.'); return; }
         const uploadedFileId = fallbackUpload.data?.$id || fallbackUpload.data?.id || fallbackUpload.data?.path || path;
         if (!uploadedFileId) { setActionMessage('A imagem foi enviada, mas não foi possível gerar o link.'); return; }
-        imageUrl = supabase.storage.from('meu-vicio-imagens').getPublicUrl(uploadedFileId).data.publicUrl;
-        if (!imageUrl || !(await verifyImageUrl(imageUrl))) { setActionMessage('A imagem foi enviada, mas ainda não está disponível para visualização. Tente novamente em instantes.'); return; }
-        imageStorageNotice = ' (imagem salva no armazenamento de contingência)';
+        const publicUrl = supabase.storage.from('meu-vicio-imagens').getPublicUrl(uploadedFileId).data.publicUrl;
+        if (publicUrl && (await verifyImageUrlWithRetry(publicUrl))) {
+          imageUrl = publicUrl;
+        } else {
+          const signedResult = await withTimeout(supabase.storage.from('meu-vicio-imagens').createSignedUrl(uploadedFileId, 60 * 60 * 24 * 365) as Promise<{ data: { signedUrl?: string } | null; error: { message?: string } | null }>, 15000, 'Não foi possível preparar o link temporário da imagem.');
+          const signedUrl = signedResult.data?.signedUrl || '';
+          if (signedResult.error || !signedUrl || !(await verifyImageUrlWithRetry(signedUrl))) {
+            console.error('[admin] Imagem de contingência sem acesso público', { publicUrl, signedError: signedResult.error });
+            setActionMessage('A imagem foi enviada, mas o armazenamento não liberou acesso à visualização.');
+            return;
+          }
+          imageUrl = signedUrl;
+          imageStorageNotice = ' (imagem salva com link temporário de contingência)';
+        }
+        if (!imageStorageNotice) imageStorageNotice = ' (imagem salva no armazenamento de contingência)';
       }
     }
     const imageValue = imageUrl ? serializeImageUrl(imageUrl, form.imageAdjust) : form.image;
