@@ -37,7 +37,11 @@ function verifyImageUrl(value: string) {
   return new Promise<boolean>((resolve) => {
     const image = new Image();
     const parsed = new URL(value, window.location.href);
-    parsed.searchParams.set('mv-image-check', crypto.randomUUID());
+    // Links assinados (Supabase/Appwrite) não devem receber parâmetros
+    // adicionais: alguns provedores validam a assinatura usando a query
+    // completa. O cache-buster só é necessário para URLs públicas.
+    const hasSignedQuery = parsed.searchParams.has('token') || parsed.searchParams.has('X-Amz-Signature') || parsed.searchParams.has('signature');
+    if (!hasSignedQuery) parsed.searchParams.set('mv-image-check', crypto.randomUUID());
     let settled = false;
     const finish = (result: boolean) => {
       if (settled) return;
