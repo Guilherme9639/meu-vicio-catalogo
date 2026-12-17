@@ -668,7 +668,7 @@ export default function AdminPage() {
           // segunda validação via Image pode falhar por CORS, cache ou por
           // regras de assinatura da URL, embora o link esteja válido.
           if (signedResult.error || !signedUrl) {
-            console.error('[admin] Imagem de contingência sem acesso público', { publicUrl, signedError: signedResult.error });
+            console.error('[admin] Imagem de contingência sem acesso público', JSON.stringify({ publicUrl, signedError: signedResult.error }));
             setActionMessage('A imagem foi enviada, mas o armazenamento não liberou acesso à visualização.');
             return;
           }
