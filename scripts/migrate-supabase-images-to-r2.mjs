@@ -21,7 +21,6 @@ for (const [name, value] of Object.entries({
 
 const db = createClient(supabaseUrl, supabaseKey, { auth: { persistSession: false } });
 const endpoint = new URL(r2Endpoint);
-const encoder = new TextEncoder();
 
 function encodedPath(key) {
   return `/${key.split('/').map((part) => encodeURIComponent(part)).join('/')}`;
@@ -56,12 +55,19 @@ async function r2Request(method, key, body, contentType) {
   });
 }
 
-async function listFiles() {
+async function listFiles(path = '') {
   const files = [];
   for (let offset = 0; ; offset += 1000) {
-    const result = await db.storage.from(r2Bucket).list('', { limit: 1000, offset });
+    const result = await db.storage.from(r2Bucket).list(path, { limit: 1000, offset });
     if (result.error) throw result.error;
-    files.push(...(result.data || []));
+    for (const file of result.data || []) {
+      const childPath = path ? `${path}/${file.name}` : file.name;
+      if (file.id === null && file.metadata === null) {
+        files.push(...await listFiles(childPath));
+      } else {
+        files.push({ ...file, name: childPath });
+      }
+    }
     if (!result.data || result.data.length < 1000) return files;
   }
 }
@@ -69,14 +75,14 @@ async function listFiles() {
 async function main() {
   const files = await listFiles();
   const report = { apply, bucket: r2Bucket, total: files.length, uploaded: 0, skipped: 0, failed: [] };
-  for (const file of files) {
+  const uploadOne = async (file) => {
     const key = String(file.name || '').replace(/^\/+/, '');
-    if (!key) continue;
+    if (!key) return;
     const publicUrl = db.storage.from(r2Bucket).getPublicUrl(key).data.publicUrl;
     const response = await fetch(publicUrl);
     if (!response.ok) {
       report.failed.push({ key, reason: `Supabase respondeu ${response.status}` });
-      continue;
+      return;
     }
     const bytes = Buffer.from(await response.arrayBuffer());
     const contentType = file.metadata?.mimetype || 'application/octet-stream';
@@ -90,6 +96,9 @@ async function main() {
     } else {
       report.skipped += 1;
     }
+  };
+  for (let index = 0; index < files.length; index += 6) {
+    await Promise.all(files.slice(index, index + 6).map(uploadOne));
   }
   console.log(JSON.stringify(report, null, 2));
 }

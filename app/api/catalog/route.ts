@@ -4,6 +4,7 @@ type CatalogPayload = {
   data: Record<string, unknown>[];
   categoryRows: Record<string, unknown>[];
   categorySizeRows: Record<string, unknown>[];
+  settings: Record<string, unknown> | null;
 };
 
 const cacheTtlMs = 5 * 60_000;
@@ -12,7 +13,7 @@ let inFlight: Promise<CatalogPayload> | null = null;
 
 async function loadCatalog() {
   if (!supabaseLegacy) throw new Error('Supabase não está configurado.');
-  const [productsResult, categoriesResult, categorySizesResult, productSizesResult] = await Promise.all([
+  const [productsResult, categoriesResult, categorySizesResult, productSizesResult, settingsResult] = await Promise.all([
     supabaseLegacy
       .from('products')
       .select('id,name,category,color,tag,price,description,image_url,created_at,product_sizes(size,quantity)')
@@ -21,11 +22,17 @@ async function loadCatalog() {
     supabaseLegacy.from('categories').select('id,name').order('name', { ascending: true }),
     supabaseLegacy.from('category_sizes').select('id,category_id,size_label,size_values,sort_order').order('sort_order', { ascending: true }),
     supabaseLegacy.from('product_sizes').select('id,product_id,size,quantity'),
+    supabaseLegacy
+      .from('store_settings')
+      .select('store_name,hours,whatsapp_primary,whatsapp_primary_label,whatsapp_secondary,whatsapp_secondary_label,whatsapp_message')
+      .eq('id', 'default')
+      .maybeSingle(),
   ]);
   if (productsResult.error) throw productsResult.error;
   if (categoriesResult.error) throw categoriesResult.error;
   if (categorySizesResult.error) throw categorySizesResult.error;
   if (productSizesResult.error) throw productSizesResult.error;
+  if (settingsResult.error) throw settingsResult.error;
 
   const productRows = (productsResult.data || []) as Record<string, unknown>[];
   const categoryRows = (categoriesResult.data || []) as Record<string, unknown>[];
@@ -45,7 +52,12 @@ async function loadCatalog() {
       typeof row.id === 'string' ? row.id : typeof row.$id === 'string' ? row.$id : '',
     ) || [],
   }));
-  return { data, categoryRows, categorySizeRows };
+  return {
+    data,
+    categoryRows,
+    categorySizeRows,
+    settings: (settingsResult.data || null) as Record<string, unknown> | null,
+  };
 }
 
 export async function GET() {

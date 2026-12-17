@@ -78,7 +78,7 @@ type BackupCatalogPayload = {
   }>;
 };
 
-const PUBLIC_CACHE_TTL_MS = 60_000;
+const PUBLIC_CACHE_TTL_MS = 5 * 60_000;
 const CATALOG_CACHE_KEY = 'meu-vicio-public-catalog-v6';
 const SETTINGS_CACHE_KEY = 'meu-vicio-store-settings-v3';
 
@@ -819,19 +819,6 @@ export default function Home() {
       if (!supabase) {
         await applyBackupCatalog();
         return;
-      }
-
-      try {
-        const cachedResponse = await fetch('/api/catalog', { cache: 'no-store' });
-        if (cachedResponse.ok) {
-          const payload = (await cachedResponse.json()) as CatalogCachePayload;
-          if (!mounted) return;
-          writeBrowserCache(CATALOG_CACHE_KEY, payload);
-          applyCatalog(payload);
-          return;
-        }
-      } catch {
-        // Mantém a consulta direta como fallback para não interromper o catálogo.
       }
 
       const [productsResult, categoriesResult, categorySizesResult] =
@@ -1608,6 +1595,11 @@ export default function Home() {
                           alt={`${product.name} - ${product.color}`}
                           loading="lazy"
                           decoding="async"
+                          onError={(event) => {
+                            if (event.currentTarget.dataset.fallbackApplied) return;
+                            event.currentTarget.dataset.fallbackApplied = 'true';
+                            event.currentTarget.src = '/products/image-unavailable.svg';
+                          }}
                         />
                       </button>
                     )}
@@ -1781,6 +1773,11 @@ export default function Home() {
                 style={imageAdjustStyle(activeProduct.imageAdjust)}
                 src={optimizedAppwriteImageUrl(activeProduct.image)}
                 alt=""
+                onError={(event) => {
+                  if (event.currentTarget.dataset.fallbackApplied) return;
+                  event.currentTarget.dataset.fallbackApplied = 'true';
+                  event.currentTarget.src = '/products/image-unavailable.svg';
+                }}
               />
             </div>
             <div className="modal-content">
@@ -1849,6 +1846,11 @@ export default function Home() {
               <img
                 src={optimizedAppwriteImageUrl(imagePreviewProduct.image)}
                 alt={`${imagePreviewProduct.name} - ${imagePreviewProduct.color}`}
+                onError={(event) => {
+                  if (event.currentTarget.dataset.fallbackApplied) return;
+                  event.currentTarget.dataset.fallbackApplied = 'true';
+                  event.currentTarget.src = '/products/image-unavailable.svg';
+                }}
               />
             </div>
             <div className="full-image-caption">
@@ -1909,7 +1911,11 @@ export default function Home() {
                       key={`${item.id}-${item.selectedSize}`}
                     >
                       <div className="drawer-thumb">
-                        <img src={optimizedAppwriteImageUrl(item.image, 240, 240)} alt="" loading="lazy" decoding="async" />
+                        <img src={optimizedAppwriteImageUrl(item.image, 240, 240)} alt="" loading="lazy" decoding="async" onError={(event) => {
+                          if (event.currentTarget.dataset.fallbackApplied) return;
+                          event.currentTarget.dataset.fallbackApplied = 'true';
+                          event.currentTarget.src = '/products/image-unavailable.svg';
+                        }} />
                       </div>
                       <div className="min-w-0 flex-1">
                         <h3>{item.name}</h3>

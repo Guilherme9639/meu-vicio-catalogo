@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Imagem indisponível</title>
+  <desc id="desc">Imagem do produto temporariamente indisponível</desc>
+  <rect width="800" height="800" fill="#f5f3f0"/>
+  <rect x="120" y="155" width="560" height="420" rx="28" fill="#ebe7e2"/>
+  <path d="M205 490l125-135 100 104 75-78 90 109H205z" fill="#d2cbc4"/>
+  <circle cx="300" cy="270" r="38" fill="#c5bcb3"/>
+  <text x="400" y="655" fill="#8c8178" font-family="Arial, sans-serif" font-size="30" text-anchor="middle">Foto indisponível</text>
+</svg>
