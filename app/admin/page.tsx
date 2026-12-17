@@ -51,6 +51,12 @@ function verifyImageUrl(value: string) {
     image.src = parsed.toString();
   });
 }
+function withTimeout<T>(promise: Promise<T>, milliseconds: number, message: string) {
+  return new Promise<T>((resolve, reject) => {
+    const timer = window.setTimeout(() => reject(new Error(message)), milliseconds);
+    promise.then((value) => { window.clearTimeout(timer); resolve(value); }, (error) => { window.clearTimeout(timer); reject(error); });
+  });
+}
 async function sha256Hex(bytes: Uint8Array) {
   const digest = await crypto.subtle.digest('SHA-256', bytes as unknown as BufferSource);
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
@@ -609,26 +615,26 @@ export default function AdminPage() {
     if (imageFile && supabase && session) {
       if (imageFile.size > 10 * 1024 * 1024) { setActionMessage('A imagem deve ter no máximo 10 MB.'); return; }
       try {
-        const prepared = await fetch('/api/upload-image', {
+        const prepared = await withTimeout(fetch('/api/upload-image', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
           body: JSON.stringify({ filename: imageFile.name, contentType: imageFile.type }),
-        });
+        }), 15000, 'O servidor demorou para preparar o upload.');
         if (!prepared.ok) throw new Error('R2 preparation failed');
         const uploadData = await prepared.json() as { uploadUrl?: string; publicUrl?: string };
         if (!uploadData.uploadUrl || !uploadData.publicUrl) throw new Error('R2 URL missing');
-        const uploaded = await fetch(uploadData.uploadUrl, {
+        const uploaded = await withTimeout(fetch(uploadData.uploadUrl, {
           method: 'PUT',
           headers: { 'Content-Type': imageFile.type },
           body: imageFile,
-        });
+        }), 15000, 'O armazenamento demorou para receber a imagem.');
         if (!uploaded.ok) throw new Error('R2 upload failed');
         imageUrl = uploadData.publicUrl;
         if (!imageUrl || !(await verifyImageUrl(imageUrl))) throw new Error('A imagem do Cloudflare não pôde ser visualizada após o envio.');
       } catch (error) {
         console.warn('[admin] Cloudflare indisponível; usando armazenamento de contingência', error);
         const path = `${crypto.randomUUID()}-${imageFile.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-')}`;
-        const fallbackUpload = await supabase.storage.from('meu-vicio-imagens').upload(path, imageFile, { contentType: imageFile.type, upsert: false });
+        const fallbackUpload = await withTimeout(supabase.storage.from('meu-vicio-imagens').upload(path, imageFile, { contentType: imageFile.type, upsert: false }) as Promise<{ data: { $id?: string; id?: string; path?: string } | null; error: { message?: string } | null }>, 15000, 'O armazenamento de contingência demorou para receber a imagem.');
         if (fallbackUpload.error) { setActionMessage('Não foi possível enviar a imagem. Tente novamente em instantes.'); return; }
         const uploadedFileId = fallbackUpload.data?.$id || fallbackUpload.data?.id || fallbackUpload.data?.path || path;
         if (!uploadedFileId) { setActionMessage('A imagem foi enviada, mas não foi possível gerar o link.'); return; }
