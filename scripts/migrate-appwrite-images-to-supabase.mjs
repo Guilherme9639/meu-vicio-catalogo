@@ -74,8 +74,31 @@ const currentProducts = (currentProductsResult.data || []).map((product) => ({
 
 const mapped = new Map();
 const usedProductIds = new Set();
+// These four records are duplicated by name/color/category in the historical
+// data. Pin them explicitly so the adult and children's images cannot swap.
+const pinnedMatches = new Map([
+  ['backup-59', '3136fdd8-8953-4c4c-8791-3da3db1348c2'],
+  ['backup-60', 'f1999ac3-8db3-462b-9168-5169f1834899'],
+  ['backup-61', '8619bdf1-a6a3-49db-b538-ce91529c551f'],
+  ['backup-62', 'c5d6a43d-504a-42c9-9b4b-1b0fb3650525'],
+]);
 for (const item of staticCatalog.products || []) {
   if (!item.image_url) continue;
+  const pinnedId = pinnedMatches.get(item.id);
+  if (pinnedId) {
+    const pinnedProduct = currentProducts.find((product) => product.id === pinnedId);
+    if (pinnedProduct) {
+      usedProductIds.add(pinnedId);
+      mapped.set(pinnedId, {
+        product: pinnedProduct,
+        sourceUrl: item.image_url,
+        source: 'catalogo-revisado-pinned',
+        staticId: item.id,
+        score: 999,
+      });
+      continue;
+    }
+  }
   const ranked = currentProducts
     .filter((product) => !usedProductIds.has(product.id))
     .map((product) => ({ product, score: matchScore(item, product) }))
@@ -128,7 +151,7 @@ for (const [productId, item] of mapped) {
     const publicUrl = db.storage.from(bucket).getPublicUrl(path).data.publicUrl;
     const update = await db.from('products').update({ image_url: publicUrl }).eq('id', productId);
     if (update.error) throw new Error(update.error.message);
-    const image = await db.from('product_images').upsert({ id: `primary-${productId}`, product_id: productId, image_url: publicUrl, sort_order: 0, created_at: item.product.created_at }, { onConflict: 'id' });
+    const image = await db.from('product_images').upsert({ id: `primary-${productId}`, product_id: productId, image_url: publicUrl, sort_order: 0, created_at: current.data.created_at }, { onConflict: 'id' });
     if (image.error) throw new Error(`vínculo auxiliar: ${image.error.message}`);
     successfulIds.add(productId);
     uploaded += 1;
