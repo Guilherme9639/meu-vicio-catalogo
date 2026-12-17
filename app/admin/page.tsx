@@ -664,7 +664,10 @@ export default function AdminPage() {
         } else {
           const signedResult = await withTimeout(supabase.storage.from('meu-vicio-imagens').createSignedUrl(uploadedFileId, 60 * 60 * 24 * 365) as Promise<{ data: { signedUrl?: string } | null; error: { message?: string } | null }>, 15000, 'Não foi possível preparar o link temporário da imagem.');
           const signedUrl = signedResult.data?.signedUrl || '';
-          if (signedResult.error || !signedUrl || !(await verifyImageUrlWithRetry(signedUrl))) {
+          // O próprio storage já confirmou a criação do link assinado. Uma
+          // segunda validação via Image pode falhar por CORS, cache ou por
+          // regras de assinatura da URL, embora o link esteja válido.
+          if (signedResult.error || !signedUrl) {
             console.error('[admin] Imagem de contingência sem acesso público', { publicUrl, signedError: signedResult.error });
             setActionMessage('A imagem foi enviada, mas o armazenamento não liberou acesso à visualização.');
             return;
