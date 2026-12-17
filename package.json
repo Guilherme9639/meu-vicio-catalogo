@@ -14,7 +14,7 @@
     "lint": "oxlint",
     "format": "oxfmt",
     "db:generate": "drizzle-kit generate",
-    "backup:full": "node scripts/backup-meu-vicio.mjs"
+    "backup:full": "node scripts/backup-supabase-r2.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.7.0",
