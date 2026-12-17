@@ -38,8 +38,16 @@ function verifyImageUrl(value: string) {
     const image = new Image();
     const parsed = new URL(value, window.location.href);
     parsed.searchParams.set('mv-image-check', crypto.randomUUID());
-    image.onload = () => resolve(true);
-    image.onerror = () => resolve(false);
+    let settled = false;
+    const finish = (result: boolean) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timeout);
+      resolve(result);
+    };
+    const timeout = window.setTimeout(() => finish(false), 10000);
+    image.onload = () => finish(true);
+    image.onerror = () => finish(false);
     image.src = parsed.toString();
   });
 }
