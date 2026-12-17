@@ -79,7 +79,7 @@ type BackupCatalogPayload = {
 };
 
 const PUBLIC_CACHE_TTL_MS = 5 * 60_000;
-const CATALOG_CACHE_KEY = 'meu-vicio-public-catalog-v4';
+const CATALOG_CACHE_KEY = 'meu-vicio-public-catalog-v5';
 const SETTINGS_CACHE_KEY = 'meu-vicio-store-settings-v2';
 
 const DEFAULT_STORE_SETTINGS: StoreSettings = {
