@@ -136,6 +136,7 @@ export default function AdminPage() {
   const [showForm, setShowForm] = useState(false);
   const [importNotice, setImportNotice] = useState(false);
   const [imageFile, setImageFile] = useState<File | null>(null);
+  const [productSaving, setProductSaving] = useState(false);
   const [categories, setCategories] = useState<AdminCategory[]>([{ id: 'adulto', name: 'Adulto' }, { id: 'infantil', name: 'Infantil' }]);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [categoryError, setCategoryError] = useState('');
@@ -587,11 +588,16 @@ export default function AdminPage() {
     void createActivityLog('Edição', 'Categoria', `Numerações da categoria ${category.name} atualizadas.`, category.id, { sizes: options.map((option) => option.label) });
   }
   async function saveProduct() {
+    if (productSaving) return;
+    setProductSaving(true);
+    setActionMessage('Salvando produto...');
     try {
       await saveProductUnsafe();
     } catch (error) {
       console.error('[admin] Falha inesperada ao salvar produto', error);
       setActionMessage('Não foi possível salvar o produto. Confira os dados e tente novamente.');
+    } finally {
+      setProductSaving(false);
     }
   }
   async function saveProductUnsafe() {
