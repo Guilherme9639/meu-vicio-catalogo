@@ -17,24 +17,16 @@ function supabaseObjectPath(value: string) {
 }
 
 /**
- * Returns the Cloudflare R2/CDN URL when the migration is enabled.
- * Until the CDN base is configured, the original public URL is preserved so
- * a partial migration can never make a product image disappear.
+ * Keep the URL stored for the product unchanged.
+ *
+ * Images already migrated to R2 are stored with their R2 URL. New uploads
+ * may still be in Supabase, so rewriting every Supabase URL to the R2 CDN
+ * would point the catalog to an object that does not exist there yet.
  */
 export function optimizedAppwriteImageUrl(value: string, width = 640, height = 640) {
   void width;
   void height;
-  if (!value) return value;
-  const baseUrl = imageCdnBaseUrl();
-  const objectPath = supabaseObjectPath(value);
-  if (!baseUrl || !objectPath) return value;
-  const encodedPath = objectPath.split('/').map(encodeURIComponent).join('/');
-  try {
-    const original = new URL(value);
-    return `${baseUrl}/${encodedPath}${original.search}${original.hash}`;
-  } catch {
-    return `${baseUrl}/${encodedPath}`;
-  }
+  return value;
 }
 
 export const optimizedImageUrl = optimizedAppwriteImageUrl;
