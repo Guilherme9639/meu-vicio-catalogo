@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => {
   // key is intended for browser use; table and storage policies enforce access.
   const supabaseUrl = 'https://cfudtumkhiiexqnxlzpq.supabase.co';
   const supabasePublishableKey = 'sb_publishable_cZwg2YTvqV6L4DagVWj4PA_sMT7JUQY';
+  const imageCdnBaseUrl = env.NEXT_PUBLIC_IMAGE_CDN_BASE_URL || 'https://pub-5cd3501821d247529a11c94681e19271.r2.dev';
   return {
     resolve: { alias: { '@': root } },
     css: { postcss: { plugins: [tailwindcss()] } },
@@ -22,7 +23,7 @@ export default defineConfig(({ mode }) => {
       'process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT': JSON.stringify(''),
       'process.env.NEXT_PUBLIC_APPWRITE_PROJECT_ID': JSON.stringify(''),
       'process.env.NEXT_PUBLIC_ADMIN_EMAILS': JSON.stringify(env.NEXT_PUBLIC_ADMIN_EMAILS || ''),
-      'process.env.NEXT_PUBLIC_IMAGE_CDN_BASE_URL': JSON.stringify(env.NEXT_PUBLIC_IMAGE_CDN_BASE_URL || ''),
+      'process.env.NEXT_PUBLIC_IMAGE_CDN_BASE_URL': JSON.stringify(imageCdnBaseUrl),
     },
     plugins: [react()],
     build: { outDir: 'dist-vercel', emptyOutDir: true },

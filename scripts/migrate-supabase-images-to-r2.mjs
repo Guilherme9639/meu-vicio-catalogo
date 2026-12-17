@@ -1,4 +1,4 @@
-import { createHash, createHmac } from 'node:crypto';
+import { spawn } from 'node:child_process';
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.SUPABASE_URL;
@@ -23,47 +23,37 @@ const db = createClient(supabaseUrl, supabaseKey, { auth: { persistSession: fals
 const endpoint = new URL(r2Endpoint);
 const encoder = new TextEncoder();
 
-function sha256(value) {
-  return createHash('sha256').update(value).digest('hex');
-}
-
-function hmac(key, value) {
-  return createHmac('sha256', key).update(value).digest();
-}
-
 function encodedPath(key) {
   return `/${key.split('/').map((part) => encodeURIComponent(part)).join('/')}`;
 }
 
 async function r2Request(method, key, body, contentType) {
   const path = encodedPath(key);
-  const payloadHash = sha256(body);
-  const now = new Date();
-  const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '').replace('Z', 'Z');
-  const shortDate = amzDate.slice(0, 8);
-  const canonicalHeaders = `content-type:${contentType}\nhost:${endpoint.host}\nx-amz-content-sha256:${payloadHash}\nx-amz-date:${amzDate}\n`;
-  const signedHeaders = 'content-type;host;x-amz-content-sha256;x-amz-date';
-  const canonicalRequest = [method, path, '', canonicalHeaders, signedHeaders, payloadHash].join('\n');
-  const scope = `${shortDate}/auto/s3/aws4_request`;
-  const stringToSign = ['AWS4-HMAC-SHA256', amzDate, scope, sha256(canonicalRequest)].join('\n');
-  const dateKey = hmac(`AWS4${r2SecretAccessKey}`, shortDate);
-  const regionKey = hmac(dateKey, 'auto');
-  const serviceKey = hmac(regionKey, 's3');
-  const signingKey = hmac(serviceKey, 'aws4_request');
-  const signature = createHmac('sha256', signingKey).update(stringToSign).digest('hex');
-  const authorization = `AWS4-HMAC-SHA256 Credential=${r2AccessKeyId}/${scope}, SignedHeaders=${signedHeaders}, Signature=${signature}`;
-  const response = await fetch(`${endpoint.origin}/${r2Bucket}${path}`, {
-    method,
-    headers: {
-      Authorization: authorization,
-      'Content-Type': contentType,
-      'Host': endpoint.host,
-      'x-amz-content-sha256': payloadHash,
-      'x-amz-date': amzDate,
-    },
-    body,
+  const url = `${endpoint.origin}/${r2Bucket}${path}`;
+  await new Promise((resolve, reject) => {
+    const child = spawn('curl.exe', [
+      '--silent',
+      '--show-error',
+      '--fail',
+      '--retry', '3',
+      '--retry-all-errors',
+      '--retry-delay', '1',
+      '--request', method,
+      '--aws-sigv4', 'aws:amz:auto:s3',
+      '--user', `${r2AccessKeyId}:${r2SecretAccessKey}`,
+      '--header', `Content-Type: ${contentType}`,
+      '--data-binary', '@-',
+      url,
+    ], { windowsHide: true });
+    let stderr = '';
+    child.stderr.on('data', (chunk) => { stderr += chunk.toString(); });
+    child.on('error', reject);
+    child.on('close', (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`R2 recusou ${key}: ${stderr.trim() || `curl saiu com código ${code}`}`));
+    });
+    child.stdin.end(body);
   });
-  if (!response.ok) throw new Error(`R2 recusou ${key}: ${response.status} ${await response.text()}`);
 }
 
 async function listFiles() {
@@ -91,8 +81,12 @@ async function main() {
     const bytes = Buffer.from(await response.arrayBuffer());
     const contentType = file.metadata?.mimetype || 'application/octet-stream';
     if (apply) {
-      await r2Request('PUT', key, bytes, contentType);
-      report.uploaded += 1;
+      try {
+        await r2Request('PUT', key, bytes, contentType);
+        report.uploaded += 1;
+      } catch (error) {
+        report.failed.push({ key, reason: error instanceof Error ? error.message : String(error) });
+      }
     } else {
       report.skipped += 1;
     }
