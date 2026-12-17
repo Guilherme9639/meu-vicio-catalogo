@@ -669,7 +669,8 @@ export default function AdminPage() {
           // regras de assinatura da URL, embora o link esteja válido.
           if (signedResult.error || !signedUrl) {
             console.error('[admin] Imagem de contingência sem acesso público', JSON.stringify({ publicUrl, signedError: signedResult.error }));
-            setActionMessage('A imagem foi enviada, mas o armazenamento não liberou acesso à visualização.');
+            const storageDetail = signedResult.error?.message ? ` Detalhe: ${signedResult.error.message}` : '';
+            setActionMessage(`A imagem foi enviada, mas o armazenamento não liberou acesso à visualização.${storageDetail}`);
             return;
           }
           imageUrl = signedUrl;
