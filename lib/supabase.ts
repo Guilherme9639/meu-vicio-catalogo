@@ -1,4 +1,4 @@
-import { Account, Client, ID, Query, Storage, TablesDB } from 'appwrite';
+import { Account, Client, ID, Permission, Query, Role, Storage, TablesDB } from 'appwrite';
 import { supabaseLegacy } from '@/lib/supabase-legacy';
 
 const appwriteEndpoint = process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT;
@@ -408,7 +408,15 @@ function createAppwriteCompat() {
         return {
           async upload(filePath: string, file: File) {
             try {
-              const result = await storage?.createFile({ bucketId: imageBucketId, fileId: ID.unique(), file });
+              // As imagens do catálogo são públicas por definição. Sem esta
+              // permissão o Appwrite aceita o upload, mas o catálogo recebe
+              // 401/403 ao tentar exibir uma imagem nova.
+              const result = await storage?.createFile({
+                bucketId: imageBucketId,
+                fileId: ID.unique(),
+                file,
+                permissions: [Permission.read(Role.any())],
+              });
               return { data: result ? { ...result, id: result.$id } : null, error: null };
             } catch (error) { return errorResult(error); }
           },
