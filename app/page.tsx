@@ -78,9 +78,9 @@ type BackupCatalogPayload = {
   }>;
 };
 
-const PUBLIC_CACHE_TTL_MS = 5 * 60_000;
-const CATALOG_CACHE_KEY = 'meu-vicio-public-catalog-v5';
-const SETTINGS_CACHE_KEY = 'meu-vicio-store-settings-v2';
+const PUBLIC_CACHE_TTL_MS = 60_000;
+const CATALOG_CACHE_KEY = 'meu-vicio-public-catalog-v6';
+const SETTINGS_CACHE_KEY = 'meu-vicio-store-settings-v3';
 
 const DEFAULT_STORE_SETTINGS: StoreSettings = {
   storeName: 'Meu Vício',
@@ -762,7 +762,6 @@ export default function Home() {
       );
       if (cached) {
         applyCatalog(cached);
-        return;
       }
 
       const applyBackupCatalog = async () => {
@@ -894,7 +893,6 @@ export default function Home() {
       );
       if (cached) {
         setSettings(cached);
-        return;
       }
       const { data } = await supabase
         .from('store_settings')
@@ -1781,7 +1779,7 @@ export default function Home() {
             <div className="modal-product-image">
               <img
                 style={imageAdjustStyle(activeProduct.imageAdjust)}
-                src={activeProduct.image}
+                src={optimizedAppwriteImageUrl(activeProduct.image)}
                 alt=""
               />
             </div>
@@ -1849,7 +1847,7 @@ export default function Home() {
             </button>
             <div className="full-image-frame">
               <img
-                src={imagePreviewProduct.image}
+                src={optimizedAppwriteImageUrl(imagePreviewProduct.image)}
                 alt={`${imagePreviewProduct.name} - ${imagePreviewProduct.color}`}
               />
             </div>

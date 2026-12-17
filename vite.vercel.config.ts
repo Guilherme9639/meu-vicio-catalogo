@@ -22,6 +22,7 @@ export default defineConfig(({ mode }) => {
       'process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT': JSON.stringify(''),
       'process.env.NEXT_PUBLIC_APPWRITE_PROJECT_ID': JSON.stringify(''),
       'process.env.NEXT_PUBLIC_ADMIN_EMAILS': JSON.stringify(env.NEXT_PUBLIC_ADMIN_EMAILS || ''),
+      'process.env.NEXT_PUBLIC_IMAGE_CDN_BASE_URL': JSON.stringify(env.NEXT_PUBLIC_IMAGE_CDN_BASE_URL || ''),
     },
     plugins: [react()],
     build: { outDir: 'dist-vercel', emptyOutDir: true },

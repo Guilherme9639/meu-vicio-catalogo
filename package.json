@@ -9,6 +9,7 @@
     "dev": "vinext dev",
     "build": "vinext build",
     "build:vercel": "vite build --config vite.vercel.config.ts",
+    "images:migrate:r2": "node scripts/migrate-supabase-images-to-r2.mjs",
     "start": "wrangler dev --config dist/server/wrangler.json",
     "lint": "oxlint",
     "format": "oxfmt",

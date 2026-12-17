@@ -57,5 +57,8 @@ export default defineConfig(async () => {
         config: localBindingConfig,
       }),
     ],
+    define: {
+      'process.env.NEXT_PUBLIC_IMAGE_CDN_BASE_URL': JSON.stringify(process.env.NEXT_PUBLIC_IMAGE_CDN_BASE_URL || ''),
+    },
   };
 });
