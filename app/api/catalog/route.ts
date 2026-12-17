@@ -1,4 +1,4 @@
-import { Client, Query, TablesDB } from 'appwrite';
+import { supabaseLegacy } from '@/lib/supabase-legacy';
 
 type CatalogPayload = {
   data: Record<string, unknown>[];
@@ -10,32 +10,30 @@ const cacheTtlMs = 5 * 60_000;
 let cached: { expiresAt: number; payload: CatalogPayload } | null = null;
 let inFlight: Promise<CatalogPayload> | null = null;
 
-function getTables() {
-  const endpoint = process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT;
-  const projectId = process.env.NEXT_PUBLIC_APPWRITE_PROJECT_ID;
-  if (!endpoint || !projectId) return null;
-  const client = new Client().setEndpoint(endpoint).setProject(projectId);
-  return new TablesDB(client);
-}
-
 async function loadCatalog() {
-  const tablesDB = getTables();
-  if (!tablesDB) throw new Error('Appwrite não está configurado.');
-  const databaseId = 'meu-vicio';
-  const rows = async (tableId: string, queries: string[] = [Query.limit(5000)]) => {
-    const result = await tablesDB.listRows({ databaseId, tableId, queries });
-    return (result.rows || []) as Record<string, unknown>[];
-  };
-
-  const [productRows, categoryRows, categorySizeRows, productSizeRows] = await Promise.all([
-    rows('products', [Query.equal('is_active', 'true'), Query.orderDesc('created_at'), Query.limit(5000)]),
-    rows('categories', [Query.orderAsc('name'), Query.limit(5000)]),
-    rows('category_sizes', [Query.orderAsc('sort_order'), Query.limit(5000)]),
-    rows('product_sizes'),
+  if (!supabaseLegacy) throw new Error('Supabase não está configurado.');
+  const [productsResult, categoriesResult, categorySizesResult, productSizesResult] = await Promise.all([
+    supabaseLegacy
+      .from('products')
+      .select('id,name,category,color,tag,price,description,image_url,created_at,product_sizes(size,quantity)')
+      .eq('is_active', true)
+      .order('created_at', { ascending: false }),
+    supabaseLegacy.from('categories').select('id,name').order('name', { ascending: true }),
+    supabaseLegacy.from('category_sizes').select('id,category_id,size_label,size_values,sort_order').order('sort_order', { ascending: true }),
+    supabaseLegacy.from('product_sizes').select('id,product_id,size,quantity'),
   ]);
+  if (productsResult.error) throw productsResult.error;
+  if (categoriesResult.error) throw categoriesResult.error;
+  if (categorySizesResult.error) throw categorySizesResult.error;
+  if (productSizesResult.error) throw productSizesResult.error;
+
+  const productRows = (productsResult.data || []) as Record<string, unknown>[];
+  const categoryRows = (categoriesResult.data || []) as Record<string, unknown>[];
+  const categorySizeRows = (categorySizesResult.data || []) as Record<string, unknown>[];
+  const productSizeRows = (productSizesResult.data || []) as Record<string, unknown>[];
   const productSizesByProduct = new Map<string, Record<string, unknown>[]>();
   productSizeRows.forEach((row) => {
-    const productId = String(row.product_id || '');
+    const productId = typeof row.product_id === 'string' ? row.product_id : '';
     if (!productId) return;
     const current = productSizesByProduct.get(productId) || [];
     current.push(row);
@@ -43,7 +41,9 @@ async function loadCatalog() {
   });
   const data = productRows.map((row) => ({
     ...row,
-    product_sizes: productSizesByProduct.get(String(row.id || row.$id || '')) || [],
+    product_sizes: productSizesByProduct.get(
+      typeof row.id === 'string' ? row.id : typeof row.$id === 'string' ? row.$id : '',
+    ) || [],
   }));
   return { data, categoryRows, categorySizeRows };
 }
