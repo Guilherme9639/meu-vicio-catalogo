@@ -656,7 +656,9 @@ export default function AdminPage() {
         const path = `${crypto.randomUUID()}-${imageFile.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-')}`;
         const fallbackUpload = await withTimeout(supabase.storage.from('meu-vicio-imagens').upload(path, imageFile, { contentType: imageFile.type, upsert: false }) as Promise<{ data: { $id?: string; id?: string; path?: string } | null; error: { message?: string } | null }>, 15000, 'O armazenamento de contingência demorou para receber a imagem.');
         if (fallbackUpload.error) { setActionMessage('Não foi possível enviar a imagem. Tente novamente em instantes.'); return; }
-        const uploadedFileId = fallbackUpload.data?.$id || fallbackUpload.data?.id || fallbackUpload.data?.path || path;
+        // Supabase gera o link usando o caminho do objeto; Appwrite usa o
+        // $id. Priorizar cada formato evita o "Object not found" no Supabase.
+        const uploadedFileId = fallbackUpload.data?.$id || fallbackUpload.data?.path || fallbackUpload.data?.id || path;
         if (!uploadedFileId) { setActionMessage('A imagem foi enviada, mas não foi possível gerar o link.'); return; }
         const publicUrl = supabase.storage.from('meu-vicio-imagens').getPublicUrl(uploadedFileId).data.publicUrl;
         if (publicUrl && (await verifyImageUrlWithRetry(publicUrl))) {
