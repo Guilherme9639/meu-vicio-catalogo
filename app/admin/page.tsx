@@ -33,6 +33,16 @@ function imageAdjustStyle(adjust?: ImageAdjust) {
   const current = adjust || DEFAULT_IMAGE_ADJUST;
   return { transform: `translate(${current.x}%, ${current.y}%) scale(${current.zoom})` };
 }
+function verifyImageUrl(value: string) {
+  return new Promise<boolean>((resolve) => {
+    const image = new Image();
+    const parsed = new URL(value, window.location.href);
+    parsed.searchParams.set('mv-image-check', crypto.randomUUID());
+    image.onload = () => resolve(true);
+    image.onerror = () => resolve(false);
+    image.src = parsed.toString();
+  });
+}
 async function sha256Hex(bytes: Uint8Array) {
   const digest = await crypto.subtle.digest('SHA-256', bytes as unknown as BufferSource);
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
@@ -600,6 +610,7 @@ export default function AdminPage() {
         });
         if (!uploaded.ok) throw new Error('R2 upload failed');
         imageUrl = uploadData.publicUrl;
+        if (!imageUrl || !(await verifyImageUrl(imageUrl))) throw new Error('A imagem do Cloudflare não pôde ser visualizada após o envio.');
       } catch (error) {
         console.warn('[admin] Cloudflare indisponível; usando armazenamento de contingência', error);
         const path = `${crypto.randomUUID()}-${imageFile.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-')}`;
@@ -608,6 +619,7 @@ export default function AdminPage() {
         const uploadedFileId = fallbackUpload.data?.$id || fallbackUpload.data?.id || fallbackUpload.data?.path || path;
         if (!uploadedFileId) { setActionMessage('A imagem foi enviada, mas não foi possível gerar o link.'); return; }
         imageUrl = supabase.storage.from('meu-vicio-imagens').getPublicUrl(uploadedFileId).data.publicUrl;
+        if (!imageUrl || !(await verifyImageUrl(imageUrl))) { setActionMessage('A imagem foi enviada, mas ainda não está disponível para visualização. Tente novamente em instantes.'); return; }
         imageStorageNotice = ' (imagem salva no armazenamento de contingência)';
       }
     }
