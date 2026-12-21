@@ -221,6 +221,7 @@ export default function AdminPage() {
   const [backupExporting, setBackupExporting] = useState(false);
   const [backupDownload, setBackupDownload] = useState<{ url: string; filename: string } | null>(null);
   const [imageMigrationRunning, setImageMigrationRunning] = useState(false);
+  const [duplicateCleanupRunning, setDuplicateCleanupRunning] = useState(false);
   const [settings, setSettings] = useState<AdminSettings>(defaultSettings);
   const [settingsSaving, setSettingsSaving] = useState(false);
   const [profile, setProfile] = useState<AdminProfile>({ fullName: '' });
@@ -1133,6 +1134,27 @@ export default function AdminPage() {
       setImageMigrationRunning(false);
     }
   }
+  async function cleanupDuplicateImages() {
+    if (!session) { setActionMessage('Entre no painel para remover duplicatas.'); return; }
+    if (!window.confirm('Remover as cópias exatas que não estão associadas a nenhum produto? As imagens associadas e as 187 imagens únicas serão preservadas.')) return;
+    setDuplicateCleanupRunning(true);
+    setActionMessage('Conferindo as duplicatas antes da remoção...');
+    try {
+      const result = await fetch('/api/cleanup-image-duplicates', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ confirm: 'DELETE_DUPLICATE_IMAGES_2026_12_19' }),
+      });
+      const payload = await result.json() as { deleted?: number; skippedReferenced?: number; failed?: { key: string; reason: string }[]; error?: string; note?: string };
+      if (!result.ok) throw new Error(payload.error || 'Não foi possível remover as duplicatas.');
+      if (payload.failed?.length) throw new Error(`Alguns arquivos não foram removidos (${payload.failed.length}).`);
+      setActionMessage(`${payload.deleted || 0} duplicata(s) removida(s) com segurança. ${payload.skippedReferenced || 0} arquivo(s) foram preservados por estarem associados. ${payload.note || ''}`);
+    } catch (error) {
+      setActionMessage(`Limpeza interrompida: ${error instanceof Error ? error.message : 'erro no sistema'}.`);
+    } finally {
+      setDuplicateCleanupRunning(false);
+    }
+  }
   async function toggleProductStatus(item: AdminProduct) {
     const nextStatus = item.status === 'Ativo' ? 'Rascunho' : 'Ativo';
     if (supabase && session && !item.id.startsWith('demo-')) {
@@ -1281,7 +1303,7 @@ export default function AdminPage() {
            <div className="products-table-wrap"><table className="products-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Itens escolhidos</th><th>WhatsApp</th><th>Total</th><th>Data</th><th>Status</th><th>Ações</th></tr></thead><tbody>{ordersLoading ? <tr><td colSpan={8}>Carregando pedidos...</td></tr> : visibleOrders.length ? visibleOrders.map((order) => <tr key={order.id}><td><strong>#{order.id.slice(0, 8).toUpperCase()}</strong></td><td><strong>{order.customerName || 'Não informado'}</strong>{order.notes && <small className="order-note">{order.notes}</small>}</td><td>{order.items.map((item) => `${item.productName}${item.color ? ` • cor ${item.color}` : ''} • ${item.size} • ${item.quantity}x`).join(' | ')}</td><td>{order.whatsappNumber ? <a className="order-whatsapp-link" href={`https://wa.me/${order.whatsappNumber}`} target="_blank" rel="noreferrer">{order.whatsappNumber}</a> : 'Não informado'}</td><td className="table-price">{order.total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td><td>{formatAdminDateTime(order.createdAt)}</td><td><select className="order-status-select" value={order.status} onChange={(event) => updateOrderStatus(order.id, event.target.value)} aria-label={`Status do pedido ${order.id.slice(0, 8)}`}><option>Novo</option><option>Em contato</option><option>Confirmado</option><option>Concluído</option><option>Cancelado</option></select></td><td><div className="row-actions"><button type="button" className="row-menu row-menu-danger" onClick={() => deleteOrder(order)} aria-label={`Excluir pedido ${order.id.slice(0, 8)}`} title="Excluir pedido"><Trash2 size={16} /></button></div></td></tr>) : <tr><td colSpan={8}>{orders.length ? 'Nenhum pedido corresponde à busca.' : 'Ainda não há pedidos registrados. Eles aparecerão aqui quando alguém enviar uma sacola pelo WhatsApp.'}</td></tr>}</tbody></table></div>
         </section>
         <section className="stock-history-section" id="historico-estoque">
-          <div className="admin-section-head"><div><span className="admin-kicker">controle</span><h2>Histórico do estoque</h2></div><div className="admin-head-actions"><button type="button" className="secondary-admin-button" onClick={() => void exportCatalogBackup(true)} disabled={backupExporting || imageMigrationRunning}><Upload size={15} /> {backupExporting ? 'Preparando backup...' : 'Backup dados + fotos'}</button><button type="button" className="secondary-admin-button" onClick={() => void exportCatalogBackup(false)} disabled={backupExporting || imageMigrationRunning}><Upload size={15} /> Backup só dados</button><button type="button" className="secondary-admin-button" onClick={() => void migrateImagesToCloudflare()} disabled={backupExporting || imageMigrationRunning}><Upload size={15} /> {imageMigrationRunning ? 'Migrando fotos...' : 'Migrar fotos para Cloudflare'}</button>{backupDownload && <a className="primary-admin-button" href={backupDownload.url} download={backupDownload.filename}><Upload size={15} /> Baixar backup</a>}<span className="admin-breadcrumb">migração</span></div></div>
+           <div className="admin-section-head"><div><span className="admin-kicker">controle</span><h2>Histórico do estoque</h2></div><div className="admin-head-actions"><button type="button" className="secondary-admin-button" onClick={() => void exportCatalogBackup(true)} disabled={backupExporting || imageMigrationRunning || duplicateCleanupRunning}><Upload size={15} /> {backupExporting ? 'Preparando backup...' : 'Backup dados + fotos'}</button><button type="button" className="secondary-admin-button" onClick={() => void exportCatalogBackup(false)} disabled={backupExporting || imageMigrationRunning || duplicateCleanupRunning}><Upload size={15} /> Backup só dados</button><button type="button" className="secondary-admin-button" onClick={() => void migrateImagesToCloudflare()} disabled={backupExporting || imageMigrationRunning || duplicateCleanupRunning}><Upload size={15} /> {imageMigrationRunning ? 'Migrando fotos...' : 'Migrar fotos para Cloudflare'}</button><button type="button" className="secondary-admin-button" onClick={() => void cleanupDuplicateImages()} disabled={backupExporting || imageMigrationRunning || duplicateCleanupRunning}><Trash2 size={15} /> {duplicateCleanupRunning ? 'Removendo duplicatas...' : 'Remover duplicatas'}</button>{backupDownload && <a className="primary-admin-button" href={backupDownload.url} download={backupDownload.filename}><Upload size={15} /> Baixar backup</a>}<span className="admin-breadcrumb">migração</span></div></div>
           <p className="stock-history-intro">Veja quando um tamanho foi alterado, qual era a quantidade anterior e quem realizou o ajuste.</p>
            <div className="products-table-wrap"><table className="products-table"><thead><tr><th>Produto</th><th>Tamanho</th><th>Antes</th><th>Depois</th><th>Motivo</th><th>Data</th></tr></thead><tbody>{stockHistoryLoading ? <tr><td colSpan={6}>Carregando histórico...</td></tr> : stockMovements.length ? stockMovements.map((movement) => <tr key={movement.id}><td><strong>{movement.productName}</strong></td><td>{movement.size}</td><td>{movement.previousQuantity} pares</td><td><strong>{movement.newQuantity} pares</strong></td><td>{movement.reason}</td><td>{formatAdminDateTime(movement.createdAt)}</td></tr>) : <tr><td colSpan={6}>As alterações de estoque aparecerão aqui após novos cadastros, edições ou confirmações de pedidos.</td></tr>}</tbody></table></div>
         </section>
