@@ -15,6 +15,35 @@ const filename = `backup-meu-vicio-completo-${today}.zip`;
 const supabase = createClient(supabaseUrl, supabaseKey, { auth: { persistSession: false, autoRefreshToken: false } });
 const tableNames = ['categories', 'category_sizes', 'products', 'product_sizes', 'product_images', 'orders', 'order_items', 'loyalty_cards', 'loyalty_purchases', 'store_settings', 'stock_movements', 'activity_logs', 'profiles'];
 
+async function listAuthUsers(warnings) {
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    warnings.push('Usuários do Auth não foram exportados: SUPABASE_SERVICE_ROLE_KEY não está configurada. Os perfis públicos foram exportados, mas os acessos precisarão ser recriados no destino.');
+    return { users: [], complete: false };
+  }
+  const users = [];
+  for (let page = 1; ; page += 1) {
+    const { data, error } = await supabase.auth.admin.listUsers({ page, perPage: 1000 });
+    if (error) {
+      warnings.push(`Usuários do Auth não foram exportados: ${error.message}`);
+      return { users: [], complete: false };
+    }
+    for (const user of data?.users || []) {
+      users.push({
+        id: user.id,
+        email: user.email || null,
+        phone: user.phone || null,
+        createdAt: user.created_at || null,
+        confirmedAt: user.confirmed_at || null,
+        lastSignInAt: user.last_sign_in_at || null,
+        role: user.role || null,
+        userMetadata: user.user_metadata || {},
+        appMetadata: user.app_metadata || {},
+      });
+    }
+    if (!data?.users || data.users.length < 1000) return { users, complete: true };
+  }
+}
+
 function safePath(value) {
   return String(value || 'arquivo').replace(/\\/g, '/').replace(/^\/+/, '').replace(/\.\./g, '_');
 }
@@ -144,14 +173,48 @@ async function main() {
   const records = {};
   for (const table of tableNames) records[table] = await listRows(table);
   const warnings = [];
+  const auth = await listAuthUsers(warnings);
   const supabaseImages = await listStorageFiles();
   const remoteImages = await downloadReferencedRemoteImages(records, warnings);
   const storageFiles = [...supabaseImages.files, ...remoteImages.files];
   const zipFiles = { ...supabaseImages.zipFiles, ...remoteImages.zipFiles };
   if (records.products.length > 0 && storageFiles.length === 0) throw new Error('Backup interrompido: há produtos, mas nenhuma imagem foi baixada.');
-  const backup = { format: 'meu-vicio-backup-completo', version: 4, exportedAt: new Date().toISOString(), source: { provider: 'supabase', projectUrl: supabaseUrl, bucketId, imageCdnBaseUrl: process.env.NEXT_PUBLIC_IMAGE_CDN_BASE_URL || null }, records, storageFiles, imageReferences: Object.fromEntries(imageUrlsFrom(records)), warnings, auth: { note: 'Senhas e tokens de autenticação não são exportados por segurança.' } };
+  const backup = {
+    format: 'meu-vicio-backup-completo',
+    version: 5,
+    exportedAt: new Date().toISOString(),
+    source: { provider: 'supabase', projectUrl: supabaseUrl, bucketId, imageCdnBaseUrl: process.env.NEXT_PUBLIC_IMAGE_CDN_BASE_URL || null },
+    migrationManifest: {
+      databaseTables: tableNames,
+      storageBucket: bucketId,
+      imageFolders: ['imagens/supabase/', 'imagens/cloudflare-r2/'],
+      requiredEnvironmentVariables: ['NEXT_PUBLIC_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', 'NEXT_PUBLIC_IMAGE_CDN_BASE_URL'],
+      recreateBeforeGoLive: ['Auth users and passwords', 'Database RLS policies', 'Storage bucket policies', 'Vercel environment variables', 'Custom domain and scheduled backup credentials'],
+      secretsIncluded: false,
+    },
+    records,
+    storageFiles,
+    imageReferences: Object.fromEntries(imageUrlsFrom(records)),
+    warnings,
+    auth: {
+      users: auth.users,
+      usersComplete: auth.complete,
+      note: 'A lista sanitizada de usuários pode ser recriada no destino, mas senhas, sessões, tokens e fatores de autenticação nunca são exportados.',
+    },
+  };
   zipFiles['dados/catalogo.json'] = strToU8(JSON.stringify(backup, null, 2));
-  zipFiles['LEIA-ME.txt'] = strToU8(['BACKUP COMPLETO - MEU VÍCIO', `Gerado em: ${backup.exportedAt}`, `Tabelas exportadas: ${Object.entries(records).map(([name, rows]) => `${name}=${rows.length}`).join(', ')}`, `Imagens incluídas: ${storageFiles.length} (${supabaseImages.files.length} do Supabase, ${remoteImages.files.length} do Cloudflare R2)`, warnings.length ? `Avisos: ${warnings.length}. Consulte dados/catalogo.json.` : 'Avisos: nenhum.', '', 'Senhas e tokens não são exportados.'].join('\n'));
+  zipFiles['LEIA-ME.txt'] = strToU8([
+    'BACKUP COMPLETO - MEU VÍCIO',
+    `Gerado em: ${backup.exportedAt}`,
+    `Formato: versão ${backup.version}`,
+    `Tabelas exportadas: ${Object.entries(records).map(([name, rows]) => `${name}=${rows.length}`).join(', ')}`,
+    `Imagens incluídas: ${storageFiles.length} (${supabaseImages.files.length} do Supabase, ${remoteImages.files.length} do Cloudflare R2)`,
+    `Usuários sanitizados: ${auth.users.length} (${auth.complete ? 'lista completa' : 'lista incompleta; recriar acessos'})`,
+    warnings.length ? `Avisos: ${warnings.length}. Consulte dados/catalogo.json.` : 'Avisos: nenhum.',
+    '',
+    'Senhas, sessões, tokens, chaves secretas e políticas de segurança não são exportados.',
+    'Antes de desligar a origem, importe o backup em um ambiente de teste e recrie os acessos.',
+  ].join('\n'));
   await mkdir(outputDir, { recursive: true });
   const filePath = path.join(outputDir, filename);
   await writeFile(filePath, zipSync(zipFiles, { level: 6 }));

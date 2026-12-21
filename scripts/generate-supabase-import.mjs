@@ -6,6 +6,19 @@ const outputPath = process.env.MEU_VICIO_SQL || 'tmp/supabase-import.sql';
 
 const zip = unzipSync(new Uint8Array(await readFile(backupPath)));
 const backup = JSON.parse(strFromU8(zip['dados/catalogo.json']));
+const sourceRecords = backup.records || backup;
+const categories = sourceRecords.categories || backup.categories || [];
+const categorySizes = sourceRecords.category_sizes || backup.categorySizes || [];
+const products = sourceRecords.products || backup.products || [];
+const orders = sourceRecords.orders || backup.orders || [];
+const loyaltyCards = sourceRecords.loyalty_cards || backup.loyaltyCards || [];
+const storeSettings = sourceRecords.store_settings || (Array.isArray(backup.store) ? backup.store : (backup.store ? [backup.store] : []));
+const stockMovements = sourceRecords.stock_movements || backup.stockMovements || [];
+const profiles = sourceRecords.profiles || backup.profiles || [];
+const activityLogs = sourceRecords.activity_logs || backup.activityLogs || [];
+const storageFiles = sourceRecords.storage_files || backup.storageFiles || [];
+const imageReferences = backup.imageReferences || products.map((product) => ({ productId: product.id, imageUrl: product.image_url || null }));
+const productImages = sourceRecords.product_images || backup.productImages || [];
 
 function quote(value) {
   if (value === undefined || value === null) return 'NULL';
@@ -108,38 +121,38 @@ CREATE POLICY "migration_authenticated_all" ON public.${table} FOR ALL TO authen
 const records = [];
 records.push(insert('categories', [
   { name: 'id', value: (r) => text(r.id) }, { name: 'name', value: (r) => text(r.name) }, { name: 'created_at', value: (r) => time(r.created_at) },
-], backup.categories || []));
+], categories));
 records.push(insert('category_sizes', [
   { name: 'id', value: (r) => text(r.id) }, { name: 'category_id', value: (r) => text(r.category_id) }, { name: 'size_label', value: (r) => text(r.size_label) },
   { name: 'size_values', value: (r) => json(r.size_values) }, { name: 'sort_order', value: (r) => number(r.sort_order) }, { name: 'created_at', value: (r) => time(r.created_at) },
-], backup.categorySizes || []));
+], categorySizes));
 records.push(insert('products', [
   { name: 'id', value: (r) => text(r.id) }, { name: 'name', value: (r) => text(r.name) }, { name: 'category', value: (r) => text(r.category) },
   { name: 'color', value: (r) => text(r.color) }, { name: 'price', value: (r) => number(r.price) }, { name: 'description', value: (r) => text(r.description) },
   { name: 'is_active', value: (r) => bool(r.is_active) }, { name: 'image_url', value: (r) => text(r.image_url) }, { name: 'tag', value: (r) => text(r.tag) },
   { name: 'created_at', value: (r) => time(r.created_at) }, { name: 'updated_at', value: (r) => time(r.updated_at) },
-], backup.products || []));
-const productSizes = (backup.products || []).flatMap((product) => product.product_sizes || []);
+], products));
+const productSizes = sourceRecords.product_sizes || products.flatMap((product) => product.product_sizes || []);
 records.push(insert('product_sizes', [
   { name: 'id', value: (r) => text(r.id) }, { name: 'product_id', value: (r) => text(r.product_id) },
   { name: 'size', value: (r) => number(r.size) }, { name: 'quantity', value: (r) => number(r.quantity) },
 ], productSizes));
-const orderItems = (backup.orders || []).flatMap((order) => order.order_items || []);
+const orderItems = sourceRecords.order_items || orders.flatMap((order) => order.order_items || []);
 records.push(insert('orders', [
   { name: 'id', value: (r) => text(r.id) }, { name: 'whatsapp_number', value: (r) => text(r.whatsapp_number) },
   { name: 'total', value: (r) => number(r.total) }, { name: 'status', value: (r) => text(r.status) }, { name: 'created_at', value: (r) => time(r.created_at) },
   { name: 'customer_name', value: (r) => text(r.customer_name) }, { name: 'notes', value: (r) => text(r.notes) }, { name: 'stock_deducted', value: (r) => bool(r.stock_deducted) },
-], backup.orders || []));
+], orders));
 records.push(insert('order_items', [
   { name: 'id', value: (r) => text(r.id) }, { name: 'order_id', value: (r) => text(r.order_id) }, { name: 'quantity', value: (r) => number(r.quantity) },
   { name: 'product_id', value: (r) => text(r.product_id) }, { name: 'unit_price', value: (r) => number(r.unit_price) }, { name: 'product_name', value: (r) => text(r.product_name) },
   { name: 'selected_size', value: (r) => text(r.selected_size) },
 ], orderItems));
-const purchases = (backup.loyaltyCards || []).flatMap((card) => card.loyalty_purchases || []);
+const purchases = sourceRecords.loyalty_purchases || loyaltyCards.flatMap((card) => card.loyalty_purchases || []);
 records.push(insert('loyalty_cards', [
   { name: 'id', value: (r) => text(r.id) }, { name: 'customer_name', value: (r) => text(r.customer_name) }, { name: 'customer_phone', value: (r) => text(r.customer_phone) },
   { name: 'created_at', value: (r) => time(r.created_at) }, { name: 'updated_at', value: (r) => time(r.updated_at) },
-], backup.loyaltyCards || []));
+], loyaltyCards));
 records.push(insert('loyalty_purchases', [
   { name: 'id', value: (r) => text(r.id) }, { name: 'created_at', value: (r) => time(r.created_at) }, { name: 'purchase_date', value: (r) => text(r.purchase_date) },
   { name: 'loyalty_card_id', value: (r) => text(r.loyalty_card_id) },
@@ -149,27 +162,31 @@ records.push(insert('store_settings', [
   { name: 'whatsapp_primary', value: (r) => text(r.whatsapp_primary) }, { name: 'whatsapp_primary_label', value: (r) => text(r.whatsapp_primary_label) },
   { name: 'whatsapp_secondary', value: (r) => text(r.whatsapp_secondary) }, { name: 'whatsapp_secondary_label', value: (r) => text(r.whatsapp_secondary_label) },
   { name: 'whatsapp_message', value: (r) => text(r.whatsapp_message) }, { name: 'created_at', value: (r) => time(r.created_at) }, { name: 'updated_at', value: (r) => time(r.updated_at) },
-], backup.store ? [backup.store] : []));
+], storeSettings));
 records.push(insert('stock_movements', [
   { name: 'id', value: (r) => text(r.id) }, { name: 'product_id', value: (r) => text(r.product_id) }, { name: 'product_name', value: (r) => text(r.product_name) },
   { name: 'size_label', value: (r) => text(r.size_label) }, { name: 'previous_quantity', value: (r) => number(r.previous_quantity) }, { name: 'new_quantity', value: (r) => number(r.new_quantity) },
   { name: 'reason', value: (r) => text(r.reason) }, { name: 'changed_by', value: (r) => text(r.changed_by) }, { name: 'created_at', value: (r) => time(r.created_at) },
-], backup.stockMovements || []));
+], stockMovements));
 records.push(insert('profiles', [
   { name: 'id', value: (r) => text(r.id) }, { name: 'full_name', value: (r) => text(r.full_name) }, { name: 'avatar_url', value: (r) => text(r.avatar_url) }, { name: 'updated_at', value: (r) => time(r.updated_at) },
-], backup.profiles || []));
+], profiles));
 records.push(insert('activity_logs', [
   { name: 'id', value: (r) => text(r.id) }, { name: 'action', value: (r) => text(r.action) }, { name: 'entity_type', value: (r) => text(r.entity_type) },
   { name: 'entity_id', value: (r) => text(r.entity_id) }, { name: 'description', value: (r) => text(r.description) }, { name: 'details', value: (r) => json(r.details) },
   { name: 'changed_by', value: (r) => text(r.changed_by) }, { name: 'created_at', value: (r) => time(r.created_at) },
-], backup.activityLogs || []));
+], activityLogs));
 records.push(insert('storage_files', [
   { name: 'path', value: (r) => text(r.path) }, { name: 'size', value: (r) => number(r.size) }, { name: 'content_type', value: (r) => text(r.contentType) },
-], backup.storageFiles || [], 'path'));
+], storageFiles, 'path'));
 records.push(insert('image_references', [
   { name: 'product_id', value: (r) => text(r.productId) }, { name: 'image_url', value: (r) => text(r.imageUrl) },
-], backup.imageReferences || [], 'product_id'));
-records.push(insert('product_images', (backup.imageReferences || []).map((_, index) => ({ name: index ? 'ignore' : 'ignore', value: () => 'NULL' })), []));
+], imageReferences, 'product_id'));
+records.push(insert('product_images', [
+  { name: 'id', value: (r) => text(r.id) }, { name: 'product_id', value: (r) => text(r.product_id) },
+  { name: 'image_url', value: (r) => text(r.image_url) }, { name: 'sort_order', value: (r) => number(r.sort_order) },
+  { name: 'created_at', value: (r) => time(r.created_at) },
+], productImages));
 
 const sql = [
   '-- Meu Vício: importação segura do backup para o Supabase',
@@ -181,4 +198,4 @@ const sql = [
 ].join('\n');
 
 await writeFile(outputPath, sql, 'utf8');
-console.log(JSON.stringify({ outputPath, bytes: Buffer.byteLength(sql), products: backup.products?.length || 0, productSizes: productSizes.length, orders: backup.orders?.length || 0, orderItems: orderItems.length, images: backup.storageFiles?.length || 0 }, null, 2));
+console.log(JSON.stringify({ outputPath, bytes: Buffer.byteLength(sql), products: products.length, productSizes: productSizes.length, orders: orders.length, orderItems: orderItems.length, images: storageFiles.length, productImages: productImages.length }, null, 2));

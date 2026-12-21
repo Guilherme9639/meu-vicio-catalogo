@@ -1,6 +1,6 @@
 'use client';
 
-import { ChangeEvent, SyntheticEvent, useEffect, useMemo, useState } from 'react';
+import { ChangeEvent, SyntheticEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, ArrowDown, ArrowLeft, ArrowUp, BarChart3, Bell, Check, ChevronDown, Eye, EyeOff, Heart, ImagePlus, LayoutDashboard, LogOut, MoreHorizontal, Package, Pencil, Plus, Search, Settings2, ShoppingBag, Tags, Trash2, Upload, X } from 'lucide-react';
 import { strToU8, zipSync } from 'fflate';
 import type { Session } from '@supabase/supabase-js';
@@ -32,6 +32,35 @@ const defaultSettings: AdminSettings = { storeName: 'Meu Vício', hours: 'Segund
 function imageAdjustStyle(adjust?: ImageAdjust) {
   const current = adjust || DEFAULT_IMAGE_ADJUST;
   return { transform: `translate(${current.x}%, ${current.y}%) scale(${current.zoom})` };
+}
+const MAX_PRODUCT_IMAGE_BYTES = 10 * 1024 * 1024;
+const PRODUCT_IMAGE_PREVIEW_EDGE = 1200;
+
+async function createProductImagePreview(file: File) {
+  const sourceUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Não foi possível ler a imagem selecionada.'));
+    reader.onerror = () => reject(new Error('Não foi possível ler a imagem selecionada.'));
+    reader.readAsDataURL(file);
+  });
+  const image = new Image();
+  const imageLoaded = new Promise<void>((resolve, reject) => {
+    image.onload = () => resolve();
+    image.onerror = () => reject(new Error('Não foi possível abrir a imagem selecionada.'));
+    image.src = sourceUrl;
+  });
+  await imageLoaded;
+  const largestEdge = Math.max(image.naturalWidth, image.naturalHeight);
+  const scale = largestEdge > PRODUCT_IMAGE_PREVIEW_EDGE ? PRODUCT_IMAGE_PREVIEW_EDGE / largestEdge : 1;
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+  canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Não foi possível preparar a prévia da imagem.');
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const previewBlob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.84));
+  if (!previewBlob) throw new Error('Não foi possível preparar a prévia da imagem.');
+  return URL.createObjectURL(previewBlob);
 }
 function verifyImageUrl(value: string) {
   return new Promise<boolean>((resolve) => {
@@ -133,6 +162,12 @@ function parseCategorySizeDraft(value: string): SizeOption[] {
 function formatCategorySizeOptions(options: SizeOption[]) {
   return options.map((option) => option.label).join(', ');
 }
+function formatAdminDateTime(value: string | null | undefined) {
+  if (!value) return 'Data não informada';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime()) || date.getTime() === 0) return 'Data não informada';
+  return date.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+}
 
 export default function AdminPage() {
   const [items, setItems] = useState(initialProducts);
@@ -153,7 +188,9 @@ export default function AdminPage() {
   const [showForm, setShowForm] = useState(false);
   const [importNotice, setImportNotice] = useState(false);
   const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreparing, setImagePreparing] = useState(false);
   const [productSaving, setProductSaving] = useState(false);
+  const imagePreviewUrlRef = useRef<string | null>(null);
   const [categories, setCategories] = useState<AdminCategory[]>([{ id: 'adulto', name: 'Adulto' }, { id: 'infantil', name: 'Infantil' }]);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [categoryError, setCategoryError] = useState('');
@@ -183,6 +220,7 @@ export default function AdminPage() {
   const [actionMessage, setActionMessage] = useState('');
   const [backupExporting, setBackupExporting] = useState(false);
   const [backupDownload, setBackupDownload] = useState<{ url: string; filename: string } | null>(null);
+  const [imageMigrationRunning, setImageMigrationRunning] = useState(false);
   const [settings, setSettings] = useState<AdminSettings>(defaultSettings);
   const [settingsSaving, setSettingsSaving] = useState(false);
   const [profile, setProfile] = useState<AdminProfile>({ fullName: '' });
@@ -192,6 +230,9 @@ export default function AdminPage() {
   const [logsLoading, setLogsLoading] = useState(false);
   const [logSearch, setLogSearch] = useState('');
   const [form, setForm] = useState({ name: '', category: 'Adulto', color: '', tag: '', price: '', description: '', isActive: true, sizes: [] as string[], quantities: {} as Record<string, number>, image: '/products/havaianas-branco.png', imageAdjust: DEFAULT_IMAGE_ADJUST });
+  useEffect(() => () => {
+    if (imagePreviewUrlRef.current) URL.revokeObjectURL(imagePreviewUrlRef.current);
+  }, []);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const userId = params.get('userId');
@@ -398,13 +439,39 @@ export default function AdminPage() {
     const { data } = await supabase.from('activity_logs').insert({ action, entity_type: entityType, entity_id: entityId || null, description, details: details || {}, changed_by: session.user.id }).select('id,action,entity_type,entity_id,description,created_at').single();
     if (data) setActivityLogs((current) => [{ id: data.id, action: data.action, entityType: data.entity_type, entityId: data.entity_id, description: data.description, createdAt: data.created_at, userName: profile.fullName || fallbackProfileName }, ...current].slice(0, 100));
   }
-  function handleImage(event: ChangeEvent<HTMLInputElement>) { const file = event.target.files?.[0]; if (!file) return; const previewUrl = URL.createObjectURL(file); setImageFile(file); setForm((current) => ({ ...current, image: previewUrl, imageAdjust: DEFAULT_IMAGE_ADJUST })); }
+  function releaseImagePreview() {
+    if (imagePreviewUrlRef.current) URL.revokeObjectURL(imagePreviewUrlRef.current);
+    imagePreviewUrlRef.current = null;
+  }
+  async function handleImage(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!['image/png', 'image/jpeg'].includes(file.type)) { setActionMessage('Selecione uma imagem PNG ou JPG.'); return; }
+    if (file.size > MAX_PRODUCT_IMAGE_BYTES) { setActionMessage('A imagem deve ter no máximo 10 MB.'); return; }
+    setImagePreparing(true);
+    setActionMessage('Preparando a prévia da imagem...');
+    try {
+      const previewUrl = await createProductImagePreview(file);
+      releaseImagePreview();
+      imagePreviewUrlRef.current = previewUrl;
+      setImageFile(file);
+      setForm((current) => ({ ...current, image: previewUrl, imageAdjust: DEFAULT_IMAGE_ADJUST }));
+      setActionMessage('');
+    } catch (error) {
+      console.error('[admin] Falha ao preparar prévia da imagem', error);
+      setImageFile(null);
+      setActionMessage('Não foi possível abrir essa imagem. Tente usar um arquivo PNG ou JPG menor.');
+    } finally {
+      event.target.value = '';
+      setImagePreparing(false);
+    }
+  }
   function parsePrice(value: string) { const normalized = value.replace(/[^\d,.-]/g, ''); return Number(normalized.includes(',') ? normalized.replace(/\./g, '').replace(',', '.') : normalized) || 0; }
   function toggleSize(size: string) { setForm((current) => { const selected = current.sizes.includes(size); const quantities = { ...current.quantities }; if (selected) delete quantities[size]; else quantities[size] = 1; return { ...current, sizes: selected ? current.sizes.filter((item) => item !== size) : [...current.sizes, size], quantities }; }); }
   function setSizeQuantity(size: string, quantity: string) { setForm((current) => ({ ...current, quantities: { ...current.quantities, [size]: Math.max(0, Number(quantity) || 0) } })); }
-  function resetProductForm() { setEditingProductId(null); setImageFile(null); setForm({ name: '', category: categories[0]?.name || 'Adulto', color: '', tag: '', price: '', description: '', isActive: true, sizes: [], quantities: {}, image: '/products/havaianas-branco.png', imageAdjust: DEFAULT_IMAGE_ADJUST }); }
+  function resetProductForm() { releaseImagePreview(); setEditingProductId(null); setImageFile(null); setImagePreparing(false); setForm({ name: '', category: categories[0]?.name || 'Adulto', color: '', tag: '', price: '', description: '', isActive: true, sizes: [], quantities: {}, image: '/products/havaianas-branco.png', imageAdjust: DEFAULT_IMAGE_ADJUST }); }
   function openNewProduct() { setActionMessage(''); resetProductForm(); setShowForm(true); }
-  function openEditProduct(item: AdminProduct) { setActionMessage(''); setEditingProductId(item.id); setImageFile(null); setForm({ name: item.name, category: item.category, color: item.color || '', tag: item.tag || '', price: item.price.replace('R$', '').trim(), description: item.description || '', isActive: item.status === 'Ativo', sizes: item.sizes, quantities: item.sizeQuantities || Object.fromEntries(item.sizes.map((size) => [size, 1])), image: item.image, imageAdjust: item.imageAdjust || DEFAULT_IMAGE_ADJUST }); setShowForm(true); }
+  function openEditProduct(item: AdminProduct) { releaseImagePreview(); setActionMessage(''); setEditingProductId(item.id); setImageFile(null); setImagePreparing(false); setForm({ name: item.name, category: item.category, color: item.color || '', tag: item.tag || '', price: item.price.replace('R$', '').trim(), description: item.description || '', isActive: item.status === 'Ativo', sizes: item.sizes, quantities: item.sizeQuantities || Object.fromEntries(item.sizes.map((size) => [size, 1])), image: item.image, imageAdjust: item.imageAdjust || DEFAULT_IMAGE_ADJUST }); setShowForm(true); }
   async function moveProduct(item: AdminProduct, direction: -1 | 1) {
     const categoryItems = items
       .filter((current) => current.category === item.category)
@@ -606,6 +673,7 @@ export default function AdminPage() {
   }
   async function saveProduct() {
     if (productSaving) return;
+    if (imagePreparing) { setActionMessage('Aguarde a prévia da imagem terminar de carregar.'); return; }
     setProductSaving(true);
     setActionMessage('Salvando produto...');
     try {
@@ -624,7 +692,7 @@ export default function AdminPage() {
     let imageUrl: string | null = form.image.startsWith('blob:') ? null : form.image;
     let imageStorageNotice = '';
     if (imageFile && supabase && session) {
-      if (imageFile.size > 10 * 1024 * 1024) { setActionMessage('A imagem deve ter no máximo 10 MB.'); return; }
+      if (imageFile.size > MAX_PRODUCT_IMAGE_BYTES) { setActionMessage('A imagem deve ter no máximo 10 MB.'); return; }
       try {
         const prepared = await withTimeout(fetch('/api/upload-image', {
           method: 'POST',
@@ -830,7 +898,7 @@ export default function AdminPage() {
   }
   function exportOrders() {
     const escapeCell = (value: string | number | null) => `"${String(value ?? '').replace(/"/g, '""')}"`;
-    const rows = visibleOrders.map((order) => [order.id, order.customerName || '', order.whatsappNumber || '', order.items.map((item) => `${item.productName} • ${item.size} • ${item.quantity}x`).join(' | '), order.notes || '', order.total.toFixed(2).replace('.', ','), new Date(order.createdAt).toLocaleString('pt-BR'), order.status]);
+    const rows = visibleOrders.map((order) => [order.id, order.customerName || '', order.whatsappNumber || '', order.items.map((item) => `${item.productName} • ${item.size} • ${item.quantity}x`).join(' | '), order.notes || '', order.total.toFixed(2).replace('.', ','), formatAdminDateTime(order.createdAt), order.status]);
     const csv = [['Pedido', 'Cliente', 'WhatsApp', 'Itens', 'Observações', 'Total', 'Data', 'Status'], ...rows].map((row) => row.map(escapeCell).join(';')).join('\n');
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([`\ufeff${csv}`], { type: 'text/csv;charset=utf-8;' }));
@@ -890,7 +958,7 @@ export default function AdminPage() {
         db.from('store_settings').select('*'),
         db.from('stock_movements').select('*').order('created_at', { ascending: false }),
         db.from('activity_logs').select('*').order('created_at', { ascending: false }),
-        db.from('profiles').select('*').eq('id', session.user.id),
+        db.from('profiles').select('*').order('full_name', { ascending: true }),
       ]);
       const queryErrors = [
         ['categorias', categoriesResult.error], ['tamanhos por categoria', categorySizesResult.error], ['produtos', productsResult.error],
@@ -953,7 +1021,7 @@ export default function AdminPage() {
       }
       const backup = {
         format: 'meu-vicio-backup-completo',
-        version: 4,
+        version: 5,
         exportedAt,
         source: { project: 'Meu Vício', bucket: 'meu-vicio-imagens' },
         migration: {
@@ -961,6 +1029,10 @@ export default function AdminPage() {
           imageNote: includeImages ? 'Arquivos reais incluídos em imagens/.' : 'Somente referências de imagem incluídas; os arquivos precisam ser exportados depois.',
           galleryIncluded: true,
           galleryNote: 'productImages contém as imagens adicionais e seus vínculos. A imagem principal continua em products.image_url.',
+          databaseTables: ['categories', 'category_sizes', 'products', 'product_sizes', 'product_images', 'orders', 'order_items', 'loyalty_cards', 'loyalty_purchases', 'store_settings', 'stock_movements', 'activity_logs', 'profiles'],
+          requiredEnvironmentVariables: ['NEXT_PUBLIC_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', 'NEXT_PUBLIC_IMAGE_CDN_BASE_URL'],
+          recreateBeforeGoLive: ['Usuários e senhas do Auth', 'Políticas RLS do banco', 'Políticas do bucket de imagens', 'Variáveis do Vercel', 'Domínio e credenciais do backup automático'],
+          secretsIncluded: false,
         },
         store: settingsResult.data || settings,
         categories: categoriesResult.data || [],
@@ -987,8 +1059,17 @@ export default function AdminPage() {
             notes: image.notes || null,
           })),
         })),
-        warnings: productImagesResult.error ? [`A tabela product_images não pôde ser lida: ${productImagesResult.error.message || 'erro desconhecido'}`] : [],
-        auth: { currentUser: { id: session.user.id, email: session.user.email || null }, note: 'As senhas não podem ser exportadas. Usuários devem ser recriados ou redefinir a senha no novo sistema.' },
+        warnings: [
+          ...(productImagesResult.error ? [`A tabela product_images não pôde ser lida: ${productImagesResult.error.message || 'erro desconhecido'}`] : []),
+          'O backup pelo navegador não consegue ler auth.users nem exportar senhas. Use a rotina de migração do servidor com SUPABASE_SERVICE_ROLE_KEY para gerar a lista completa de usuários sanitizados.',
+          'Políticas RLS, políticas do bucket, variáveis secretas e configurações do domínio precisam ser recriadas no ambiente de destino.',
+        ],
+        auth: {
+          currentUser: { id: session.user.id, email: session.user.email || null },
+          profileUsers: (profileResult.data || []).map((profile: { id?: string; full_name?: string | null; role?: string | null }) => ({ id: profile.id || null, fullName: profile.full_name || null, role: profile.role || null })),
+          usersComplete: false,
+          note: 'As senhas, sessões e tokens não podem ser exportados. Usuários devem ser recriados ou redefinir a senha no sistema novo.',
+        },
       };
       zipFiles['dados/catalogo.json'] = strToU8(JSON.stringify(backup, null, 2));
       zipFiles['LEIA-ME.txt'] = strToU8([
@@ -999,7 +1080,7 @@ export default function AdminPage() {
         includeImages ? 'imagens/ contém os arquivos reais armazenados no bucket meu-vicio-imagens.' : 'Este arquivo não contém os bytes das imagens porque foi gerado no modo “somente dados”. As referências estão no catalogo.json.',
         'storageFiles contém o ID, nome, caminho, tamanho, tipo, datas e SHA-256 de cada arquivo. productImages e imageAssociations preservam as imagens adicionais por produto.',
         '',
-        'Importante: senhas de usuários não podem ser exportadas. Antes de desligar o projeto antigo, teste a restauração dos dados e recrie os acessos no novo sistema.',
+        'Importante: senhas, sessões, tokens, chaves secretas e políticas de segurança não podem ser exportados. Antes de desligar a origem, teste a restauração e recrie os acessos no novo sistema.',
       ].join('\n'));
       setActionMessage('Compactando dados e fotos...');
       const archive = zipSync(zipFiles, { level: 6 });
@@ -1011,6 +1092,45 @@ export default function AdminPage() {
       setActionMessage(`Não foi possível concluir o backup: ${error instanceof Error ? error.message : 'erro no sistema'}.`);
     } finally {
       setBackupExporting(false);
+    }
+  }
+  async function migrateImagesToCloudflare() {
+    if (!session) { setActionMessage('Entre no painel para migrar as imagens.'); return; }
+    if (!window.confirm('Migrar as fotos para o Cloudflare e atualizar os produtos? Os arquivos do Supabase não serão apagados.')) return;
+    setImageMigrationRunning(true);
+    setActionMessage('Preparando migração das fotos...');
+    try {
+      let offset = 0;
+      let total = 0;
+      let migrated = 0;
+      while (true) {
+        const result = await fetch('/api/migrate-images', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'upload', offset, limit: 20 }),
+        });
+        const payload = await result.json() as { total?: number; processed?: number; nextOffset?: number; done?: boolean; failed?: { key: string; reason: string }[]; error?: string };
+        if (!result.ok) throw new Error(payload.error || 'Não foi possível migrar o lote de imagens.');
+        total = payload.total || total;
+        migrated += payload.processed || 0;
+        if (payload.failed?.length) throw new Error(`Falha no arquivo ${payload.failed[0].key}: ${payload.failed[0].reason}`);
+        setActionMessage(`Enviando fotos para o Cloudflare... ${migrated} de ${total}`);
+        if (payload.done) break;
+        offset = payload.nextOffset || offset + 20;
+      }
+      const finalize = await fetch('/api/migrate-images', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'finalize' }),
+      });
+      const finalized = await finalize.json() as { productsUpdated?: number; additionalImagesUpdated?: number; failed?: { table: string; id: string; reason: string }[]; error?: string };
+      if (!finalize.ok) throw new Error(finalized.error || 'Os arquivos foram enviados, mas não foi possível atualizar os produtos.');
+      if (finalized.failed?.length) throw new Error(`Algumas referências não foram atualizadas (${finalized.failed.length}).`);
+      setActionMessage(`Migração concluída: ${migrated} foto(s), ${finalized.productsUpdated || 0} produto(s) e ${finalized.additionalImagesUpdated || 0} imagem(ns) adicional(is). Os arquivos do Supabase foram preservados.`);
+    } catch (error) {
+      setActionMessage(`Migração interrompida: ${error instanceof Error ? error.message : 'erro no sistema'}. Nenhum arquivo do Supabase foi apagado.`);
+    } finally {
+      setImageMigrationRunning(false);
     }
   }
   async function toggleProductStatus(item: AdminProduct) {
@@ -1158,12 +1278,12 @@ export default function AdminPage() {
         <section id="pedidos">
           <div className="admin-section-head"><div><span className="admin-kicker">acompanhamento</span><h2>Pedidos enviados</h2></div><span className="admin-breadcrumb">{orders.length} registrados</span></div>
           <div className="admin-toolbar order-toolbar"><div className="admin-search"><Search size={17} /><input value={orderSearch} onChange={(event) => setOrderSearch(event.target.value)} placeholder="Buscar por pedido, nome, WhatsApp ou produto" /></div><button type="button" className="secondary-admin-button export-orders-button" onClick={exportOrders} disabled={!visibleOrders.length}>Exportar Excel (CSV) <Upload size={15} /></button></div>
-          <div className="products-table-wrap"><table className="products-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Itens escolhidos</th><th>WhatsApp</th><th>Total</th><th>Data</th><th>Status</th><th>Ações</th></tr></thead><tbody>{ordersLoading ? <tr><td colSpan={8}>Carregando pedidos...</td></tr> : visibleOrders.length ? visibleOrders.map((order) => <tr key={order.id}><td><strong>#{order.id.slice(0, 8).toUpperCase()}</strong></td><td><strong>{order.customerName || 'Não informado'}</strong>{order.notes && <small className="order-note">{order.notes}</small>}</td><td>{order.items.map((item) => `${item.productName}${item.color ? ` • cor ${item.color}` : ''} • ${item.size} • ${item.quantity}x`).join(' | ')}</td><td>{order.whatsappNumber ? <a className="order-whatsapp-link" href={`https://wa.me/${order.whatsappNumber}`} target="_blank" rel="noreferrer">{order.whatsappNumber}</a> : 'Não informado'}</td><td className="table-price">{order.total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td><td>{new Date(order.createdAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</td><td><select className="order-status-select" value={order.status} onChange={(event) => updateOrderStatus(order.id, event.target.value)} aria-label={`Status do pedido ${order.id.slice(0, 8)}`}><option>Novo</option><option>Em contato</option><option>Confirmado</option><option>Concluído</option><option>Cancelado</option></select></td><td><div className="row-actions"><button type="button" className="row-menu row-menu-danger" onClick={() => deleteOrder(order)} aria-label={`Excluir pedido ${order.id.slice(0, 8)}`} title="Excluir pedido"><Trash2 size={16} /></button></div></td></tr>) : <tr><td colSpan={8}>{orders.length ? 'Nenhum pedido corresponde à busca.' : 'Ainda não há pedidos registrados. Eles aparecerão aqui quando alguém enviar uma sacola pelo WhatsApp.'}</td></tr>}</tbody></table></div>
+           <div className="products-table-wrap"><table className="products-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Itens escolhidos</th><th>WhatsApp</th><th>Total</th><th>Data</th><th>Status</th><th>Ações</th></tr></thead><tbody>{ordersLoading ? <tr><td colSpan={8}>Carregando pedidos...</td></tr> : visibleOrders.length ? visibleOrders.map((order) => <tr key={order.id}><td><strong>#{order.id.slice(0, 8).toUpperCase()}</strong></td><td><strong>{order.customerName || 'Não informado'}</strong>{order.notes && <small className="order-note">{order.notes}</small>}</td><td>{order.items.map((item) => `${item.productName}${item.color ? ` • cor ${item.color}` : ''} • ${item.size} • ${item.quantity}x`).join(' | ')}</td><td>{order.whatsappNumber ? <a className="order-whatsapp-link" href={`https://wa.me/${order.whatsappNumber}`} target="_blank" rel="noreferrer">{order.whatsappNumber}</a> : 'Não informado'}</td><td className="table-price">{order.total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td><td>{formatAdminDateTime(order.createdAt)}</td><td><select className="order-status-select" value={order.status} onChange={(event) => updateOrderStatus(order.id, event.target.value)} aria-label={`Status do pedido ${order.id.slice(0, 8)}`}><option>Novo</option><option>Em contato</option><option>Confirmado</option><option>Concluído</option><option>Cancelado</option></select></td><td><div className="row-actions"><button type="button" className="row-menu row-menu-danger" onClick={() => deleteOrder(order)} aria-label={`Excluir pedido ${order.id.slice(0, 8)}`} title="Excluir pedido"><Trash2 size={16} /></button></div></td></tr>) : <tr><td colSpan={8}>{orders.length ? 'Nenhum pedido corresponde à busca.' : 'Ainda não há pedidos registrados. Eles aparecerão aqui quando alguém enviar uma sacola pelo WhatsApp.'}</td></tr>}</tbody></table></div>
         </section>
         <section className="stock-history-section" id="historico-estoque">
-          <div className="admin-section-head"><div><span className="admin-kicker">controle</span><h2>Histórico do estoque</h2></div><div className="admin-head-actions"><button type="button" className="secondary-admin-button" onClick={() => void exportCatalogBackup(true)} disabled={backupExporting}><Upload size={15} /> {backupExporting ? 'Preparando backup...' : 'Backup dados + fotos'}</button><button type="button" className="secondary-admin-button" onClick={() => void exportCatalogBackup(false)} disabled={backupExporting}><Upload size={15} /> Backup só dados</button>{backupDownload && <a className="primary-admin-button" href={backupDownload.url} download={backupDownload.filename}><Upload size={15} /> Baixar backup</a>}<span className="admin-breadcrumb">migração</span></div></div>
+          <div className="admin-section-head"><div><span className="admin-kicker">controle</span><h2>Histórico do estoque</h2></div><div className="admin-head-actions"><button type="button" className="secondary-admin-button" onClick={() => void exportCatalogBackup(true)} disabled={backupExporting || imageMigrationRunning}><Upload size={15} /> {backupExporting ? 'Preparando backup...' : 'Backup dados + fotos'}</button><button type="button" className="secondary-admin-button" onClick={() => void exportCatalogBackup(false)} disabled={backupExporting || imageMigrationRunning}><Upload size={15} /> Backup só dados</button><button type="button" className="secondary-admin-button" onClick={() => void migrateImagesToCloudflare()} disabled={backupExporting || imageMigrationRunning}><Upload size={15} /> {imageMigrationRunning ? 'Migrando fotos...' : 'Migrar fotos para Cloudflare'}</button>{backupDownload && <a className="primary-admin-button" href={backupDownload.url} download={backupDownload.filename}><Upload size={15} /> Baixar backup</a>}<span className="admin-breadcrumb">migração</span></div></div>
           <p className="stock-history-intro">Veja quando um tamanho foi alterado, qual era a quantidade anterior e quem realizou o ajuste.</p>
-          <div className="products-table-wrap"><table className="products-table"><thead><tr><th>Produto</th><th>Tamanho</th><th>Antes</th><th>Depois</th><th>Motivo</th><th>Data</th></tr></thead><tbody>{stockHistoryLoading ? <tr><td colSpan={6}>Carregando histórico...</td></tr> : stockMovements.length ? stockMovements.map((movement) => <tr key={movement.id}><td><strong>{movement.productName}</strong></td><td>{movement.size}</td><td>{movement.previousQuantity} pares</td><td><strong>{movement.newQuantity} pares</strong></td><td>{movement.reason}</td><td>{new Date(movement.createdAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</td></tr>) : <tr><td colSpan={6}>As alterações de estoque aparecerão aqui após novos cadastros, edições ou confirmações de pedidos.</td></tr>}</tbody></table></div>
+           <div className="products-table-wrap"><table className="products-table"><thead><tr><th>Produto</th><th>Tamanho</th><th>Antes</th><th>Depois</th><th>Motivo</th><th>Data</th></tr></thead><tbody>{stockHistoryLoading ? <tr><td colSpan={6}>Carregando histórico...</td></tr> : stockMovements.length ? stockMovements.map((movement) => <tr key={movement.id}><td><strong>{movement.productName}</strong></td><td>{movement.size}</td><td>{movement.previousQuantity} pares</td><td><strong>{movement.newQuantity} pares</strong></td><td>{movement.reason}</td><td>{formatAdminDateTime(movement.createdAt)}</td></tr>) : <tr><td colSpan={6}>As alterações de estoque aparecerão aqui após novos cadastros, edições ou confirmações de pedidos.</td></tr>}</tbody></table></div>
         </section>
         <section id="fidelidade" className="admin-loyalty-section">
           <div className="admin-section-head"><div><span className="admin-kicker">relacionamento</span><h2>Cartão fidelidade</h2></div><span className="admin-breadcrumb">{loyaltyCards.length} clientes</span></div>
@@ -1185,7 +1305,7 @@ export default function AdminPage() {
             <div className="admin-section-head"><div><span className="admin-kicker">auditoria</span><h2>Logs do painel</h2></div><span className="admin-breadcrumb">{activityLogs.length} registros</span></div>
             <p className="admin-logs-intro">Acompanhe quem alterou produtos, estoque, pedidos, fidelidade e configurações.</p>
             <div className="admin-toolbar logs-toolbar"><div className="admin-search"><Search size={17} /><input value={logSearch} onChange={(event) => setLogSearch(event.target.value)} placeholder="Buscar por usuário, ação ou descrição" aria-label="Buscar nos logs" /></div></div>
-            <div className="products-table-wrap"><table className="products-table admin-logs-table"><thead><tr><th>Ação</th><th>Descrição</th><th>Usuário</th><th>Data e hora</th></tr></thead><tbody>{logsLoading ? <tr><td colSpan={4}>Carregando logs...</td></tr> : visibleLogs.length ? visibleLogs.map((log) => <tr key={log.id}><td><span className={`log-action log-action-${log.action.toLowerCase()}`}>{log.action}</span></td><td><strong>{log.description}</strong>{log.entityId && <small className="order-note">Registro: {log.entityId}</small>}</td><td>{log.userName}</td><td>{new Date(log.createdAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</td></tr>) : <tr><td colSpan={4}>{activityLogs.length ? 'Nenhum log corresponde à busca.' : 'As ações realizadas no painel aparecerão aqui.'}</td></tr>}</tbody></table></div>
+             <div className="products-table-wrap"><table className="products-table admin-logs-table"><thead><tr><th>Ação</th><th>Descrição</th><th>Usuário</th><th>Data e hora</th></tr></thead><tbody>{logsLoading ? <tr><td colSpan={4}>Carregando logs...</td></tr> : visibleLogs.length ? visibleLogs.map((log) => <tr key={log.id}><td><span className={`log-action log-action-${log.action.toLowerCase()}`}>{log.action}</span></td><td><strong>{log.description}</strong>{log.entityId && <small className="order-note">Registro: {log.entityId}</small>}</td><td>{log.userName}</td><td>{formatAdminDateTime(log.createdAt)}</td></tr>) : <tr><td colSpan={4}>{activityLogs.length ? 'Nenhum log corresponde à busca.' : 'As ações realizadas no painel aparecerão aqui.'}</td></tr>}</tbody></table></div>
           </section>
           <div className="admin-section-head"><div><span className="admin-kicker">configurações</span><h2>Preferências do catálogo</h2></div><span className="admin-breadcrumb">estrutura atual</span></div>
           <form className="admin-settings-form" onSubmit={saveSettings}><div className="admin-settings-grid"><label className="admin-settings-card"><span>Nome da loja</span><input value={settings.storeName} onChange={(event) => setSettings({ ...settings, storeName: event.target.value })} /></label><label className="admin-settings-card"><span>Horário de atendimento</span><input value={settings.hours} onChange={(event) => setSettings({ ...settings, hours: event.target.value })} /></label><label className="admin-settings-card"><span>Identificação do WhatsApp principal</span><input value={settings.whatsappPrimaryLabel} onChange={(event) => setSettings({ ...settings, whatsappPrimaryLabel: event.target.value })} placeholder="Ex.: Guilherme" /></label><label className="admin-settings-card"><span>WhatsApp principal</span><input value={settings.whatsappPrimary} onChange={(event) => setSettings({ ...settings, whatsappPrimary: event.target.value })} inputMode="numeric" /></label><label className="admin-settings-card"><span>WhatsApp secundário</span><input value={settings.whatsappSecondary} onChange={(event) => setSettings({ ...settings, whatsappSecondary: event.target.value })} inputMode="numeric" /></label><label className="admin-settings-card"><span>Identificação do segundo atendimento</span><input value={settings.whatsappSecondaryLabel} onChange={(event) => setSettings({ ...settings, whatsappSecondaryLabel: event.target.value })} /></label><label className="admin-settings-card"><span>Mensagem inicial do pedido</span><textarea value={settings.whatsappMessage} onChange={(event) => setSettings({ ...settings, whatsappMessage: event.target.value })} rows={2} /></label></div><div className="admin-settings-footer"><small>O Drive foi usado apenas como apoio na carga inicial. O catálogo usa os dados salvos no sistema.</small><button type="submit" className="new-product-button" disabled={settingsSaving}>{settingsSaving ? 'Salvando...' : 'Salvar preferências'} <Check size={16} /></button></div></form>
