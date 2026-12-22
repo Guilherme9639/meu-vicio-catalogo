@@ -28,8 +28,13 @@ function buildPlan(backup) {
   if (!backup || typeof backup !== 'object' || Array.isArray(backup)) {
     throw new Error('O JSON do backup deve conter um objeto.');
   }
-  if (backup.version === 5) {
-    if (backup.format !== 'meu-vicio-backup-completo' || !backup.records ||
+  // Existem dois formatos v5: o exportado pelo painel (campos no topo)
+  // e o automatizado (tabelas dentro de records).
+  if (backup.version === 5 && backup.format !== 'meu-vicio-backup-completo') {
+    throw new Error('Formato v5 inválido: manifesto não reconhecido.');
+  }
+  if (backup.version === 5 && Object.hasOwn(backup, 'records')) {
+    if (!backup.records ||
         typeof backup.records !== 'object' || Array.isArray(backup.records)) {
       throw new Error('Formato v5 inválido: esperava o manifesto e o objeto records.');
     }
@@ -39,17 +44,23 @@ function buildPlan(backup) {
     ]));
   }
   if (Object.hasOwn(backup, 'records') || (backup.version != null &&
-      ![1, 2, 3, 4].includes(backup.version))) {
+      ![1, 2, 3, 4, 5].includes(backup.version))) {
     throw new Error('Versão de backup não suportada: ' + String(backup.version));
   }
   if (!['orders', 'loyaltyCards', 'stockMovements', 'activityLogs'].some((field) =>
     Object.hasOwn(backup, field))) {
     throw new Error('Nenhum campo operacional reconhecido no backup legado.');
   }
+  if (backup.version === 5) {
+    for (const field of ['orders', 'loyaltyCards', 'stockMovements', 'activityLogs']) {
+      list(backup[field], field);
+    }
+  }
   const optional = (obj, key) => Object.hasOwn(obj, key) ? list(obj[key], key) : [];
   const orders = optional(backup, 'orders');
   const cards = optional(backup, 'loyaltyCards');
-  const files = optional(backup, 'storageFiles');
+  // No v5 do painel, não altere o cadastro de arquivos nem as imagens.
+  const files = backup.version === 5 ? [] : optional(backup, 'storageFiles');
   if (files.some((file) => typeof file.path !== 'string' || !file.path.trim())) {
     throw new Error('O metadado de armazenamento legado não tem um caminho válido.');
   }
@@ -60,11 +71,11 @@ function buildPlan(backup) {
     loyalty_purchases: cards.flatMap((card) => optional(card, 'loyalty_purchases')),
     stock_movements: optional(backup, 'stockMovements'),
     activity_logs: optional(backup, 'activityLogs'),
-    storage_files: [...new Map(files.map((file) => [file.path, {
+    ...(backup.version === 5 ? {} : {storage_files: [...new Map(files.map((file) => [file.path, {
       path: file.path,
       size: file.size,
       content_type: file.contentType,
-    }])).values()],
+    }])).values()]}),
   };
 }
 
